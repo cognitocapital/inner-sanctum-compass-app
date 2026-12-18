@@ -152,7 +152,8 @@ const Settings = () => {
                 Download a clinical report containing your assessments
                 (PHQ-9, GAD-7, GOSE, etc.), session activity, recent daily
                 check-ins, Phoenix observations (your reflections), and any
-                appointment notes you prepared. Share it with your
+                appointment notes you prepared, and any ice bath session
+                records. Share it with your
                 neurologist, OT, SLT or care coordinator.
               </p>
               <p className="text-xs text-white/40 mt-2 italic">
@@ -244,7 +245,7 @@ const Settings = () => {
               <p className="text-sm text-white/60 mt-1">
                 Permanently erases your profile, journal entries, check-ins,
                 quests, brain scans, AI companion history, reminders,
-                appointment notes and all progress.
+                appointment notes, ice bath session records and all progress.
                 This cannot be undone.
               </p>
             </div>
@@ -268,7 +269,8 @@ const Settings = () => {
                 <AlertDialogDescription className="text-white/60">
                   This will permanently remove every record tied to your
                   account — journal entries, brain scans, progress, check-ins,
-                  AI conversations and appointment notes. There is no recovery.
+                  AI conversations, appointment notes and ice bath session
+                  records. There is no recovery.
                 </AlertDialogDescription>
               </AlertDialogHeader>
 

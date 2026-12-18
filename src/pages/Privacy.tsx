@@ -128,6 +128,14 @@ const Privacy = () => {
               revoke sharing in one tap. They are not a clinical diagnosis or
               medical record.
             </li>
+            <li>
+              <strong>Ice bath session records</strong> — if you use the Ice Bath
+              companion, we keep the tier, time, and how the session ended
+              (table:{" "}
+              <code className="text-amber-200/90 text-[12.5px] bg-white/5 px-1.5 py-0.5 rounded">companion_cold_sessions</code>
+              ). Cold exposure stays locked until the existing safety check is
+              passed. This is not medical clearance.
+            </li>
           </ul>
           <p className="text-white/55 text-[13px]">
             Some progress data (audio position, last-read chapter, soundscape
@@ -223,13 +231,13 @@ const Privacy = () => {
         <Section icon={Lock} title="How long we keep it">
           <p>
             Companion chats, check-ins, saved notes, guided session progress,
-            reminder settings, and appointment notes stay on your account while
-            the account is open. You can delete any saved memory item from the
-            companion's Saved notes panel, turn reminders off in one tap, or
-            revoke a shared appointment note in one tap. Deleting your account
-            removes this data, including reminder delivery logs and appointment
-            notes. There is no streak, and missed days are not counted against
-            you.
+            reminder settings, appointment notes, and ice bath session records
+            stay on your account while the account is open. You can delete any
+            saved memory item from the companion's Saved notes panel, turn
+            reminders off in one tap, or revoke a shared appointment note in one
+            tap. Deleting your account removes this data, including reminder
+            delivery logs, appointment notes, and ice bath session records.
+            There is no streak, and missed days are not counted against you.
           </p>
         </Section>
 

@@ -57,6 +57,20 @@ import {
   matchCarerGuide,
   sanitizeCarerContext,
 } from "./carerMode.ts";
+import {
+  canStartColdSession,
+  normalizeColdClearance,
+  type ColdClearanceRecord,
+} from "./coldClearance.ts";
+import {
+  clearedColdGuidance,
+  foggySkipReply,
+  matchStopSymptom,
+  mentionsColdExposure,
+  sanitizeColdReply,
+  SYMPTOM_ABORT_COPY,
+  unclearedColdReply,
+} from "./iceBath.ts";
 
 function newId(prefix: string): string {
   return `${prefix}_${Math.random().toString(36).slice(2, 10)}`;
@@ -120,8 +134,13 @@ function guidedResult(
   extras?: Partial<CompanionTurnResult>,
 ): CompanionTurnResult {
   const guarded = applyMedicalGuard(input.message, reply);
+  const safeReply = sanitizeColdReply(guarded.reply, {
+    clearance: asClearance(input.coldClearance),
+    isGuest: input.isGuest,
+    fogState: input.fogState,
+  });
   return {
-    reply: guarded.reply,
+    reply: safeReply,
     crisis: false,
     crisisContacts: [],
     crisisLogged: false,
@@ -414,8 +433,20 @@ export async function runCompanionTurn(
     return crisisResult(input, backupCrisis.matched, savedMemory, now);
   }
 
+  const clearance = asClearance(input.coldClearance);
+  const iceBathHandled = handleIceBathTurn(input, reply, usedDeterministicPath, clearance);
+  reply = iceBathHandled.reply;
+  usedDeterministicPath = iceBathHandled.usedDeterministicPath;
+
   const guarded = applyMedicalGuard(input.message, reply);
-  reply = constrainReply(guarded.reply, input.fogState);
+  reply = iceBathHandled.usedDeterministicPath && (input.iceBathTurn || mentionsColdExposure(input.message) || matchStopSymptom(input.message))
+    ? guarded.reply
+    : constrainReply(guarded.reply, input.fogState);
+  reply = sanitizeColdReply(reply, {
+    clearance,
+    isGuest: input.isGuest,
+    fogState: input.fogState,
+  });
 
   return {
     reply,
@@ -431,6 +462,44 @@ export async function runCompanionTurn(
     usedDeterministicPath,
     medicalGuardApplied: guarded.applied,
   };
+}
+
+function asClearance(value: unknown): ColdClearanceRecord | null {
+  if (!value || typeof value !== "object") return null;
+  return normalizeColdClearance(value as ColdClearanceRecord);
+}
+
+function handleIceBathTurn(
+  input: CompanionTurnInput,
+  currentReply: string,
+  usedDeterministicPath: boolean,
+  clearance: ColdClearanceRecord | null,
+): { reply: string; usedDeterministicPath: boolean } {
+  const symptom = matchStopSymptom(input.message);
+  if (input.iceBathTurn && symptom) {
+    return { reply: SYMPTOM_ABORT_COPY, usedDeterministicPath: true };
+  }
+
+  const asksCold = mentionsColdExposure(input.message) || Boolean(input.iceBathTurn);
+  if (!asksCold) {
+    return { reply: currentReply, usedDeterministicPath };
+  }
+
+  const gate = canStartColdSession({
+    clearance,
+    isGuest: input.isGuest,
+    now: input.now,
+  });
+  if (!gate.allowed) {
+    return { reply: unclearedColdReply(), usedDeterministicPath: true };
+  }
+  if (input.fogState === "foggy" || input.fogState === "wiped") {
+    return { reply: foggySkipReply(), usedDeterministicPath: true };
+  }
+  if (!currentReply || currentReply.startsWith("I'm here.")) {
+    return { reply: clearedColdGuidance(input.fogState), usedDeterministicPath: true };
+  }
+  return { reply: currentReply, usedDeterministicPath };
 }
 
 function crisisResult(

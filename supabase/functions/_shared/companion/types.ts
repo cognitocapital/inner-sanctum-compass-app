@@ -84,6 +84,9 @@ export interface CompanionTurnInput {
   takeaway?: string | null;
   takeawayConfirmed?: boolean;
   carerMode?: boolean;
+  coldClearance?: unknown;
+  isGuest?: boolean;
+  iceBathTurn?: boolean;
 }
 
 export interface CompanionTurnResult {

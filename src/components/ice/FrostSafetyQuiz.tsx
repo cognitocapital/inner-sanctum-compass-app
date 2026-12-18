@@ -8,6 +8,7 @@ import {
   ArrowRight, ArrowLeft, ShieldCheck, X, BookOpen
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { evaluateFrostSafetyQuiz } from "@/lib/companion/coldClearance";
 
 interface SafetyQuizProps {
   onComplete: (passed: boolean, recommendations: string[]) => void;
@@ -77,24 +78,14 @@ export const FrostSafetyQuiz = ({ onComplete, onCancel }: SafetyQuizProps) => {
     setAnswers(newAnswers);
 
     if (isLastStep) {
-      // Evaluate all answers
-      const hasStopCondition = SAFETY_QUESTIONS.some(
-        q => q.severity === 'stop' && newAnswers[q.id] === true && q.id !== 'temp'
-      ) || (newAnswers['temp'] === false);
-
-      const recommendations: string[] = [];
-      
-      if (newAnswers['fatigue']) {
-        recommendations.push('Consider a shorter 30s session');
-      }
-      if (newAnswers['vertigo']) {
-        recommendations.push('Skip this session - vestibular risk');
-      }
-      if (newAnswers['pta']) {
-        recommendations.push('Rest is recommended during PTA');
-      }
-
-      onComplete(!hasStopCondition, recommendations);
+      const result = evaluateFrostSafetyQuiz({
+        vertigo: newAnswers.vertigo,
+        fatigue: newAnswers.fatigue,
+        cardiac: newAnswers.cardiac,
+        pta: newAnswers.pta,
+        temp: newAnswers.temp,
+      });
+      onComplete(result.passed, result.recommendations);
     } else {
       setCurrentStep(currentStep + 1);
     }

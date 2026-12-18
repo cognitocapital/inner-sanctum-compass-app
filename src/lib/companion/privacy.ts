@@ -1,7 +1,7 @@
 export const COMPANION_PRIVACY_NOTICE = {
   title: "Your privacy with Phoenix",
   stored:
-    "Phoenix stores your chat messages, daily head check-ins, guided session progress, any memory notes you ask it to keep, reminder settings plus a short delivery log if you opt in, and any appointment notes you choose to prepare.",
+    "Phoenix stores your chat messages, daily head check-ins, guided session progress, any memory notes you ask it to keep, reminder settings plus a short delivery log if you opt in, any appointment notes you choose to prepare, and ice bath session records if you use that companion.",
   retention:
     "We keep this while your account is open. There is no automatic expiry date. You can delete any saved memory item at any time, turn reminders off at any time, revoke a shared appointment note in one tap, or delete your whole account from Settings.",
   overseas:
@@ -16,6 +16,8 @@ export const COMPANION_PRIVACY_NOTICE = {
     "Appointment notes are personal recovery notes you prepare for yourself. They stay private until you review them and choose to copy, download, or share with a verified linked clinician. You can revoke sharing in one tap. They are not a clinical diagnosis or medical record.",
   carer:
     "Carer Mode never sees anyone's private chats, check-ins, saved notes, or unshared appointment notes.",
+  iceBath:
+    "Ice bath session records stay on your account if you use the Ice Bath companion. Cold exposure stays locked until the existing safety check is passed. This is lived-experience support, not medical clearance.",
 } as const;
 
 export const MEDICAL_DISCLAIMER =

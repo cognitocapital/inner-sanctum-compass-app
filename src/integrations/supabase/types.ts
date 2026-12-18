@@ -427,6 +427,57 @@ export type Database = {
         }
         Relationships: []
       }
+      companion_cold_sessions: {
+        Row: {
+          actual_seconds: number
+          created_at: string
+          ended_at: string | null
+          head_state: string | null
+          id: string
+          started_at: string
+          status: string
+          stop_reason: string | null
+          takeaway: string | null
+          target_seconds: number
+          tier: string
+          user_id: string
+          warmup_confirmed: boolean
+          water_temp_c: number | null
+        }
+        Insert: {
+          actual_seconds?: number
+          created_at?: string
+          ended_at?: string | null
+          head_state?: string | null
+          id?: string
+          started_at?: string
+          status: string
+          stop_reason?: string | null
+          takeaway?: string | null
+          target_seconds: number
+          tier: string
+          user_id: string
+          warmup_confirmed?: boolean
+          water_temp_c?: number | null
+        }
+        Update: {
+          actual_seconds?: number
+          created_at?: string
+          ended_at?: string | null
+          head_state?: string | null
+          id?: string
+          started_at?: string
+          status?: string
+          stop_reason?: string | null
+          takeaway?: string | null
+          target_seconds?: number
+          tier?: string
+          user_id?: string
+          warmup_confirmed?: boolean
+          water_temp_c?: number | null
+        }
+        Relationships: []
+      }
       companion_checkins: {
         Row: {
           check_date: string

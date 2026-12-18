@@ -71,6 +71,13 @@ interface ReportData {
     revokedAt: string | null;
     createdAt: string;
   }>;
+  coldSessions?: Array<{
+    tier: string;
+    targetSeconds: number;
+    actualSeconds: number;
+    status: string;
+    startedAt: string;
+  }>;
   generatedAt: string;
 }
 
@@ -104,7 +111,7 @@ serve(async (req) => {
     }
 
     // Fetch all relevant data
-    const [profileRes, progressRes, assessmentsRes, sessionsRes, checkinsRes, journalRes, redFlagsRes, appointmentRes] = await Promise.all([
+    const [profileRes, progressRes, assessmentsRes, sessionsRes, checkinsRes, journalRes, redFlagsRes, appointmentRes, coldRes] = await Promise.all([
       supabase.from("profiles").select("*").eq("id", user.id).single(),
       supabase.from("user_progress").select("*").eq("user_id", user.id).single(),
       supabase.from("clinical_assessments").select("*").eq("user_id", user.id).order("created_at", { ascending: false }),
@@ -113,6 +120,7 @@ serve(async (req) => {
       supabase.from("user_journal_entries").select("*").eq("user_id", user.id).order("created_at", { ascending: false }).limit(20),
       supabase.from("clinical_red_flag_events").select("*").eq("user_id", user.id).order("created_at", { ascending: false }).limit(50),
       supabase.from("companion_appointment_summaries").select("*").eq("user_id", user.id).order("created_at", { ascending: false }),
+      supabase.from("companion_cold_sessions").select("*").eq("user_id", user.id).order("created_at", { ascending: false }),
     ]);
 
     const profile = profileRes.data;
@@ -123,6 +131,7 @@ serve(async (req) => {
     const journal = journalRes.data || [];
     const redFlags = redFlagsRes.data || [];
     const appointmentSummaries = appointmentRes.data || [];
+    const coldSessions = coldRes.data || [];
 
     // Calculate session summary
     const moduleBreakdown: Record<string, { sessions: number; minutes: number }> = {};
@@ -222,6 +231,19 @@ serve(async (req) => {
         sharedAt: row.shared_at,
         revokedAt: row.revoked_at,
         createdAt: row.created_at,
+      })),
+      coldSessions: coldSessions.map((row: {
+        tier: string;
+        target_seconds: number;
+        actual_seconds: number;
+        status: string;
+        started_at: string;
+      }) => ({
+        tier: row.tier,
+        targetSeconds: row.target_seconds,
+        actualSeconds: row.actual_seconds,
+        status: row.status,
+        startedAt: row.started_at,
       })),
       generatedAt: new Date().toISOString(),
     };
@@ -460,6 +482,19 @@ function generateHTMLReport(report: ReportData): string {
         <div style="white-space:pre-wrap; font-size:13px; line-height:1.5;">${escapeHtml(item.summaryMarkdown)}</div>
       </div>
     `).join('') : '<p>No appointment notes saved</p>'}
+  </div>
+
+  <div class="section">
+    <h2>Ice bath session records</h2>
+    <p style="color:#94a3b8; font-size:12px; margin-top:-6px;">Lived-experience session notes from the Ice Bath companion — not medical clearance or a clinical record.</p>
+    ${(report.coldSessions && report.coldSessions.length > 0) ? report.coldSessions.map(item => `
+      <div style="background:#0f172a; padding:14px; border-radius:8px; margin-bottom:10px; border-left:3px solid #38bdf8;">
+        <div style="display:flex; justify-content:space-between; font-size:12px; color:#94a3b8; margin-bottom:6px;">
+          <span><strong style="color:#e2e8f0;">${escapeHtml(item.tier)}</strong> · ${item.actualSeconds}s of ${item.targetSeconds}s · ${escapeHtml(item.status)}</span>
+          <span>${new Date(item.startedAt).toLocaleDateString()}</span>
+        </div>
+      </div>
+    `).join('') : '<p>No ice bath session records saved</p>'}
   </div>
 
   <div class="section">
