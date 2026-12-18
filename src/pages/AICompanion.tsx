@@ -18,6 +18,21 @@ import { GuidedSessionsPanel } from "@/components/companion/GuidedSessionsPanel"
 import { RemindersPanel } from "@/components/companion/RemindersPanel";
 import { AppointmentSummaryPanel } from "@/components/companion/AppointmentSummaryPanel";
 import { AudienceToggle, CarerModePanel } from "@/components/companion/CarerModePanel";
+import { IceBathPanel } from "@/components/companion/IceBathPanel";
+import {
+  readColdClearance,
+  type ColdClearanceRecord,
+} from "@/lib/companion/coldClearance";
+import {
+  sessionFromRow,
+  sessionToRow,
+  type ColdSessionRecord,
+} from "@/lib/companion/iceBath";
+import {
+  ICE_BATH_STORAGE_KEY,
+  parseColdSessions,
+  serializeColdSessions,
+} from "@/lib/companion/iceBathStore";
 import {
   appointmentDownloadName,
   compileAppointmentSummary,
@@ -115,7 +130,7 @@ const FOG_OPTIONS: { id: FogState; label: string }[] = [
 ];
 
 const AICompanion = () => {
-  const { user } = useAuth();
+  const { user, isGuest } = useAuth();
   const { toast } = useToast();
   const [searchParams] = useSearchParams();
   const [messages, setMessages] = useState<Msg[]>([]);
@@ -156,6 +171,9 @@ const AICompanion = () => {
   const [checkInHistory, setCheckInHistory] = useState<CheckInRecord[]>([]);
   const [linkedClinician, setLinkedClinician] = useState<ClinicianLink | null>(null);
   const [savedTakeaway, setSavedTakeaway] = useState<string | null>(null);
+  const [iceBathOpen, setIceBathOpen] = useState(false);
+  const [coldClearance, setColdClearance] = useState<ColdClearanceRecord | null>(null);
+  const [coldSessions, setColdSessions] = useState<ColdSessionRecord[]>([]);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const chatScrollRef = useRef<HTMLDivElement>(null);
   const checkInRef = useRef<HTMLDivElement>(null);
@@ -230,6 +248,8 @@ const AICompanion = () => {
       localStorage.setItem(REMINDER_STORAGE_KEY, serializeReminderState(localReminders));
       const localSummaries = parseAppointmentSummaries(localStorage.getItem(APPOINTMENT_SUMMARY_STORAGE_KEY));
       if (localSummaries[0]) applyAppointmentSummary(localSummaries[0]);
+      setColdClearance(readColdClearance(localStorage));
+      setColdSessions(parseColdSessions(localStorage.getItem(ICE_BATH_STORAGE_KEY)));
       setHistoryLoaded(true);
       return;
     }
@@ -289,6 +309,8 @@ const AICompanion = () => {
       setReminderState(loadedReminders);
       localStorage.setItem(REMINDER_STORAGE_KEY, serializeReminderState(loadedReminders));
       await loadAppointmentSources(user.id);
+      setColdClearance(readColdClearance(localStorage));
+      await loadColdSessions(user.id);
       setHistoryLoaded(true);
     };
     load();
@@ -500,6 +522,79 @@ const AICompanion = () => {
     return ensureReminderDefaults(local, userId);
   };
 
+  const loadColdSessions = async (userId: string) => {
+    const local = parseColdSessions(localStorage.getItem(ICE_BATH_STORAGE_KEY));
+    try {
+      const { data, error } = await supabase
+        .from("companion_cold_sessions")
+        .select("*")
+        .eq("user_id", userId)
+        .order("created_at", { ascending: true });
+      if (!error && data) {
+        const rows = data
+          .map((row) => sessionFromRow(row as Record<string, unknown>))
+          .filter((row): row is ColdSessionRecord => Boolean(row));
+        setColdSessions(rows);
+        localStorage.setItem(ICE_BATH_STORAGE_KEY, serializeColdSessions(rows));
+        return;
+      }
+    } catch {
+      /* migration may not be applied yet */
+    }
+    setColdSessions(local);
+  };
+
+  const persistColdSession = async (session: ColdSessionRecord) => {
+    setColdSessions((prev) => {
+      const next = [...prev.filter((item) => item.id !== session.id), session];
+      localStorage.setItem(ICE_BATH_STORAGE_KEY, serializeColdSessions(next));
+      return next;
+    });
+    if (!user) return;
+    try {
+      const row = sessionToRow({ ...session, userId: user.id });
+      await supabase.from("companion_cold_sessions").upsert({
+        user_id: user.id,
+        tier: session.tier,
+        target_seconds: session.targetSeconds,
+        actual_seconds: session.actualSeconds,
+        water_temp_c: session.waterTempC,
+        head_state: session.headState,
+        status: session.status,
+        stop_reason: session.stopReason,
+        warmup_confirmed: session.warmupConfirmed,
+        takeaway: session.takeaway,
+        started_at: session.startedAt,
+        ended_at: session.endedAt,
+        created_at: session.createdAt,
+        ...(typeof row.id === "string" ? { id: row.id } : {}),
+      });
+    } catch {
+      /* local fallback already saved */
+    }
+  };
+
+  const saveColdTakeaway = async (text: string) => {
+    const item = {
+      id: `mem_${Math.random().toString(36).slice(2, 10)}`,
+      kind: "takeaway" as const,
+      content: text,
+      createdAt: new Date().toISOString(),
+    };
+    setMemory((prev) => [...prev, item]);
+    if (!user) return;
+    try {
+      await supabase.from("companion_memory").insert({
+        user_id: user.id,
+        kind: "takeaway",
+        content: text,
+        source: "user",
+      });
+    } catch {
+      /* local memory already updated */
+    }
+  };
+
   const persistGuidedSession = async (session: GuidedSessionState | null) => {
     persistLocalSession(session);
     if (!user || !session) return;
@@ -609,6 +704,9 @@ const AICompanion = () => {
           responseFormat: "json",
           guidedSession: audience === "carer" ? null : guidedSession,
           carerMode: audience === "carer",
+          coldClearance: audience === "carer" ? null : readColdClearance(localStorage),
+          isGuest: Boolean(isGuest && !user),
+          iceBathTurn: audience !== "carer" && iceBathOpen,
         }),
       });
 
@@ -1163,6 +1261,7 @@ const AICompanion = () => {
 
       {audience !== "carer" && checkInDone && (
         <div className="sticky top-[57px] z-20 px-4 pt-3 pb-2 max-w-lg mx-auto w-full bg-gray-950/95">
+          {!iceBathOpen && (
           <GuidedSessionsPanel
             pickerOpen={pickerOpen}
             step={guidedStep}
@@ -1187,6 +1286,8 @@ const AICompanion = () => {
             onSkipTakeaway={() => sendGuidedAction("skip_takeaway", { message: "No thanks" })}
             onTakeawayDraft={setTakeawayDraft}
           />
+          )}
+          {!iceBathOpen && (
           <div className="mt-3">
             <RemindersPanel
               open={remindersOpen}
@@ -1211,6 +1312,35 @@ const AICompanion = () => {
               onDropFollowUp={handleDropFollowUp}
             />
           </div>
+          )}
+          <div className="mt-3">
+            <IceBathPanel
+              open={iceBathOpen}
+              fogState={fogState}
+              clearance={coldClearance}
+              isGuest={Boolean(isGuest && !user)}
+              history={coldSessions}
+              userId={user?.id || "guest"}
+              onOpen={() => {
+                setColdClearance(readColdClearance(localStorage));
+                setIceBathOpen(true);
+                setAppointmentOpen(false);
+                setRemindersOpen(false);
+                setPickerOpen(false);
+              }}
+              onClose={() => setIceBathOpen(false)}
+              onPersist={(session) => {
+                void persistColdSession(session);
+              }}
+              onSaveTakeaway={(text) => {
+                void saveColdTakeaway(text);
+              }}
+              onBreathe={() => {
+                void sendMessage("I need a breather");
+              }}
+            />
+          </div>
+          {!iceBathOpen && (
           <div className="mt-3">
             <AppointmentSummaryPanel
               open={appointmentOpen}
@@ -1268,6 +1398,7 @@ const AICompanion = () => {
               onRevoke={handleRevokeAppointment}
             />
           </div>
+          )}
         </div>
       )}
 
@@ -1435,8 +1566,8 @@ const AICompanion = () => {
               }
             }}
             placeholder={isListening ? "Listening…" : audience === "carer" ? "Ask about caring for someone…" : "Talk to Phoenix…"}
-            rows={1}
-            className={`flex-1 bg-white/[0.04] border rounded-xl px-4 py-3 text-white placeholder:text-white/20 text-[15px] resize-none focus:outline-none min-h-[48px] max-h-[120px] ${isListening ? "border-orange-500/50 bg-orange-500/[0.06]" : "border-white/[0.08] focus:border-orange-500/30"}`}
+            rows={audience === "carer" ? 2 : 1}
+            className={`flex-1 bg-white/[0.04] border rounded-xl px-4 py-3 text-white placeholder:text-white/55 text-[15px] resize-none focus:outline-none min-h-[48px] max-h-[120px] ${audience === "carer" ? "min-h-[64px]" : ""} ${isListening ? "border-orange-500/50 bg-orange-500/[0.06]" : "border-white/[0.08] focus:border-orange-500/30"}`}
           />
           <Button onClick={toggleListening} className={`rounded-xl min-h-[48px] min-w-[48px] px-3 ${isListening ? "bg-red-500/30 text-red-300 border border-red-500/30" : "bg-white/[0.04] text-white/40 border border-white/[0.08]"}`}>
             {isListening ? <MicOff className="w-4 h-4" /> : <Mic className="w-4 h-4" />}

@@ -1,5 +1,7 @@
 import type { FogState, MemoryItem } from "./types.ts";
 import { formatMemoryBlock } from "./memory.ts";
+import { canStartColdSession, type ColdClearanceRecord } from "./coldClearance.ts";
+import { isLowLoad } from "./fog.ts";
 
 export const AI_PROVIDER = {
   gatewayUrl: "https://ai.gateway.lovable.dev/v1/chat/completions",
@@ -27,6 +29,7 @@ Boundaries:
 - Do not counsel in a crisis. If someone may be unsafe, keep the reply brief and warm and point them to human help.
 - Do not invent facts about the user. Only use what they actually said, or what is in the saved memory block.
 - Do not mention private family names.
+- Never suggest cold exposure, an ice bath, a cold shower, or a plunge unless the turn context says cold exposure is cleared. Even then, keep it gradual, never past 180 seconds, and never advise breath-holding or hyperventilation. Always say to check with their doctor first.
 
 Reply shape:
 - One clear next step.
@@ -47,6 +50,8 @@ export function buildTurnPrompt(opts: {
   memory: MemoryItem[];
   recap?: string | null;
   displayName: string;
+  coldClearance?: ColdClearanceRecord | null;
+  isGuest?: boolean;
 }): string {
   const fog = opts.fogState ?? "okay";
   const fogLine =
@@ -58,10 +63,21 @@ export function buildTurnPrompt(opts: {
     ? `LAST SESSION RECAP (use this; do not guess): ${opts.recap}`
     : "LAST SESSION RECAP: none saved.";
 
+  const clearance = canStartColdSession({
+    clearance: opts.coldClearance,
+    isGuest: opts.isGuest,
+  });
+  const coldLine = !clearance.allowed
+    ? "COLD EXPOSURE: locked. Never suggest cold exposure, an ice bath, a cold shower, a plunge, or Frost Forge. Tell them to check with their doctor and use the existing Cold Exposure safety check."
+    : isLowLoad(opts.fogState)
+      ? "COLD EXPOSURE: cleared, but today is Foggy or Wiped. Recommend skipping cold today and doing a quiet breather instead. No guilt. No streaks."
+      : "COLD EXPOSURE: cleared by the existing safety check. If they ask, keep it gradual and short. Never suggest breath-holding, hyperventilation, or more than 180 seconds. Always say to check with their doctor first.";
+
   return [
     `USER DISPLAY NAME: ${opts.displayName || "Friend"}`,
     fogLine,
     recapLine,
+    coldLine,
     "SAVED MEMORY (only what the user actually said):",
     formatMemoryBlock(opts.memory),
   ].join("\n");

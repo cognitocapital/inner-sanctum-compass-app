@@ -179,6 +179,9 @@ serve(async (req) => {
         takeaway: carerMode ? null : body.takeaway || null,
         takeawayConfirmed: carerMode ? false : Boolean(body.takeawayConfirmed),
         carerMode,
+        coldClearance: carerMode ? null : body.coldClearance || null,
+        isGuest: Boolean(body.isGuest),
+        iceBathTurn: carerMode ? false : Boolean(body.iceBathTurn),
       },
       apiKey
         ? {
@@ -190,6 +193,8 @@ serve(async (req) => {
                     memory,
                     recap,
                     displayName,
+                    coldClearance: body.coldClearance || null,
+                    isGuest: Boolean(body.isGuest),
                   });
               const aiResponse = await fetch(gatewayUrl, {
                 method: "POST",

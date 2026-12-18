@@ -19,6 +19,12 @@ import BodyHeatMap from "@/components/ice/BodyHeatMap";
 import DopamineGraph from "@/components/ice/DopamineGraph";
 import FrostSafetyQuiz from "@/components/ice/FrostSafetyQuiz";
 import { cn } from "@/lib/utils";
+import { useAuth } from "@/contexts/AuthContext";
+import {
+  clearanceFromQuizResult,
+  pendingColdClearance,
+  writeColdClearance,
+} from "@/lib/companion/coldClearance";
 
 // Warrior tiers for gamification
 const WARRIOR_TIERS = [
@@ -74,6 +80,7 @@ const moodOptions = [
 ];
 
 const ColdExposure = () => {
+  const { isGuest } = useAuth();
   const [showSafetyQuiz, setShowSafetyQuiz] = useState(true);
   const [safetyPassed, setSafetyPassed] = useState(false);
   const [safetyRecommendations, setSafetyRecommendations] = useState<string[]>([]);
@@ -104,6 +111,10 @@ const ColdExposure = () => {
   // Get recommended week from ladder
   const currentWeek = Math.min(12, Math.floor(completedSessions / 7) + 1);
   const recommendedDuration = ADAPTATION_LADDER.find(l => l.week === currentWeek)?.duration || 30;
+
+  useEffect(() => {
+    writeColdClearance(pendingColdClearance(isGuest), localStorage);
+  }, [isGuest]);
 
   // Load data from localStorage
   useEffect(() => {
@@ -160,6 +171,7 @@ const ColdExposure = () => {
   }, [isActive, timeLeft, phase, selectedDuration]);
 
   const handleSafetyComplete = (passed: boolean, recommendations: string[]) => {
+    writeColdClearance(clearanceFromQuizResult(passed, { isGuest }), localStorage);
     setSafetyPassed(passed);
     setSafetyRecommendations(recommendations);
     setShowSafetyQuiz(false);
