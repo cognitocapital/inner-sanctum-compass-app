@@ -443,7 +443,7 @@ export const PHOENIX_RISING_WEEKS: PhoenixWeekData[] = [
     chapter: "The Power of Gratitude",
     theme: "Appreciation",
     quote: "Gratitude turns what we have into enough.",
-    manuscriptExcerpt: "Bailey's report card reminded me of what really matters. The small moments are everything...",
+    manuscriptExcerpt: "A report card reminded me of what really matters. The small moments are everything...",
     audioPath: "/audio/chapter13.mp3",
     chapterPath: "/chapter-13",
     practice: {

@@ -15,6 +15,7 @@ export function ClinicianLinkManager() {
   const [scope, setScope] = useState({
     assessments: true,
     red_flags: true,
+    alerts: false,
     checkins: true,
     journal: false,
   });
@@ -49,6 +50,7 @@ export function ClinicianLinkManager() {
           {[
             { k: "assessments", label: "Validated assessments (RPQ, PHQ-9, GAD-7, PCL-5, NSI, GOSE)" },
             { k: "red_flags", label: "Safety red-flag events" },
+            { k: "alerts", label: "Email and in-app crisis alerts (not monitored 24/7)" },
             { k: "checkins", label: "Daily check-ins" },
             { k: "journal", label: "Journal entries marked as shared" },
           ].map((row) => (

@@ -57,6 +57,9 @@ Deno.serve(async (req) => {
     // Delete rows from every user-owned table
     const tables = [
       "ai_companion_logs",
+      "companion_checkins",
+      "companion_memory",
+      "companion_alert_emails",
       "ai_recommendations",
       "brain_region_views",
       "brain_scan_markers",
