@@ -51,6 +51,12 @@ import {
   type GuidedSessionState,
   type GuidedSessionType,
 } from "./guidedSessions";
+import {
+  carerGuideReply,
+  deterministicCarerReply,
+  matchCarerGuide,
+  sanitizeCarerContext,
+} from "./carerMode";
 
 function newId(prefix: string): string {
   return `${prefix}_${Math.random().toString(36).slice(2, 10)}`;
@@ -258,10 +264,80 @@ function dropOrStopAcute(state: GuidedSessionState, now: Date): GuidedSessionSta
   return { ...state, status: "stopped", takeawayOffered: false, updatedAt: now.toISOString() };
 }
 
+async function runCarerTurn(
+  input: CompanionTurnInput,
+  model?: ModelClient,
+): Promise<CompanionTurnResult> {
+  const now = input.now ?? new Date();
+  const sanitized = sanitizeCarerContext({
+    message: input.message,
+    history: input.history,
+    displayName: input.displayName,
+  });
+
+  const earlyCrisis = detectCrisis({
+    message: sanitized.message,
+    history: sanitized.history,
+  });
+  if (earlyCrisis.triggered) {
+    return crisisResult(input, earlyCrisis.matched, [], now);
+  }
+
+  let reply = "";
+  let usedDeterministicPath = true;
+  let modelCrisisFlag = Boolean(input.modelCrisisFlag);
+  const guide = matchCarerGuide(sanitized.message);
+
+  if (guide) {
+    reply = carerGuideReply(guide);
+  } else if (model) {
+    usedDeterministicPath = false;
+    const raw = await model.complete([{ role: "user", content: sanitized.message }]);
+    const parsed = parseModelOutput(raw);
+    reply = parsed.reply;
+    modelCrisisFlag = modelCrisisFlag || parsed.crisisFlag;
+  } else {
+    reply = deterministicCarerReply(sanitized.message) || carerGuideReply({
+      id: "help_without_hovering",
+      title: "How to help without hovering",
+      body: "Offer one small, practical thing. Ask before you jump in.",
+    });
+  }
+
+  const backupCrisis = detectCrisis({
+    message: sanitized.message,
+    history: sanitized.history,
+    modelCrisisFlag,
+  });
+  if (backupCrisis.triggered) {
+    return crisisResult(input, backupCrisis.matched, [], now);
+  }
+
+  const guarded = applyMedicalGuard(sanitized.message, reply);
+  return {
+    reply: guarded.reply,
+    crisis: false,
+    crisisContacts: [],
+    crisisLogged: false,
+    alertsNotMonitored247: false,
+    fogState: null,
+    recap: null,
+    savedMemory: [],
+    deletedMemoryIds: [],
+    emailPayloads: [],
+    usedDeterministicPath,
+    medicalGuardApplied: guarded.applied,
+  };
+}
+
 export async function runCompanionTurn(
   input: CompanionTurnInput,
   model?: ModelClient,
 ): Promise<CompanionTurnResult> {
+  if (input.carerMode) {
+    return runCarerTurn(input, model);
+  }
+
   const now = input.now ?? new Date();
   const savedMemory: MemoryItem[] = [];
   const extracted = extractExplicitMemory(input.message, now).map((item) => ({

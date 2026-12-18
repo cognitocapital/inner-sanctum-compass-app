@@ -62,6 +62,15 @@ interface ReportData {
     activityTrend: 'increasing' | 'stable' | 'decreasing' | 'insufficient_data';
     clinicalTrend: string;
   };
+  appointmentSummaries?: Array<{
+    title: string;
+    periodDays: number;
+    summaryMarkdown: string;
+    reviewedAt: string | null;
+    sharedAt: string | null;
+    revokedAt: string | null;
+    createdAt: string;
+  }>;
   generatedAt: string;
 }
 
@@ -95,7 +104,7 @@ serve(async (req) => {
     }
 
     // Fetch all relevant data
-    const [profileRes, progressRes, assessmentsRes, sessionsRes, checkinsRes, journalRes, redFlagsRes] = await Promise.all([
+    const [profileRes, progressRes, assessmentsRes, sessionsRes, checkinsRes, journalRes, redFlagsRes, appointmentRes] = await Promise.all([
       supabase.from("profiles").select("*").eq("id", user.id).single(),
       supabase.from("user_progress").select("*").eq("user_id", user.id).single(),
       supabase.from("clinical_assessments").select("*").eq("user_id", user.id).order("created_at", { ascending: false }),
@@ -103,6 +112,7 @@ serve(async (req) => {
       supabase.from("daily_checkins").select("*").eq("user_id", user.id).order("check_date", { ascending: false }).limit(30),
       supabase.from("user_journal_entries").select("*").eq("user_id", user.id).order("created_at", { ascending: false }).limit(20),
       supabase.from("clinical_red_flag_events").select("*").eq("user_id", user.id).order("created_at", { ascending: false }).limit(50),
+      supabase.from("companion_appointment_summaries").select("*").eq("user_id", user.id).order("created_at", { ascending: false }),
     ]);
 
     const profile = profileRes.data;
@@ -112,6 +122,7 @@ serve(async (req) => {
     const checkins = checkinsRes.data || [];
     const journal = journalRes.data || [];
     const redFlags = redFlagsRes.data || [];
+    const appointmentSummaries = appointmentRes.data || [];
 
     // Calculate session summary
     const moduleBreakdown: Record<string, { sessions: number; minutes: number }> = {};
@@ -195,6 +206,23 @@ serve(async (req) => {
         activityTrend,
         clinicalTrend,
       },
+      appointmentSummaries: appointmentSummaries.map((row: {
+        title: string;
+        period_days: number;
+        summary_markdown: string;
+        reviewed_at: string | null;
+        shared_at: string | null;
+        revoked_at: string | null;
+        created_at: string;
+      }) => ({
+        title: row.title,
+        periodDays: row.period_days,
+        summaryMarkdown: row.summary_markdown,
+        reviewedAt: row.reviewed_at,
+        sharedAt: row.shared_at,
+        revokedAt: row.revoked_at,
+        createdAt: row.created_at,
+      })),
       generatedAt: new Date().toISOString(),
     };
 
@@ -418,6 +446,20 @@ function generateHTMLReport(report: ReportData): string {
         <div style="white-space:pre-wrap; font-size:13px; line-height:1.5;">${escapeHtml(o.content)}</div>
       </div>
     `).join('') : '<p>No journal observations recorded</p>'}
+  </div>
+
+  <div class="section">
+    <h2>Appointment notes</h2>
+    <p style="color:#94a3b8; font-size:12px; margin-top:-6px;">Personal recovery notes prepared by the user from lived-experience tracking — not a clinical diagnosis or medical record.</p>
+    ${(report.appointmentSummaries && report.appointmentSummaries.length > 0) ? report.appointmentSummaries.map(item => `
+      <div style="background:#0f172a; padding:14px; border-radius:8px; margin-bottom:10px; border-left:3px solid #f97316;">
+        <div style="display:flex; justify-content:space-between; font-size:12px; color:#94a3b8; margin-bottom:6px;">
+          <span><strong style="color:#e2e8f0;">${escapeHtml(item.title)}</strong> · last ${item.periodDays} days</span>
+          <span>${new Date(item.createdAt).toLocaleDateString()}</span>
+        </div>
+        <div style="white-space:pre-wrap; font-size:13px; line-height:1.5;">${escapeHtml(item.summaryMarkdown)}</div>
+      </div>
+    `).join('') : '<p>No appointment notes saved</p>'}
   </div>
 
   <div class="section">
