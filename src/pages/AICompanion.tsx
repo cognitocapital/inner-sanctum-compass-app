@@ -12,10 +12,42 @@ import { CrisisSupport } from "@/components/ui/crisis-support";
 import { COMPANION_PRIVACY_NOTICE, MEDICAL_DISCLAIMER } from "@/lib/companion/privacy";
 import { FOGGY_QUICK_REPLIES, isLowLoad } from "@/lib/companion/fog";
 import { openingReply } from "@/lib/companion/session";
-import type { CrisisContact, FogState, MemoryItem } from "@/lib/companion/types";
+import type { CheckInRecord, ClinicianLink, CrisisContact, FogState, MemoryItem } from "@/lib/companion/types";
 import { CRISIS_CONTACTS } from "@/lib/companion/types";
 import { GuidedSessionsPanel } from "@/components/companion/GuidedSessionsPanel";
 import { RemindersPanel } from "@/components/companion/RemindersPanel";
+import { AppointmentSummaryPanel } from "@/components/companion/AppointmentSummaryPanel";
+import { AudienceToggle, CarerModePanel } from "@/components/companion/CarerModePanel";
+import {
+  appointmentDownloadName,
+  compileAppointmentSummary,
+  confirmAppointmentReview,
+  editAppointmentSummary,
+  removeNoteFromDraft,
+  renderAppointmentMarkdown,
+  revokeAppointmentSummary,
+  shareAppointmentSummary,
+  summaryToPlainText,
+  updateDraftNote,
+  type AppointmentPeriodDays,
+  type AppointmentSummary,
+  type AppointmentSummaryDraft,
+} from "@/lib/companion/appointmentSummary";
+import {
+  APPOINTMENT_SUMMARY_STORAGE_KEY,
+  appointmentSummaryFromRow,
+  appointmentSummaryToRow,
+  parseAppointmentSummaries,
+  serializeAppointmentSummaries,
+} from "@/lib/companion/appointmentSummaryStore";
+import {
+  CARER_MODE_STORAGE_KEY,
+  carerGuideReply,
+  carerOpeningReply,
+  parseAudience,
+  type CarerGuide,
+  type CompanionAudience,
+} from "@/lib/companion/carerMode";
 import {
   currentStepView,
   whereWasIForSession,
@@ -110,7 +142,22 @@ const AICompanion = () => {
   const [remindersOpen, setRemindersOpen] = useState(false);
   const [reminderState, setReminderState] = useState<ReminderStoreState>(emptyReminderState());
   const [dueCard, setDueCard] = useState<DueReminder | null>(null);
+  const [audience, setAudience] = useState<CompanionAudience>(() =>
+    parseAudience(typeof localStorage === "undefined" ? null : localStorage.getItem(CARER_MODE_STORAGE_KEY)),
+  );
+  const [carerMessages, setCarerMessages] = useState<Msg[]>([]);
+  const [appointmentOpen, setAppointmentOpen] = useState(false);
+  const [appointmentDraft, setAppointmentDraft] = useState<AppointmentSummaryDraft | null>(null);
+  const [appointmentSummary, setAppointmentSummary] = useState<AppointmentSummary | null>(null);
+  const [appointmentMarkdown, setAppointmentMarkdown] = useState("");
+  const [appointmentQuestions, setAppointmentQuestions] = useState("");
+  const [appointmentReviewed, setAppointmentReviewed] = useState(false);
+  const [appointmentStatus, setAppointmentStatus] = useState<string | null>(null);
+  const [checkInHistory, setCheckInHistory] = useState<CheckInRecord[]>([]);
+  const [linkedClinician, setLinkedClinician] = useState<ClinicianLink | null>(null);
+  const [savedTakeaway, setSavedTakeaway] = useState<string | null>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const chatScrollRef = useRef<HTMLDivElement>(null);
   const checkInRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const recognitionRef = useRef<{ start: () => void; stop: () => void; abort: () => void } | null>(null);
@@ -172,6 +219,7 @@ const AICompanion = () => {
   useEffect(() => {
     if (!user) {
       restoreLocalCheckIn();
+      setCheckInHistory(loadLocalCheckInHistory());
       const local = parseSession(localStorage.getItem(GUIDED_SESSION_STORAGE_KEY));
       if (local) applySession(local);
       const localReminders = ensureReminderDefaults(
@@ -180,18 +228,24 @@ const AICompanion = () => {
       );
       setReminderState(localReminders);
       localStorage.setItem(REMINDER_STORAGE_KEY, serializeReminderState(localReminders));
+      const localSummaries = parseAppointmentSummaries(localStorage.getItem(APPOINTMENT_SUMMARY_STORAGE_KEY));
+      if (localSummaries[0]) applyAppointmentSummary(localSummaries[0]);
       setHistoryLoaded(true);
       return;
     }
     const load = async () => {
       const { data } = await supabase
         .from("ai_companion_logs")
-        .select("role, content")
+        .select("role, content, context_snapshot")
         .eq("user_id", user.id)
         .order("created_at", { ascending: true })
         .limit(40);
       if (data && data.length > 0) {
-        setMessages(data.map((d) => ({ role: d.role as "user" | "assistant", content: d.content })));
+        setMessages(
+          data
+            .filter((d) => !(d.context_snapshot as { carerMode?: boolean } | null)?.carerMode)
+            .map((d) => ({ role: d.role as "user" | "assistant", content: d.content })),
+        );
       }
 
       const today = new Date().toISOString().slice(0, 10);
@@ -227,10 +281,14 @@ const AICompanion = () => {
       }
 
       const loadedSession = await loadGuidedSession(user.id);
-      if (loadedSession) applySession(loadedSession);
+      if (loadedSession) {
+        applySession(loadedSession);
+        if (loadedSession.savedTakeaway) setSavedTakeaway(loadedSession.savedTakeaway);
+      }
       const loadedReminders = await loadReminders(user.id);
       setReminderState(loadedReminders);
       localStorage.setItem(REMINDER_STORAGE_KEY, serializeReminderState(loadedReminders));
+      await loadAppointmentSources(user.id);
       setHistoryLoaded(true);
     };
     load();
@@ -249,18 +307,20 @@ const AICompanion = () => {
 
   useEffect(() => {
     if (!autoRead || isLoading) return;
-    const lastIdx = messages.length - 1;
-    const lastMsg = messages[lastIdx];
+    const current = audience === "carer" ? carerMessages : messages;
+    const lastIdx = current.length - 1;
+    const lastMsg = current[lastIdx];
     if (lastMsg?.role === "assistant" && lastIdx > lastReadIdxRef.current) {
       lastReadIdxRef.current = lastIdx;
       speakText(lastMsg.content, lastIdx);
     }
-  }, [messages, isLoading, autoRead]);
+  }, [messages, carerMessages, audience, isLoading, autoRead]);
 
   useEffect(() => {
     if (guidedStep) return;
+    if (audience === "carer") return;
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [messages, crisisActive, guidedStep]);
+  }, [messages, audience, crisisActive, guidedStep]);
 
   const restoreLocalCheckIn = () => {
     try {
@@ -284,6 +344,14 @@ const AICompanion = () => {
       "phoenix_companion_checkin",
       JSON.stringify({ date: new Date().toISOString().slice(0, 10), fogState: state }),
     );
+    if (state) {
+      const nextHistory = upsertLocalCheckInHistory({
+        date: new Date().toISOString().slice(0, 10),
+        fogState: state,
+        note: note.trim() || null,
+      });
+      setCheckInHistory(nextHistory);
+    }
     if (state) {
       setMessages((prev) =>
         prev.length === 0 ? [{ role: "assistant", content: openingReply(state, recap) }] : prev,
@@ -490,7 +558,11 @@ const AICompanion = () => {
     }
     setInput("");
     const userMsg: Msg = { role: "user", content: text };
-    setMessages((prev) => [...prev, userMsg]);
+    if (audience === "carer") {
+      setCarerMessages((prev) => [...prev, userMsg]);
+    } else {
+      setMessages((prev) => [...prev, userMsg]);
+    }
     setIsLoading(true);
     setChatError(null);
 
@@ -498,6 +570,24 @@ const AICompanion = () => {
       const session = await supabase.auth.getSession();
       const token = session.data.session?.access_token;
       if (!token) {
+        if (audience === "carer") {
+          const local = await runCompanionTurn({
+            userId: "guest",
+            displayName: "Friend",
+            message: text,
+            history: carerMessages,
+            memory: [],
+            linkedClinicians: [],
+            carerMode: true,
+          });
+          if (local.crisis) {
+            setCrisisActive(true);
+            setCrisisContacts(local.crisisContacts.length ? local.crisisContacts : CRISIS_CONTACTS);
+          }
+          setCarerMessages((prev) => [...prev, { role: "assistant", content: local.reply }]);
+          setIsLoading(false);
+          return;
+        }
         const message = "Please sign in to chat with Phoenix. Guest mode can look around, but replies need an account.";
         setChatError(message);
         toast({ title: "Sign in required", description: message, variant: "destructive" });
@@ -514,10 +604,11 @@ const AICompanion = () => {
           apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
         },
         body: JSON.stringify({
-          messages: [...messages, userMsg],
-          fogState,
+          messages: audience === "carer" ? [...carerMessages, userMsg] : [...messages, userMsg],
+          fogState: audience === "carer" ? null : fogState,
           responseFormat: "json",
-          guidedSession,
+          guidedSession: audience === "carer" ? null : guidedSession,
+          carerMode: audience === "carer",
         }),
       });
 
@@ -545,9 +636,15 @@ const AICompanion = () => {
         applySession(payload.guidedSession as GuidedSessionState);
         await persistGuidedSession(payload.guidedSession as GuidedSessionState);
       }
-      if (payload.recap) setRecap(payload.recap);
-      if (reply) setMessages((prev) => [...prev, { role: "assistant", content: reply }]);
-      await refreshMemory();
+      if (payload.recap && audience !== "carer") setRecap(payload.recap);
+      if (reply) {
+        if (audience === "carer") {
+          setCarerMessages((prev) => [...prev, { role: "assistant", content: reply }]);
+        } else {
+          setMessages((prev) => [...prev, { role: "assistant", content: reply }]);
+        }
+      }
+      if (audience !== "carer") await refreshMemory();
     } catch (e) {
       console.error("Companion error:", e);
       setChatError("Couldn't reach Phoenix. Try again.");
@@ -813,6 +910,209 @@ const AICompanion = () => {
     setTimeout(() => inputRef.current?.focus(), 50);
   };
 
+  const applyAppointmentSummary = (summary: AppointmentSummary) => {
+    setAppointmentSummary(summary);
+    setAppointmentMarkdown(summary.summaryMarkdown);
+    setAppointmentReviewed(Boolean(summary.reviewedAt));
+  };
+
+  const persistAppointmentSummaries = async (summaries: AppointmentSummary[]) => {
+    localStorage.setItem(APPOINTMENT_SUMMARY_STORAGE_KEY, serializeAppointmentSummaries(summaries));
+    if (!user) return;
+    try {
+      if (summaries.length > 0) {
+        await supabase.from("companion_appointment_summaries").upsert(summaries.map((item) => appointmentSummaryToRow(item)));
+      }
+    } catch {
+      /* local fallback already saved */
+    }
+  };
+
+  const loadAppointmentSources = async (userId: string) => {
+    setCheckInHistory(loadLocalCheckInHistory());
+    try {
+      const { data: checkins } = await supabase
+        .from("companion_checkins")
+        .select("check_date, fog_state, note")
+        .eq("user_id", userId)
+        .order("check_date", { ascending: true });
+      if (checkins) {
+        setCheckInHistory(
+          checkins.map((row) => ({
+            date: row.check_date,
+            fogState: row.fog_state as FogState,
+            note: row.note,
+          })),
+        );
+      }
+    } catch {
+      /* local history already loaded */
+    }
+
+    try {
+      const { data } = await supabase
+        .from("companion_appointment_summaries")
+        .select("*")
+        .eq("user_id", userId)
+        .order("created_at", { ascending: false });
+      const rows = (data || [])
+        .map((row) => appointmentSummaryFromRow(row as Record<string, unknown>))
+        .filter((row): row is AppointmentSummary => Boolean(row));
+      if (rows[0]) {
+        applyAppointmentSummary(rows[0]);
+        localStorage.setItem(APPOINTMENT_SUMMARY_STORAGE_KEY, serializeAppointmentSummaries(rows));
+      } else {
+        const local = parseAppointmentSummaries(localStorage.getItem(APPOINTMENT_SUMMARY_STORAGE_KEY));
+        if (local[0]) applyAppointmentSummary(local[0]);
+      }
+    } catch {
+      const local = parseAppointmentSummaries(localStorage.getItem(APPOINTMENT_SUMMARY_STORAGE_KEY));
+      if (local[0]) applyAppointmentSummary(local[0]);
+    }
+
+    try {
+      const { data: links } = await supabase
+        .from("patient_clinician_links")
+        .select("clinician_id, status")
+        .eq("patient_id", userId)
+        .eq("status", "active")
+        .not("clinician_id", "is", null)
+        .limit(1);
+      const clinicianId = links?.[0]?.clinician_id;
+      if (clinicianId) {
+        const { data: verified } = await supabase.rpc("is_verified_clinician", { _user_id: clinicianId });
+        const { data: profile } = await supabase.from("profiles").select("display_name").eq("id", clinicianId).maybeSingle();
+        setLinkedClinician({
+          clinicianId,
+          clinicianName: profile?.display_name || "Clinician",
+          verified: Boolean(verified),
+          linked: true,
+          alertsOptIn: false,
+        });
+      }
+    } catch {
+      setLinkedClinician(null);
+    }
+  };
+
+  const rebuildAppointmentMarkdown = (draft: AppointmentSummaryDraft, questions: string) => {
+    const nextDraft = {
+      ...draft,
+      questions: questions.split("\n").map((line) => line.replace(/^\s*[-*]\s*/, "").trim()).filter(Boolean),
+    };
+    setAppointmentDraft(nextDraft);
+    const markdown = renderAppointmentMarkdown(nextDraft);
+    setAppointmentMarkdown(markdown);
+    return { draft: nextDraft, markdown };
+  };
+
+  const handleGenerateAppointment = (periodDays: AppointmentPeriodDays) => {
+    const compiled = compileAppointmentSummary({
+      userId: user?.id || "guest",
+      periodDays,
+      checkIns: checkInHistory,
+      memory,
+      takeaways: savedTakeaway ? [{ id: "session-takeaway", content: savedTakeaway }] : [],
+      questions: appointmentQuestions.split("\n").map((line) => line.trim()).filter(Boolean),
+    });
+    setAppointmentDraft(compiled.draft);
+    applyAppointmentSummary(compiled.summary);
+    setAppointmentReviewed(false);
+    setAppointmentStatus("Notes ready. Read them, then confirm before you copy or share.");
+    void persistAppointmentSummaries([compiled.summary]);
+  };
+
+  const handleAppointmentMarkdown = (value: string) => {
+    setAppointmentMarkdown(value);
+    setAppointmentReviewed(false);
+    if (!appointmentSummary) return;
+    const edited = editAppointmentSummary(appointmentSummary, value);
+    setAppointmentSummary(edited);
+    void persistAppointmentSummaries([edited]);
+  };
+
+  const handleConfirmAppointmentReview = () => {
+    if (!appointmentSummary) return;
+    const reviewed = confirmAppointmentReview({
+      ...appointmentSummary,
+      summaryMarkdown: appointmentMarkdown,
+    });
+    applyAppointmentSummary(reviewed);
+    setAppointmentStatus("You confirmed these notes. You can copy, download, or share.");
+    void persistAppointmentSummaries([reviewed]);
+  };
+
+  const handleCopyAppointment = async () => {
+    if (!appointmentReviewed) {
+      setAppointmentStatus("Please confirm you've read the notes first.");
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(summaryToPlainText(appointmentMarkdown));
+      setAppointmentStatus("Copied. You can paste this into a note or email.");
+    } catch {
+      setAppointmentStatus("Copy didn't work in this browser. Try Download instead.");
+    }
+  };
+
+  const handleDownloadAppointment = () => {
+    if (!appointmentSummary || !appointmentReviewed) {
+      setAppointmentStatus("Please confirm you've read the notes first.");
+      return;
+    }
+    const blob = new Blob([appointmentMarkdown], { type: "text/markdown" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = appointmentDownloadName(appointmentSummary.periodDays);
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+    setAppointmentStatus("Downloaded. You can take this to any GP, OT, or psychologist.");
+  };
+
+  const handleShareAppointment = () => {
+    if (!appointmentSummary) return;
+    const result = shareAppointmentSummary({
+      summary: { ...appointmentSummary, summaryMarkdown: appointmentMarkdown },
+      clinician: linkedClinician,
+    });
+    if (result.ok === false) {
+      setAppointmentStatus(result.reason);
+      return;
+    }
+    applyAppointmentSummary(result.summary);
+    setAppointmentStatus("Shared with your verified clinician. You can revoke this in one tap.");
+    void persistAppointmentSummaries([result.summary]);
+  };
+
+  const handleRevokeAppointment = () => {
+    if (!appointmentSummary) return;
+    const revoked = revokeAppointmentSummary(appointmentSummary);
+    applyAppointmentSummary(revoked);
+    setAppointmentReviewed(false);
+    setAppointmentStatus("Sharing revoked. Your clinician can no longer open these notes.");
+    void persistAppointmentSummaries([revoked]);
+  };
+
+  const switchAudience = (next: CompanionAudience) => {
+    setAudience(next);
+    localStorage.setItem(CARER_MODE_STORAGE_KEY, next);
+    setCrisisActive(false);
+    setChatError(null);
+    if (next === "carer" && carerMessages.length === 0) {
+      setCarerMessages([{ role: "assistant", content: carerOpeningReply() }]);
+    }
+    setTimeout(() => chatScrollRef.current?.scrollTo({ top: 0, behavior: "smooth" }), 50);
+  };
+
+  const handleCarerGuide = (guide: CarerGuide) => {
+    setCarerMessages((prev) => [...prev, { role: "assistant", content: carerGuideReply(guide) }]);
+    setTimeout(() => messagesEndRef.current?.scrollIntoView({ behavior: "smooth" }), 50);
+  };
+
+  const visibleMessages = audience === "carer" ? carerMessages : messages;
   const lowLoad = isLowLoad(fogState);
   const resumeOffer =
     guidedSession && ["paused", "active"].includes(guidedSession.status) && guidedStep?.status !== "active"
@@ -857,7 +1157,11 @@ const AICompanion = () => {
         </div>
       </header>
 
-      {checkInDone && (
+      <div className="px-4 pt-3 max-w-lg mx-auto w-full">
+        <AudienceToggle audience={audience} onAudience={switchAudience} />
+      </div>
+
+      {audience !== "carer" && checkInDone && (
         <div className="sticky top-[57px] z-20 px-4 pt-3 pb-2 max-w-lg mx-auto w-full bg-gray-950/95">
           <GuidedSessionsPanel
             pickerOpen={pickerOpen}
@@ -907,10 +1211,67 @@ const AICompanion = () => {
               onDropFollowUp={handleDropFollowUp}
             />
           </div>
+          <div className="mt-3">
+            <AppointmentSummaryPanel
+              open={appointmentOpen}
+              busy={isLoading}
+              draft={appointmentDraft}
+              summary={appointmentSummary}
+              markdown={appointmentMarkdown}
+              questionsText={appointmentQuestions}
+              reviewConfirmed={appointmentReviewed}
+              linkedClinician={linkedClinician}
+              statusMessage={appointmentStatus}
+              onOpen={() => {
+                setAppointmentOpen(true);
+                setRemindersOpen(false);
+                setPickerOpen(false);
+              }}
+              onClose={() => setAppointmentOpen(false)}
+              onGenerate={handleGenerateAppointment}
+              onMarkdownChange={handleAppointmentMarkdown}
+              onQuestionsChange={(value) => {
+                setAppointmentQuestions(value);
+                if (appointmentDraft) {
+                  const rebuilt = rebuildAppointmentMarkdown(appointmentDraft, value);
+                  if (appointmentSummary) {
+                    const edited = editAppointmentSummary(appointmentSummary, rebuilt.markdown);
+                    setAppointmentSummary(edited);
+                    setAppointmentReviewed(false);
+                  }
+                }
+              }}
+              onRemoveNote={(noteId) => {
+                if (!appointmentDraft) return;
+                const next = removeNoteFromDraft(appointmentDraft, noteId);
+                const rebuilt = rebuildAppointmentMarkdown(next, appointmentQuestions);
+                if (appointmentSummary) {
+                  const edited = editAppointmentSummary(appointmentSummary, rebuilt.markdown);
+                  setAppointmentSummary(edited);
+                  setAppointmentReviewed(false);
+                }
+              }}
+              onEditNote={(noteId, content) => {
+                if (!appointmentDraft) return;
+                const next = updateDraftNote(appointmentDraft, noteId, content);
+                const rebuilt = rebuildAppointmentMarkdown(next, appointmentQuestions);
+                if (appointmentSummary) {
+                  const edited = editAppointmentSummary(appointmentSummary, rebuilt.markdown);
+                  setAppointmentSummary(edited);
+                  setAppointmentReviewed(false);
+                }
+              }}
+              onConfirmReview={handleConfirmAppointmentReview}
+              onCopy={handleCopyAppointment}
+              onDownload={handleDownloadAppointment}
+              onShare={handleShareAppointment}
+              onRevoke={handleRevokeAppointment}
+            />
+          </div>
         </div>
       )}
 
-      {!checkInDone && historyLoaded && (
+      {audience !== "carer" && !checkInDone && historyLoaded && (
         <div className="px-4 pt-6 max-w-lg mx-auto w-full" ref={checkInRef}>
           <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-5 space-y-4">
             <h2 className="text-2xl font-serif">How's the head today?</h2>
@@ -959,14 +1320,24 @@ const AICompanion = () => {
         </div>
       )}
 
-      <div className="flex-1 overflow-y-auto px-4 py-4 space-y-4 max-w-lg mx-auto w-full">
-        {recap && checkInDone && (
+      <div ref={chatScrollRef} className="flex-1 overflow-y-auto px-4 py-4 space-y-4 max-w-lg mx-auto w-full">
+        {audience === "carer" && (
+          <CarerModePanel
+            audience={audience}
+            onGuide={handleCarerGuide}
+            onQuickReply={(label) => {
+              void sendMessage(label);
+              setTimeout(() => messagesEndRef.current?.scrollIntoView({ behavior: "smooth" }), 80);
+            }}
+          />
+        )}
+        {audience !== "carer" && recap && checkInDone && (
           <div className="rounded-xl border border-orange-500/20 bg-orange-500/10 px-4 py-3 text-sm text-orange-100">
             {recap}
           </div>
         )}
 
-        {messages.length === 0 && historyLoaded && checkInDone && (
+        {audience !== "carer" && messages.length === 0 && historyLoaded && checkInDone && (
           <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="text-center py-10 space-y-4">
             <h2 className="text-xl font-serif text-white">Hey, I'm Phoenix</h2>
             <p className="text-sm text-white/40 max-w-xs mx-auto leading-relaxed">
@@ -975,7 +1346,7 @@ const AICompanion = () => {
           </motion.div>
         )}
 
-        {messages.map((msg, i) => (
+        {visibleMessages.map((msg, i) => (
           <motion.div key={i} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className={`flex ${msg.role === "user" ? "justify-end" : "justify-start"}`}>
             <div className={`max-w-[85%] rounded-2xl px-4 py-3 text-[15px] leading-relaxed ${msg.role === "user" ? "bg-orange-500/20 text-white/90 rounded-br-md" : "bg-white/[0.04] text-white/80 border border-white/[0.06] rounded-bl-md"}`}>
               {msg.role === "assistant" ? (
@@ -1021,7 +1392,7 @@ const AICompanion = () => {
           </div>
         )}
 
-        {isLoading && messages[messages.length - 1]?.role !== "assistant" && (
+        {isLoading && visibleMessages[visibleMessages.length - 1]?.role !== "assistant" && (
           <div className="flex justify-start">
             <div className="bg-white/[0.04] border border-white/[0.06] rounded-2xl rounded-bl-md px-4 py-3">
               <Loader2 className="w-4 h-4 animate-spin text-orange-400" />
@@ -1032,7 +1403,7 @@ const AICompanion = () => {
       </div>
 
       <div className="sticky bottom-0 bg-gray-950/95 backdrop-blur-md border-t border-white/[0.04] p-4">
-        {lowLoad && checkInDone && guidedStep?.status !== "active" && (
+        {audience !== "carer" && lowLoad && checkInDone && guidedStep?.status !== "active" && (
           <div className="max-w-lg mx-auto grid grid-cols-2 gap-2 mb-3">
             {FOGGY_QUICK_REPLIES.map((label) => (
               <button
@@ -1063,7 +1434,7 @@ const AICompanion = () => {
                 sendMessage();
               }
             }}
-            placeholder={isListening ? "Listening…" : "Talk to Phoenix…"}
+            placeholder={isListening ? "Listening…" : audience === "carer" ? "Ask about caring for someone…" : "Talk to Phoenix…"}
             rows={1}
             className={`flex-1 bg-white/[0.04] border rounded-xl px-4 py-3 text-white placeholder:text-white/20 text-[15px] resize-none focus:outline-none min-h-[48px] max-h-[120px] ${isListening ? "border-orange-500/50 bg-orange-500/[0.06]" : "border-white/[0.08] focus:border-orange-500/30"}`}
           />
@@ -1075,10 +1446,14 @@ const AICompanion = () => {
           </Button>
         </div>
         <div className="max-w-lg mx-auto mt-2 flex items-center justify-between gap-2">
-          <button onClick={() => setShowMemory((v) => !v)} className="text-[11px] text-white/40 underline">Saved notes</button>
+          {audience !== "carer" ? (
+            <button onClick={() => setShowMemory((v) => !v)} className="text-[11px] text-white/40 underline">Saved notes</button>
+          ) : (
+            <span className="text-[11px] text-white/40">Carer Support</span>
+          )}
           <button onClick={() => setShowPrivacy((v) => !v)} className="text-[11px] text-white/40 underline">Privacy</button>
         </div>
-        {showMemory && (
+        {audience !== "carer" && showMemory && (
           <div className="max-w-lg mx-auto mt-2 rounded-xl border border-white/10 p-3 space-y-2">
             {memory.length === 0 ? (
               <p className="text-xs text-white/40">No saved notes yet.</p>
@@ -1103,6 +1478,8 @@ const AICompanion = () => {
             <p>{COMPANION_PRIVACY_NOTICE.deletion}</p>
             <p>{COMPANION_PRIVACY_NOTICE.alerts}</p>
             <p>{COMPANION_PRIVACY_NOTICE.reminders}</p>
+            <p>{COMPANION_PRIVACY_NOTICE.appointments}</p>
+            <p>{COMPANION_PRIVACY_NOTICE.carer}</p>
           </div>
         )}
         <p className="text-[10px] text-white/20 text-center mt-2">
@@ -1116,6 +1493,26 @@ const AICompanion = () => {
 function ensureReminderDefaults(state: ReminderStoreState, userId: string): ReminderStoreState {
   if (state.reminders.length > 0) return state;
   return { ...state, reminders: defaultReminders(userId) };
+}
+
+const CHECKIN_HISTORY_KEY = "phoenix_companion_checkin_history";
+
+function loadLocalCheckInHistory(): CheckInRecord[] {
+  try {
+    const raw = localStorage.getItem(CHECKIN_HISTORY_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw) as CheckInRecord[];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+function upsertLocalCheckInHistory(entry: CheckInRecord): CheckInRecord[] {
+  const current = loadLocalCheckInHistory().filter((item) => item.date !== entry.date);
+  const next = [...current, entry];
+  localStorage.setItem(CHECKIN_HISTORY_KEY, JSON.stringify(next));
+  return next;
 }
 
 export default AICompanion;

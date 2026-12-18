@@ -3,6 +3,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { AI_PROVIDER, SYSTEM_PROMPT, buildTurnPrompt } from "../_shared/companion/prompt.ts";
 import { runCompanionTurn, nextRecap } from "../_shared/companion/engine.ts";
 import { detectCrisis } from "../_shared/companion/crisis.ts";
+import { buildCarerSystemPrompt, sanitizeCarerContext } from "../_shared/companion/carerMode.ts";
 import type { ClinicianLink, FogState, MemoryItem } from "../_shared/companion/types.ts";
 import type { GuidedSessionState } from "../_shared/companion/guidedSessions.ts";
 
@@ -45,39 +46,46 @@ serve(async (req) => {
     const fogState = (body.fogState || null) as FogState | null;
     const guidedAction = (body.guidedAction || null) as string | null;
     const guidedSessionType = (body.guidedSessionType || null) as string | null;
+    const carerMode = Boolean(body.carerMode);
     const wantsJson =
       body.responseFormat === "json" ||
       (req.headers.get("Accept") || "").includes("application/json");
 
     const [profileRes, historyRes, memoryRes, recapRes, linksRes, emailRes, sessionRes] = await Promise.all([
       safeSingle(supabase.from("profiles").select("display_name").eq("id", userId).maybeSingle()),
-      safeList(
-        supabase
-          .from("ai_companion_logs")
-          .select("role, content, created_at")
-          .eq("user_id", userId)
-          .order("created_at", { ascending: false })
-          .limit(20),
-      ),
-      safeList(
-        supabase
-          .from("companion_memory")
-          .select("id, kind, content, created_at")
-          .eq("user_id", userId)
-          .is("deleted_at", null)
-          .order("created_at", { ascending: true })
-          .limit(40),
-      ),
-      safeList(
-        supabase
-          .from("companion_memory")
-          .select("content, created_at")
-          .eq("user_id", userId)
-          .eq("kind", "recap")
-          .is("deleted_at", null)
-          .order("created_at", { ascending: false })
-          .limit(1),
-      ),
+      carerMode
+        ? Promise.resolve([])
+        : safeList(
+            supabase
+              .from("ai_companion_logs")
+              .select("role, content, created_at, context_snapshot")
+              .eq("user_id", userId)
+              .order("created_at", { ascending: false })
+              .limit(20),
+          ),
+      carerMode
+        ? Promise.resolve([])
+        : safeList(
+            supabase
+              .from("companion_memory")
+              .select("id, kind, content, created_at")
+              .eq("user_id", userId)
+              .is("deleted_at", null)
+              .order("created_at", { ascending: true })
+              .limit(40),
+          ),
+      carerMode
+        ? Promise.resolve([])
+        : safeList(
+            supabase
+              .from("companion_memory")
+              .select("content, created_at")
+              .eq("user_id", userId)
+              .eq("kind", "recap")
+              .is("deleted_at", null)
+              .order("created_at", { ascending: false })
+              .limit(1),
+          ),
       safeList(
         supabase
           .from("patient_clinician_links")
@@ -94,36 +102,58 @@ serve(async (req) => {
           .order("sent_at", { ascending: false })
           .limit(1),
       ),
-      safeSingle(
-        supabase
-          .from("companion_guided_sessions")
-          .select("*")
-          .eq("user_id", userId)
-          .maybeSingle(),
-      ),
+      carerMode
+        ? Promise.resolve(null)
+        : safeSingle(
+            supabase
+              .from("companion_guided_sessions")
+              .select("*")
+              .eq("user_id", userId)
+              .maybeSingle(),
+          ),
     ]);
 
-    const history = (historyRes || []).reverse().map((row: { role: string; content: string }) => ({
-      role: row.role,
-      content: row.content,
-    }));
-    const memory: MemoryItem[] = (memoryRes || []).map((row: { id: string; kind: MemoryItem["kind"]; content: string; created_at: string }) => ({
-      id: row.id,
-      kind: row.kind,
-      content: row.content,
-      createdAt: row.created_at,
-    }));
-    const recap = recapRes?.[0]?.content ?? null;
+    const survivorHistory = (historyRes || [])
+      .filter((row: { context_snapshot?: { carerMode?: boolean } | null }) => !row.context_snapshot?.carerMode)
+      .reverse()
+      .map((row: { role: string; content: string }) => ({
+        role: row.role,
+        content: row.content,
+      }));
+    const carerHistory = (userMessages || [])
+      .slice(0, -1)
+      .map((row: { role: string; content: string }) => ({
+        role: row.role,
+        content: row.content,
+      }));
+    const history = carerMode
+      ? sanitizeCarerContext({
+          message: latestUserMessage,
+          history: carerHistory,
+          displayName: profileRes?.display_name || "Friend",
+        }).history
+      : survivorHistory;
+    const memory: MemoryItem[] = carerMode
+      ? []
+      : (memoryRes || []).map((row: { id: string; kind: MemoryItem["kind"]; content: string; created_at: string }) => ({
+          id: row.id,
+          kind: row.kind,
+          content: row.content,
+          createdAt: row.created_at,
+        }));
+    const recap = carerMode ? null : recapRes?.[0]?.content ?? null;
     const displayName = profileRes?.display_name || "Friend";
     const linkedClinicians = await resolveClinicians(supabase, linksRes || []);
     const lastAlertEmailAt = emailRes?.[0]?.sent_at ?? null;
-    const storedSession = sessionFromRow(sessionRes) || (body.guidedSession as GuidedSessionState | null) || null;
+    const storedSession = carerMode
+      ? null
+      : sessionFromRow(sessionRes) || (body.guidedSession as GuidedSessionState | null) || null;
 
     await supabase.from("ai_companion_logs").insert({
       user_id: userId,
       role: "user",
       content: latestUserMessage,
-      context_snapshot: { fogState },
+      context_snapshot: { fogState: carerMode ? null : fogState, carerMode },
     });
 
     const apiKey = Deno.env.get(AI_PROVIDER.apiKeyEnv);
@@ -143,21 +173,24 @@ serve(async (req) => {
         linkedClinicians,
         lastAlertEmailAt,
         appOrigin: Deno.env.get("APP_ORIGIN") || "https://whatajourney.app",
-        guidedAction,
-        guidedSessionType,
+        guidedAction: carerMode ? null : guidedAction,
+        guidedSessionType: carerMode ? null : guidedSessionType,
         guidedSession: storedSession,
-        takeaway: body.takeaway || null,
-        takeawayConfirmed: Boolean(body.takeawayConfirmed),
+        takeaway: carerMode ? null : body.takeaway || null,
+        takeawayConfirmed: carerMode ? false : Boolean(body.takeawayConfirmed),
+        carerMode,
       },
       apiKey
         ? {
             complete: async () => {
-              const prompt = buildTurnPrompt({
-                fogState,
-                memory,
-                recap,
-                displayName,
-              });
+              const prompt = carerMode
+                ? buildCarerSystemPrompt({ displayName })
+                : buildTurnPrompt({
+                    fogState,
+                    memory,
+                    recap,
+                    displayName,
+                  });
               const aiResponse = await fetch(gatewayUrl, {
                 method: "POST",
                 headers: {
@@ -167,8 +200,8 @@ serve(async (req) => {
                 body: JSON.stringify({
                   model: modelName,
                   messages: [
-                    { role: "system", content: SYSTEM_PROMPT },
-                    { role: "system", content: prompt },
+                    { role: "system", content: carerMode ? prompt : SYSTEM_PROMPT },
+                    ...(carerMode ? [] : [{ role: "system", content: prompt }]),
                     ...history.slice(-8),
                     { role: "user", content: latestUserMessage },
                   ],
@@ -187,7 +220,7 @@ serve(async (req) => {
         : undefined,
     );
 
-    if (result.savedMemory.length > 0) {
+    if (!carerMode && result.savedMemory.length > 0) {
       await safeWrite(
         supabase.from("companion_memory").insert(
           result.savedMemory.map((item) => ({
@@ -200,17 +233,19 @@ serve(async (req) => {
       );
     }
 
-    const recapLine = nextRecap(recap, latestUserMessage);
-    await safeWrite(
-      supabase.from("companion_memory").insert({
-        user_id: userId,
-        kind: "recap",
-        content: recapLine,
-        source: "system",
-      }),
-    );
+    if (!carerMode) {
+      const recapLine = nextRecap(recap, latestUserMessage);
+      await safeWrite(
+        supabase.from("companion_memory").insert({
+          user_id: userId,
+          kind: "recap",
+          content: recapLine,
+          source: "system",
+        }),
+      );
+    }
 
-    if (result.guidedSession) {
+    if (!carerMode && result.guidedSession) {
       await persistGuidedSession(supabase, userId, result.guidedSession as GuidedSessionState);
     }
 
@@ -222,6 +257,7 @@ serve(async (req) => {
       user_id: userId,
       role: "assistant",
       content: result.reply,
+      context_snapshot: { carerMode },
     });
 
     if (wantsJson) {

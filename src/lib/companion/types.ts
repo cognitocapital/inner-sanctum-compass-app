@@ -83,6 +83,7 @@ export interface CompanionTurnInput {
   guidedSession?: unknown;
   takeaway?: string | null;
   takeawayConfirmed?: boolean;
+  carerMode?: boolean;
 }
 
 export interface CompanionTurnResult {

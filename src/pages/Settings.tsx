@@ -151,8 +151,9 @@ const Settings = () => {
               <p className="text-sm text-white/60 mt-1">
                 Download a clinical report containing your assessments
                 (PHQ-9, GAD-7, GOSE, etc.), session activity, recent daily
-                check-ins, and Phoenix observations (your reflections).
-                Share it with your neurologist, OT, SLT or care coordinator.
+                check-ins, Phoenix observations (your reflections), and any
+                appointment notes you prepared. Share it with your
+                neurologist, OT, SLT or care coordinator.
               </p>
               <p className="text-xs text-white/40 mt-2 italic">
                 Educational summary only — not a diagnostic record.
@@ -242,7 +243,8 @@ const Settings = () => {
               <h2 className="font-serif text-xl text-red-200">Delete account</h2>
               <p className="text-sm text-white/60 mt-1">
                 Permanently erases your profile, journal entries, check-ins,
-                quests, brain scans, AI companion history, reminders and all progress.
+                quests, brain scans, AI companion history, reminders,
+                appointment notes and all progress.
                 This cannot be undone.
               </p>
             </div>
@@ -265,8 +267,8 @@ const Settings = () => {
                 </AlertDialogTitle>
                 <AlertDialogDescription className="text-white/60">
                   This will permanently remove every record tied to your
-                  account — journal entries, brain scans, progress, check-ins
-                  and AI conversations. There is no recovery.
+                  account — journal entries, brain scans, progress, check-ins,
+                  AI conversations and appointment notes. There is no recovery.
                 </AlertDialogDescription>
               </AlertDialogHeader>
 

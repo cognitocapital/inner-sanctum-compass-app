@@ -119,6 +119,15 @@ const Privacy = () => {
               ). Reminders stay off until you turn them on. Email nudges never
               include chat or saved notes.
             </li>
+            <li>
+              <strong>Appointment notes</strong> — personal recovery notes you
+              prepare for your own appointment (table:{" "}
+              <code className="text-amber-200/90 text-[12.5px] bg-white/5 px-1.5 py-0.5 rounded">companion_appointment_summaries</code>
+              ). They stay private until you review them and choose to copy,
+              download, or share with a verified linked clinician. You can
+              revoke sharing in one tap. They are not a clinical diagnosis or
+              medical record.
+            </li>
           </ul>
           <p className="text-white/55 text-[13px]">
             Some progress data (audio position, last-read chapter, soundscape
@@ -172,7 +181,8 @@ const Privacy = () => {
           <p>
             <strong>What they cannot see by default:</strong> your private
             journal entries. Journals stay yours unless you explicitly opt
-            them in.
+            them in. Appointment notes stay private unless you review them
+            and share that specific note with a verified linked clinician.
           </p>
         </Section>
 
@@ -213,11 +223,13 @@ const Privacy = () => {
         <Section icon={Lock} title="How long we keep it">
           <p>
             Companion chats, check-ins, saved notes, guided session progress,
-            and reminder settings stay on your account while the account is
-            open. You can delete any saved memory item from the companion's
-            Saved notes panel, or turn reminders off in one tap. Deleting your
-            account removes this data, including reminder delivery logs. There
-            is no streak, and missed days are not counted against you.
+            reminder settings, and appointment notes stay on your account while
+            the account is open. You can delete any saved memory item from the
+            companion's Saved notes panel, turn reminders off in one tap, or
+            revoke a shared appointment note in one tap. Deleting your account
+            removes this data, including reminder delivery logs and appointment
+            notes. There is no streak, and missed days are not counted against
+            you.
           </p>
         </Section>
 
@@ -240,7 +252,8 @@ const Privacy = () => {
               <code className="text-amber-200/90 text-[12.5px] bg-white/5 px-1.5 py-0.5 rounded">delete-account</code>{" "}
               function and permanently erases your profile, check-ins,
               journal, quests, assessments, AI companion history, reminders,
-              brain scans and progress. There is no recovery after deletion.
+              appointment notes, brain scans and progress. There is no recovery
+              after deletion.
             </li>
           </ul>
           <div className="flex flex-wrap gap-2 pt-2">

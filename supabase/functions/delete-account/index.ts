@@ -60,6 +60,7 @@ Deno.serve(async (req) => {
       "companion_checkins",
       "companion_memory",
       "companion_guided_sessions",
+      "companion_appointment_summaries",
       "companion_reminder_deliveries",
       "companion_reminders",
       "companion_alert_emails",

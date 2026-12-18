@@ -382,6 +382,51 @@ export type Database = {
         }
         Relationships: []
       }
+      companion_appointment_summaries: {
+        Row: {
+          created_at: string
+          edited_by_user: boolean
+          id: string
+          period_days: number
+          reviewed_at: string | null
+          revoked_at: string | null
+          shared_at: string | null
+          shared_with_clinician_id: string | null
+          summary_markdown: string
+          title: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          edited_by_user?: boolean
+          id?: string
+          period_days?: number
+          reviewed_at?: string | null
+          revoked_at?: string | null
+          shared_at?: string | null
+          shared_with_clinician_id?: string | null
+          summary_markdown: string
+          title: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          edited_by_user?: boolean
+          id?: string
+          period_days?: number
+          reviewed_at?: string | null
+          revoked_at?: string | null
+          shared_at?: string | null
+          shared_with_clinician_id?: string | null
+          summary_markdown?: string
+          title?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       companion_checkins: {
         Row: {
           check_date: string
