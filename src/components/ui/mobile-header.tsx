@@ -19,7 +19,7 @@ export const MobileHeader = ({
   title,
   subtitle,
   icon,
-  backHref = "/dashboard",
+  backHref = "/today",
   backLabel = "Back",
   accentColor = "orange",
   className,

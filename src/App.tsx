@@ -2,7 +2,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { useState } from "react";
 import { HelmetProvider } from "react-helmet-async";
 import { AuthProvider } from "@/contexts/AuthContext";
@@ -12,7 +12,6 @@ import { SoundscapeProvider } from "@/contexts/SoundscapeContext";
 import { GlobalSoundscapePlayer } from "@/components/ui/global-soundscape-player";
 import Index from "./pages/Index";
 import Auth from "./pages/Auth";
-import Dashboard from "./pages/Dashboard";
 import PhoenixPath from "./pages/PhoenixPath";
 import QuestView from "./pages/QuestView";
 import MyPhoenixChapters from "./pages/MyPhoenixChapters";
@@ -91,7 +90,7 @@ const AppContent = () => {
 
   // Expose global function for opening audiobook
   if (typeof window !== "undefined") {
-    (window as any).openAudiobook = (chapterId?: string) => {
+    (window as Window & { openAudiobook?: (chapterId?: string) => void }).openAudiobook = (chapterId?: string) => {
       if (chapterId) setStartChapterId(chapterId);
       setAutoPlayOnOpen(true);
       setAudiobookVisible(true);
@@ -148,11 +147,7 @@ const AppContent = () => {
               <DailyProtocol />
             </ProtectedRoute>
           } />
-          <Route path="/dashboard" element={
-            <ProtectedRoute>
-              <PhoenixPath />
-            </ProtectedRoute>
-          } />
+          <Route path="/dashboard" element={<Navigate to="/today" replace />} />
           <Route path="/phoenix-path" element={
             <ProtectedRoute>
               <PhoenixPath />

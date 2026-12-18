@@ -214,7 +214,7 @@ const GratitudeJourney = () => {
       <div className="relative z-10 max-w-6xl mx-auto animate-fade-in p-4">
         <div className="mb-8">
           <Button asChild variant="ghost" className="pl-0 text-gray-300 hover:text-white transition-colors">
-            <Link to="/dashboard">
+            <Link to="/today">
               <ArrowLeft className="mr-2 h-4 w-4" />
               Back to Dashboard
             </Link>

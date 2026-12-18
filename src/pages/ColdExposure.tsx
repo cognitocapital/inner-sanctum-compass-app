@@ -297,7 +297,7 @@ const ColdExposure = () => {
         
         <div className="relative z-10 container mx-auto px-4 py-8">
           <Button asChild variant="ghost" className="text-cyan-300 hover:text-white mb-6">
-            <Link to="/dashboard">
+            <Link to="/today">
               <ArrowLeft className="mr-2 h-4 w-4" />
               Back to Dashboard
             </Link>
@@ -345,7 +345,7 @@ const ColdExposure = () => {
         <IceCavernBackground intensity={10} isActive={false} phase="prepare" />
         <div className="relative z-10 container mx-auto px-4 py-10 max-w-lg">
           <Button asChild variant="ghost" className="text-cyan-300 hover:text-white mb-6">
-            <Link to="/dashboard">
+            <Link to="/today">
               <ArrowLeft className="mr-2 h-4 w-4" />
               Back to Dashboard
             </Link>
@@ -403,7 +403,7 @@ const ColdExposure = () => {
         {/* Header */}
         <div className="flex items-center justify-between mb-6">
           <Button asChild variant="ghost" className="text-cyan-300 hover:text-white">
-            <Link to="/dashboard">
+            <Link to="/today">
               <ArrowLeft className="mr-2 h-4 w-4" />
               Dashboard
             </Link>

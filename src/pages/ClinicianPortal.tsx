@@ -126,7 +126,7 @@ export default function ClinicianPortal() {
       <div className="container mx-auto max-w-5xl p-4 space-y-4">
         <div className="flex items-center justify-between">
           <Button variant="ghost" size="sm" asChild>
-            <Link to="/dashboard"><ArrowLeft className="h-4 w-4 mr-2" />Back</Link>
+            <Link to="/today"><ArrowLeft className="h-4 w-4 mr-2" />Back</Link>
           </Button>
           <div className="flex items-center gap-2 text-amber-400">
             <Stethoscope className="h-5 w-5" />

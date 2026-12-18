@@ -302,7 +302,7 @@ const BreathingExercise = () => {
         {/* Header */}
         <div className="px-4 pt-4 pb-2">
           <div className="flex items-center justify-between mb-3">
-            <Link to="/dashboard">
+            <Link to="/today">
               <Button variant="ghost" size="sm" className="text-orange-400 hover:text-orange-300 p-2">
                 <ArrowLeft className="w-5 h-5" />
               </Button>

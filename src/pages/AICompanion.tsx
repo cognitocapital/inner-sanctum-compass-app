@@ -1233,7 +1233,7 @@ const AICompanion = () => {
       <header className="sticky top-0 z-30 bg-gray-950/90 backdrop-blur-md border-b border-white/[0.04]">
         <div className="container mx-auto px-4 py-3 flex items-center justify-between">
           <Button asChild variant="ghost" size="sm" className="text-white/50 hover:text-white">
-            <Link to="/dashboard"><ArrowLeft className="w-4 h-4" /></Link>
+            <Link to="/today"><ArrowLeft className="w-4 h-4" /></Link>
           </Button>
           <div className="flex items-center gap-2">
             <Flame className="w-4 h-4 text-orange-400" />

@@ -1,13 +1,23 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Music, ChevronDown } from "lucide-react";
 import SEOHead from "@/components/seo/SEOHead";
 import BookSchema from "@/components/seo/BookSchema";
 import BetaDisclaimerBanner from "@/components/ui/beta-disclaimer-banner";
 import { CommunityFooter } from "@/components/ui/community-footer";
+import { useAuth } from "@/contexts/AuthContext";
+import { HOME_PATH } from "@/lib/frontDoor";
 import landingIllustration from "@/assets/landing-phoenix-illustration.jpg";
 
 const Index = () => {
+    const navigate = useNavigate();
+    const { user, isGuest, continueAsGuest } = useAuth();
+
+    const startPhoenix = () => {
+        if (!user && !isGuest) continueAsGuest();
+        navigate(HOME_PATH);
+    };
+
     return (
         <div className="min-h-screen bg-gradient-to-b from-gray-900 to-orange-900 text-white relative overflow-hidden">
             <SEOHead
@@ -53,7 +63,7 @@ const Index = () => {
                         <p className="text-orange-300/80 tracking-[0.4em] text-xs md:text-sm font-light uppercase mb-4">
                             A Memoir · Michael Heron
                         </p>
-                        <h1 className="font-serif font-bold text-white text-6xl md:text-8xl leading-none drop-shadow-[0_4px_24px_rgba(0,0,0,0.8)]">
+                        <h1 className="font-serif font-bold text-white text-5xl sm:text-6xl md:text-8xl leading-none drop-shadow-[0_4px_24px_rgba(0,0,0,0.8)]">
                             What a Journey
                         </h1>
                         <p className="mt-6 text-white/75 text-base md:text-lg max-w-xl font-light italic leading-relaxed mx-auto md:mx-0">
@@ -61,22 +71,32 @@ const Index = () => {
                             finding new strength, and embracing life's unwritten chapters.
                         </p>
 
-                        <div className="mt-10 flex flex-col sm:flex-row gap-4 justify-center md:justify-start flex-wrap">
-                            <Button asChild size="lg" className="bg-orange-500 hover:bg-orange-600 text-white font-semibold shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 group">
-                                <Link to="/dashboard">
-                                    Phoenix Journey <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
-                                </Link>
+                        <div className="mt-10 flex flex-col gap-3 justify-center md:justify-start max-w-md mx-auto md:mx-0">
+                            <Button
+                                type="button"
+                                size="lg"
+                                data-testid="landing-try-phoenix"
+                                onClick={startPhoenix}
+                                className="h-14 w-full bg-orange-500 hover:bg-orange-600 text-white text-lg font-semibold shadow-lg"
+                            >
+                                Try Phoenix
+                                <ArrowRight className="ml-2 h-5 w-5" />
                             </Button>
-                            <Button asChild size="lg" className="bg-orange-500 hover:bg-orange-600 text-white font-semibold shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 group">
-                                <Link to="/disclaimer">
-                                    Start Reading <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
-                                </Link>
-                            </Button>
-                            <Button asChild size="lg" className="bg-white/10 hover:bg-white/20 text-white font-semibold backdrop-blur-md border border-white/25 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 group">
-                                <Link to="/resources">
-                                    Growth Resources <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
-                                </Link>
-                            </Button>
+                            <p className="text-sm text-white/70 text-center md:text-left">
+                                No account needed. Check in on how your head feels.
+                            </p>
+                            <div className="flex flex-col sm:flex-row gap-3">
+                                <Button asChild size="lg" className="h-12 flex-1 bg-white/10 hover:bg-white/20 text-white border border-white/25">
+                                    <Link to="/disclaimer" data-testid="landing-read-book">
+                                        Read the book
+                                    </Link>
+                                </Button>
+                                <Button asChild size="lg" className="h-12 flex-1 bg-transparent hover:bg-white/10 text-white/90 hover:text-white border border-white/15">
+                                    <Link to="/auth" data-testid="landing-sign-in">
+                                        Sign in
+                                    </Link>
+                                </Button>
+                            </div>
                         </div>
 
                         <p className="mt-8 text-xs text-white/50 max-w-md mx-auto md:mx-0">

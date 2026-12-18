@@ -300,7 +300,7 @@ const UnwrittenChapters = () => {
         {/* Navigation */}
         <div className="flex items-center justify-between mb-8">
           <Button asChild variant="ghost" className="text-muted-foreground hover:text-foreground">
-            <Link to="/dashboard">
+            <Link to="/today">
               <ArrowLeft className="mr-2 h-4 w-4" />
               Back to Dashboard
             </Link>

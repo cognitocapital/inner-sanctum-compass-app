@@ -222,7 +222,7 @@ const MindTraining = () => {
         {/* Fog Day: Simplified to breathing + soundscape only */}
         <header className="p-6 flex items-center justify-between">
           <Button asChild variant="ghost" size="lg" className="text-amber-400/80 hover:text-amber-300 min-h-[56px]">
-            <Link to="/dashboard"><ArrowLeft className="mr-2 h-5 w-5" />Back</Link>
+            <Link to="/today"><ArrowLeft className="mr-2 h-5 w-5" />Back</Link>
           </Button>
           <Button
             onClick={() => setFogDay(false)}
@@ -314,7 +314,7 @@ const MindTraining = () => {
 
         {/* Back to Phoenix Journey */}
         <Link
-          to="/dashboard"
+          to="/today"
           replace
           className="absolute top-5 left-5 z-20 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/15 flex items-center justify-center text-white transition-all duration-300 hover:scale-110"
           title="Back to Phoenix Journey"
