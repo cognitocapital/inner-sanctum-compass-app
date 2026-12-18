@@ -8,3 +8,5 @@ export * from "./clinician";
 export * from "./privacy";
 export * from "./engine";
 export * from "./session";
+export * from "./guidedSessions";
+export * from "./guidedSessionStore";

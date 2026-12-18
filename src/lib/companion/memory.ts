@@ -72,6 +72,15 @@ export function answerWhereWasI(items: MemoryItem[], recap?: string | null): str
   return "I don't have a saved note from last time. Next step: tell me one thing you want to pick up.";
 }
 
+export function answerWhereWasIWithSession(
+  items: MemoryItem[],
+  recap: string | null | undefined,
+  sessionOffer: string | null,
+): string {
+  if (sessionOffer) return sessionOffer;
+  return answerWhereWasI(items, recap);
+}
+
 export function answerForgotWhy(items: MemoryItem[]): string {
   const intention = latestOfKind(items, "intention");
   const remember = latestOfKind(items, "remember");

@@ -409,6 +409,54 @@ export type Database = {
         }
         Relationships: []
       }
+      companion_guided_sessions: {
+        Row: {
+          fog_state: string | null
+          id: string
+          low_load: boolean
+          pending_takeaway: string | null
+          responses: Json
+          saved_takeaway: string | null
+          session_type: string
+          status: string
+          step_index: number
+          takeaway_offered: boolean
+          total_steps: number
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          fog_state?: string | null
+          id?: string
+          low_load?: boolean
+          pending_takeaway?: string | null
+          responses?: Json
+          saved_takeaway?: string | null
+          session_type: string
+          status: string
+          step_index?: number
+          takeaway_offered?: boolean
+          total_steps: number
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          fog_state?: string | null
+          id?: string
+          low_load?: boolean
+          pending_takeaway?: string | null
+          responses?: Json
+          saved_takeaway?: string | null
+          session_type?: string
+          status?: string
+          step_index?: number
+          takeaway_offered?: boolean
+          total_steps?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       companion_memory: {
         Row: {
           content: string

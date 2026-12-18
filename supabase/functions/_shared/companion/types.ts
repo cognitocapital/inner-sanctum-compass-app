@@ -8,7 +8,8 @@ export type MemoryKind =
   | "trigger"
   | "remember"
   | "intention"
-  | "recap";
+  | "recap"
+  | "takeaway";
 
 export type ChatRole = "user" | "assistant";
 
@@ -77,6 +78,11 @@ export interface CompanionTurnInput {
   now?: Date;
   appOrigin?: string;
   modelCrisisFlag?: boolean;
+  guidedAction?: string | null;
+  guidedSessionType?: string | null;
+  guidedSession?: unknown;
+  takeaway?: string | null;
+  takeawayConfirmed?: boolean;
 }
 
 export interface CompanionTurnResult {
@@ -92,6 +98,10 @@ export interface CompanionTurnResult {
   emailPayloads: AlertEmailPayload[];
   usedDeterministicPath: boolean;
   medicalGuardApplied: boolean;
+  guidedSession?: unknown;
+  guidedStep?: unknown;
+  sessionExited?: boolean;
+  takeawayOffer?: boolean;
 }
 
 export const CRISIS_CONTACTS: CrisisContact[] = [

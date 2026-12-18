@@ -8,3 +8,5 @@ export * from "./clinician.ts";
 export * from "./privacy.ts";
 export * from "./engine.ts";
 export * from "./session.ts";
+export * from "./guidedSessions.ts";
+export * from "./guidedSessionStore.ts";

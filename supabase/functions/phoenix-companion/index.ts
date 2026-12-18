@@ -4,6 +4,7 @@ import { AI_PROVIDER, SYSTEM_PROMPT, buildTurnPrompt } from "../_shared/companio
 import { runCompanionTurn, nextRecap } from "../_shared/companion/engine.ts";
 import { detectCrisis } from "../_shared/companion/crisis.ts";
 import type { ClinicianLink, FogState, MemoryItem } from "../_shared/companion/types.ts";
+import type { GuidedSessionState } from "../_shared/companion/guidedSessions.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -40,13 +41,15 @@ serve(async (req) => {
 
     const body = await req.json();
     const userMessages = body.messages || [];
-    const latestUserMessage = userMessages?.[userMessages.length - 1]?.content || "";
+    const latestUserMessage = userMessages?.[userMessages.length - 1]?.content || body.takeaway || body.guidedAction || "";
     const fogState = (body.fogState || null) as FogState | null;
+    const guidedAction = (body.guidedAction || null) as string | null;
+    const guidedSessionType = (body.guidedSessionType || null) as string | null;
     const wantsJson =
       body.responseFormat === "json" ||
       (req.headers.get("Accept") || "").includes("application/json");
 
-    const [profileRes, historyRes, memoryRes, recapRes, linksRes, emailRes] = await Promise.all([
+    const [profileRes, historyRes, memoryRes, recapRes, linksRes, emailRes, sessionRes] = await Promise.all([
       safeSingle(supabase.from("profiles").select("display_name").eq("id", userId).maybeSingle()),
       safeList(
         supabase
@@ -91,6 +94,13 @@ serve(async (req) => {
           .order("sent_at", { ascending: false })
           .limit(1),
       ),
+      safeSingle(
+        supabase
+          .from("companion_guided_sessions")
+          .select("*")
+          .eq("user_id", userId)
+          .maybeSingle(),
+      ),
     ]);
 
     const history = (historyRes || []).reverse().map((row: { role: string; content: string }) => ({
@@ -107,6 +117,7 @@ serve(async (req) => {
     const displayName = profileRes?.display_name || "Friend";
     const linkedClinicians = await resolveClinicians(supabase, linksRes || []);
     const lastAlertEmailAt = emailRes?.[0]?.sent_at ?? null;
+    const storedSession = sessionFromRow(sessionRes) || (body.guidedSession as GuidedSessionState | null) || null;
 
     await supabase.from("ai_companion_logs").insert({
       user_id: userId,
@@ -132,6 +143,11 @@ serve(async (req) => {
         linkedClinicians,
         lastAlertEmailAt,
         appOrigin: Deno.env.get("APP_ORIGIN") || "https://whatajourney.app",
+        guidedAction,
+        guidedSessionType,
+        guidedSession: storedSession,
+        takeaway: body.takeaway || null,
+        takeawayConfirmed: Boolean(body.takeawayConfirmed),
       },
       apiKey
         ? {
@@ -194,6 +210,10 @@ serve(async (req) => {
       }),
     );
 
+    if (result.guidedSession) {
+      await persistGuidedSession(supabase, userId, result.guidedSession as GuidedSessionState);
+    }
+
     if (result.crisis) {
       await logCrisisAndAlerts(supabase, userId, latestUserMessage, result, linkedClinicians);
     }
@@ -220,6 +240,51 @@ serve(async (req) => {
     return json({ error: e instanceof Error ? e.message : "Unknown error" }, 500);
   }
 });
+
+function sessionFromRow(row: Record<string, unknown> | null): GuidedSessionState | null {
+  if (!row || !row.session_type || !row.status) return null;
+  return {
+    id: String(row.id || ""),
+    sessionType: row.session_type as GuidedSessionState["sessionType"],
+    status: row.status as GuidedSessionState["status"],
+    stepIndex: Number(row.step_index || 0),
+    totalSteps: Number(row.total_steps || 0),
+    fogState: (row.fog_state as FogState | null) ?? null,
+    lowLoad: Boolean(row.low_load),
+    responses: Array.isArray(row.responses) ? (row.responses as GuidedSessionState["responses"]) : [],
+    pendingTakeaway: (row.pending_takeaway as string | null) ?? null,
+    savedTakeaway: (row.saved_takeaway as string | null) ?? null,
+    takeawayOffered: Boolean(row.takeaway_offered),
+    updatedAt: String(row.updated_at || new Date().toISOString()),
+  };
+}
+
+async function persistGuidedSession(
+  // deno-lint-ignore no-explicit-any
+  supabase: any,
+  userId: string,
+  session: GuidedSessionState,
+) {
+  await safeWrite(
+    supabase.from("companion_guided_sessions").upsert(
+      {
+        user_id: userId,
+        session_type: session.sessionType,
+        status: session.status,
+        step_index: session.stepIndex,
+        total_steps: session.totalSteps,
+        fog_state: session.fogState,
+        low_load: session.lowLoad,
+        responses: session.responses,
+        pending_takeaway: session.pendingTakeaway,
+        saved_takeaway: session.savedTakeaway,
+        takeaway_offered: session.takeawayOffered,
+        updated_at: session.updatedAt,
+      },
+      { onConflict: "user_id" },
+    ),
+  );
+}
 
 function json(body: unknown, status: number) {
   return new Response(JSON.stringify(body), {

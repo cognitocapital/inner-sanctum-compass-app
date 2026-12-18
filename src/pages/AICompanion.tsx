@@ -14,6 +14,21 @@ import { FOGGY_QUICK_REPLIES, isLowLoad } from "@/lib/companion/fog";
 import { openingReply } from "@/lib/companion/session";
 import type { CrisisContact, FogState, MemoryItem } from "@/lib/companion/types";
 import { CRISIS_CONTACTS } from "@/lib/companion/types";
+import { GuidedSessionsPanel } from "@/components/companion/GuidedSessionsPanel";
+import {
+  currentStepView,
+  whereWasIForSession,
+  type GuidedSessionAction,
+  type GuidedSessionState,
+  type GuidedSessionType,
+  type GuidedStepView,
+} from "@/lib/companion/guidedSessions";
+import {
+  GUIDED_SESSION_STORAGE_KEY,
+  parseSession,
+  serializeSession,
+} from "@/lib/companion/guidedSessionStore";
+import { runCompanionTurn } from "@/lib/companion/engine";
 
 type Msg = { role: "user" | "assistant"; content: string };
 
@@ -58,6 +73,10 @@ const AICompanion = () => {
   const [crisisActive, setCrisisActive] = useState(false);
   const [crisisContacts, setCrisisContacts] = useState<CrisisContact[]>([]);
   const [chatError, setChatError] = useState<string | null>(null);
+  const [guidedSession, setGuidedSession] = useState<GuidedSessionState | null>(null);
+  const [guidedStep, setGuidedStep] = useState<GuidedStepView | null>(null);
+  const [pickerOpen, setPickerOpen] = useState(false);
+  const [takeawayDraft, setTakeawayDraft] = useState("");
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const recognitionRef = useRef<{ start: () => void; stop: () => void; abort: () => void } | null>(null);
@@ -118,6 +137,9 @@ const AICompanion = () => {
 
   useEffect(() => {
     if (!user) {
+      restoreLocalCheckIn();
+      const local = parseSession(localStorage.getItem(GUIDED_SESSION_STORAGE_KEY));
+      if (local) applySession(local);
       setHistoryLoaded(true);
       return;
     }
@@ -142,6 +164,8 @@ const AICompanion = () => {
       if (checkin?.fog_state) {
         setFogState(checkin.fog_state as FogState);
         setCheckInDone(true);
+      } else {
+        restoreLocalCheckIn();
       }
 
       const { data: mem } = await supabase
@@ -161,9 +185,13 @@ const AICompanion = () => {
         const lastRecap = [...items].reverse().find((item) => item.kind === "recap");
         if (lastRecap) setRecap(lastRecap.content);
       }
+
+      const loadedSession = await loadGuidedSession(user.id);
+      if (loadedSession) applySession(loadedSession);
       setHistoryLoaded(true);
     };
     load();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user]);
 
   useEffect(() => {
@@ -187,12 +215,32 @@ const AICompanion = () => {
   }, [messages, isLoading, autoRead]);
 
   useEffect(() => {
+    if (guidedStep) return;
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [messages, crisisActive]);
+  }, [messages, crisisActive, guidedStep]);
+
+  const restoreLocalCheckIn = () => {
+    try {
+      const raw = localStorage.getItem("phoenix_companion_checkin");
+      if (!raw) return;
+      const parsed = JSON.parse(raw) as { date?: string; fogState?: FogState | null };
+      const today = new Date().toISOString().slice(0, 10);
+      if (parsed.date === today) {
+        setFogState(parsed.fogState ?? null);
+        setCheckInDone(true);
+      }
+    } catch {
+      /* ignore bad local cache */
+    }
+  };
 
   const saveCheckIn = async (state: FogState | null) => {
     setFogState(state);
     setCheckInDone(true);
+    localStorage.setItem(
+      "phoenix_companion_checkin",
+      JSON.stringify({ date: new Date().toISOString().slice(0, 10), fogState: state }),
+    );
     if (state) {
       setMessages((prev) =>
         prev.length === 0 ? [{ role: "assistant", content: openingReply(state, recap) }] : prev,
@@ -231,6 +279,87 @@ const AICompanion = () => {
           createdAt: row.created_at,
         })),
       );
+    }
+  };
+
+  const applySession = (session: GuidedSessionState | null) => {
+    setGuidedSession(session);
+    const showCard = Boolean(
+      session &&
+        (session.status === "active" ||
+          session.status === "paused" ||
+          (session.status === "completed" && session.takeawayOffered)),
+    );
+    setGuidedStep(showCard && session ? currentStepView(session) : null);
+    if (session?.pendingTakeaway && !takeawayDraft) setTakeawayDraft(session.pendingTakeaway);
+    if (!showCard) {
+      setPickerOpen(false);
+      setTakeawayDraft("");
+    }
+  };
+
+  const persistLocalSession = (session: GuidedSessionState | null) => {
+    if (!session || ["dropped"].includes(session.status)) {
+      localStorage.removeItem(GUIDED_SESSION_STORAGE_KEY);
+      return;
+    }
+    localStorage.setItem(GUIDED_SESSION_STORAGE_KEY, serializeSession(session));
+  };
+
+  const loadGuidedSession = async (userId: string): Promise<GuidedSessionState | null> => {
+    try {
+      const { data, error } = await supabase
+        .from("companion_guided_sessions")
+        .select("*")
+        .eq("user_id", userId)
+        .maybeSingle();
+      if (!error && data) {
+        return {
+          id: data.id,
+          sessionType: data.session_type as GuidedSessionState["sessionType"],
+          status: data.status as GuidedSessionState["status"],
+          stepIndex: data.step_index,
+          totalSteps: data.total_steps,
+          fogState: (data.fog_state as FogState | null) ?? null,
+          lowLoad: data.low_load,
+          responses: Array.isArray(data.responses)
+            ? (data.responses as unknown as GuidedSessionState["responses"])
+            : [],
+          pendingTakeaway: data.pending_takeaway,
+          savedTakeaway: data.saved_takeaway,
+          takeawayOffered: data.takeaway_offered,
+          updatedAt: data.updated_at,
+        };
+      }
+    } catch {
+      /* migration may not be applied yet */
+    }
+    return parseSession(localStorage.getItem(GUIDED_SESSION_STORAGE_KEY));
+  };
+
+  const persistGuidedSession = async (session: GuidedSessionState | null) => {
+    persistLocalSession(session);
+    if (!user || !session) return;
+    try {
+      await supabase.from("companion_guided_sessions").upsert(
+        {
+          user_id: user.id,
+          session_type: session.sessionType,
+          status: session.status,
+          step_index: session.stepIndex,
+          total_steps: session.totalSteps,
+          fog_state: session.fogState,
+          low_load: session.lowLoad,
+          responses: session.responses as unknown as import("@/integrations/supabase/types").Json,
+          pending_takeaway: session.pendingTakeaway,
+          saved_takeaway: session.savedTakeaway,
+          takeaway_offered: session.takeawayOffered,
+          updated_at: session.updatedAt,
+        },
+        { onConflict: "user_id" },
+      );
+    } catch {
+      /* local fallback already saved */
     }
   };
 
@@ -293,6 +422,7 @@ const AICompanion = () => {
           messages: [...messages, userMsg],
           fogState,
           responseFormat: "json",
+          guidedSession,
         }),
       });
 
@@ -315,6 +445,10 @@ const AICompanion = () => {
       if (payload.crisis) {
         setCrisisActive(true);
         setCrisisContacts(payload.crisisContacts?.length ? payload.crisisContacts : CRISIS_CONTACTS);
+        applySession(payload.guidedSession || (guidedSession ? { ...guidedSession, status: "crisis_exit" } : null));
+      } else if (payload.guidedSession) {
+        applySession(payload.guidedSession as GuidedSessionState);
+        await persistGuidedSession(payload.guidedSession as GuidedSessionState);
       }
       if (payload.recap) setRecap(payload.recap);
       if (reply) setMessages((prev) => [...prev, { role: "assistant", content: reply }]);
@@ -328,7 +462,92 @@ const AICompanion = () => {
     }
   };
 
+  const sendGuidedAction = async (
+    action: GuidedSessionAction,
+    extra?: { sessionType?: GuidedSessionType; takeaway?: string; takeawayConfirmed?: boolean; message?: string },
+  ) => {
+    if (isLoading) return;
+    const text = extra?.message || action.replace(/_/g, " ");
+    setIsLoading(true);
+    setChatError(null);
+    try {
+      const sessionAuth = await supabase.auth.getSession();
+      const token = sessionAuth.data.session?.access_token;
+      let payload: {
+        reply?: string;
+        crisis?: boolean;
+        crisisContacts?: CrisisContact[];
+        guidedSession?: GuidedSessionState | null;
+      } | null = null;
+      if (token) {
+        const resp = await fetch(COMPANION_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+            Authorization: `Bearer ${token}`,
+            apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
+          },
+          body: JSON.stringify({
+            messages: [{ role: "user", content: extra?.message || text }],
+            fogState,
+            responseFormat: "json",
+            guidedAction: action,
+            guidedSessionType: extra?.sessionType,
+            guidedSession,
+            takeaway: extra?.takeaway,
+            takeawayConfirmed: extra?.takeawayConfirmed,
+          }),
+        });
+        if (resp.ok) payload = await resp.json();
+      }
+      if (!payload || !payload.guidedSession) {
+        payload = (await runCompanionTurn({
+          userId: user?.id || "local",
+          displayName: "Friend",
+          message: extra?.message || text,
+          history: messages,
+          fogState,
+          memory,
+          linkedClinicians: [],
+          guidedAction: action,
+          guidedSessionType: extra?.sessionType,
+          guidedSession,
+          takeaway: extra?.takeaway,
+          takeawayConfirmed: extra?.takeawayConfirmed,
+        })) as typeof payload;
+      }
+      if (payload.crisis) {
+        setCrisisActive(true);
+        setCrisisContacts(
+          Array.isArray(payload.crisisContacts) && payload.crisisContacts.length
+            ? (payload.crisisContacts as CrisisContact[])
+            : CRISIS_CONTACTS,
+        );
+      }
+      const nextSession = (payload.guidedSession as GuidedSessionState | null) || null;
+      applySession(nextSession);
+      await persistGuidedSession(nextSession);
+      if (typeof payload.reply === "string" && payload.reply) {
+        setMessages((prev) => [...prev, { role: "assistant", content: payload!.reply as string }]);
+      }
+      if (action === "save_takeaway") await refreshMemory();
+      if (action === "start") setPickerOpen(false);
+    } catch (e) {
+      console.error("Guided session error:", e);
+      setChatError("Couldn't update the session. Try again.");
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
   const lowLoad = isLowLoad(fogState);
+  const resumeOffer =
+    guidedSession && ["paused", "active"].includes(guidedSession.status) && guidedStep?.status !== "active"
+      ? whereWasIForSession(guidedSession)
+      : guidedSession?.status === "paused"
+        ? whereWasIForSession(guidedSession)
+        : null;
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-gray-950 via-gray-900 to-gray-950 text-white flex flex-col">
@@ -366,6 +585,35 @@ const AICompanion = () => {
         </div>
       </header>
 
+      {checkInDone && (
+        <div className="sticky top-[57px] z-20 px-4 pt-3 pb-2 max-w-lg mx-auto w-full bg-gray-950/95">
+          <GuidedSessionsPanel
+            pickerOpen={pickerOpen}
+            step={guidedStep}
+            resumeOffer={guidedStep ? null : resumeOffer}
+            takeawayDraft={takeawayDraft}
+            busy={isLoading}
+            onOpenPicker={() => setPickerOpen(true)}
+            onClosePicker={() => setPickerOpen(false)}
+            onStart={(type) => sendGuidedAction("start", { sessionType: type, message: type })}
+            onNext={() => sendGuidedAction("next", { message: input.trim() || "Next step" })}
+            onPause={() => sendGuidedAction("pause", { message: "Pause / Save for later" })}
+            onStop={() => sendGuidedAction("stop", { message: "Stop / I need a breather" })}
+            onResume={() => sendGuidedAction("resume", { message: "Resume" })}
+            onDrop={() => sendGuidedAction("drop", { message: "Drop it" })}
+            onSaveTakeaway={() =>
+              sendGuidedAction("save_takeaway", {
+                takeaway: takeawayDraft,
+                takeawayConfirmed: true,
+                message: takeawayDraft,
+              })
+            }
+            onSkipTakeaway={() => sendGuidedAction("skip_takeaway", { message: "No thanks" })}
+            onTakeawayDraft={setTakeawayDraft}
+          />
+        </div>
+      )}
+
       {!checkInDone && historyLoaded && (
         <div className="px-4 pt-6 max-w-lg mx-auto w-full">
           <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-5 space-y-4">
@@ -395,7 +643,7 @@ const AICompanion = () => {
         </div>
       )}
 
-      <div className="flex-1 overflow-y-auto px-4 py-6 space-y-4 max-w-lg mx-auto w-full">
+      <div className="flex-1 overflow-y-auto px-4 py-4 space-y-4 max-w-lg mx-auto w-full">
         {recap && checkInDone && (
           <div className="rounded-xl border border-orange-500/20 bg-orange-500/10 px-4 py-3 text-sm text-orange-100">
             {recap}
@@ -468,12 +716,16 @@ const AICompanion = () => {
       </div>
 
       <div className="sticky bottom-0 bg-gray-950/95 backdrop-blur-md border-t border-white/[0.04] p-4">
-        {lowLoad && checkInDone && (
+        {lowLoad && checkInDone && guidedStep?.status !== "active" && (
           <div className="max-w-lg mx-auto grid grid-cols-2 gap-2 mb-3">
             {FOGGY_QUICK_REPLIES.map((label) => (
               <button
                 key={label}
-                onClick={() => sendMessage(label === "Remember this" ? "Remember this: " : label)}
+                onClick={() =>
+                  label === "Where was I?" && guidedSession
+                    ? sendGuidedAction("where_was_i", { message: "Where was I?" })
+                    : sendMessage(label === "Remember this" ? "Remember this: " : label)
+                }
                 className="min-h-[52px] rounded-xl border border-white/10 bg-white/[0.05] text-sm"
               >
                 {label}
