@@ -100,7 +100,7 @@ const PhoenixPath = () => {
       <SEOHead
         title="Phoenix Journey Dashboard — TBI Recovery Path"
         description="Your personal Phoenix Journey: track quests, daily check-ins, and recovery milestones across the four-phase TBI rehabilitation path."
-        path="/dashboard"
+        path="/phoenix-path"
       />
       {/* ─── CINEMATIC HERO ───────────────────────────────────────────── */}
       <section className="relative min-h-[88svh] w-full overflow-hidden flex flex-col">

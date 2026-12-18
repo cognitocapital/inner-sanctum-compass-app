@@ -435,7 +435,7 @@ const INCOG = () => {
       <div className="sticky top-0 z-40 bg-slate-900/95 backdrop-blur border-b border-blue-500/20">
         <div className="px-4 py-3">
           <div className="flex items-center justify-between">
-            <Link to="/dashboard">
+            <Link to="/today">
               <Button variant="ghost" size="sm" className="text-orange-400 p-2">
                 <ArrowLeft className="w-5 h-5" />
               </Button>

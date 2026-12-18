@@ -229,7 +229,7 @@ const Install = () => {
         </div>
 
         {/* Back to App */}
-        <Link to="/dashboard">
+        <Link to="/today">
           <Button variant="outline" className="w-full border-slate-600 text-slate-300 hover:bg-slate-800">
             Continue to Dashboard
           </Button>

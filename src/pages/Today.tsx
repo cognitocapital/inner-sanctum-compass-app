@@ -1,16 +1,22 @@
 import { useEffect, useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
-import { Flame, MessageCircle, HeartPulse, RefreshCw, ArrowRight } from "lucide-react";
+import { Flame, MessageCircle, RefreshCw, ArrowRight } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/contexts/AuthContext";
 import { useProfile } from "@/hooks/use-profile";
-import { useDailyCheckin } from "@/hooks/use-daily-checkin";
 import { usePhoenixGuide } from "@/hooks/use-phoenix-guide";
 import { OnboardingFlow } from "@/components/onboarding/OnboardingFlow";
-import { SimpleCheckIn } from "@/components/protocol/SimpleCheckIn";
 import { getWeekData } from "@/data/protocolWeeks";
 import SEOHead from "@/components/seo/SEOHead";
+import type { FogState } from "@/lib/companion/types";
+import {
+  TODAY_CHECKIN_PROMPT,
+  TODAY_FOG_OPTIONS,
+  foggyNextStepCopy,
+  readTodayCheckIn,
+  saveTodayCheckIn,
+} from "@/lib/todayCheckIn";
 
 // Local module → route map (replicated from TodaysPath; do NOT edit TodaysPath).
 const MODULE_ROUTES: Record<string, string> = {
@@ -25,11 +31,19 @@ const Today = () => {
   const navigate = useNavigate();
   const { user, isGuest } = useAuth();
   const { profile, isLoading: profileLoading, refetch: refetchProfile } = useProfile();
-  const { hasCheckedInToday, refetch: refetchCheckin } = useDailyCheckin();
   const { recommendation, isLoading, refresh } = usePhoenixGuide();
 
   const [showOnboarding, setShowOnboarding] = useState(false);
-  const [showCheckIn, setShowCheckIn] = useState(false);
+  const [fogState, setFogState] = useState<FogState | null>(null);
+  const [checkInDone, setCheckInDone] = useState(false);
+
+  useEffect(() => {
+    const existing = readTodayCheckIn(typeof localStorage === "undefined" ? null : localStorage);
+    if (existing) {
+      setFogState(existing.fogState);
+      setCheckInDone(true);
+    }
+  }, []);
 
   // Onboarding gate — replicated from PhoenixPath exactly.
   useEffect(() => {
@@ -38,20 +52,18 @@ const Today = () => {
     }
   }, [profile, profileLoading, user, isGuest]);
 
-  // Daily check-in nudge — replicated from PhoenixPath exactly.
-  useEffect(() => {
-    if (!profileLoading && user && !isGuest && profile?.onboarding_completed && !hasCheckedInToday) {
-      const t = setTimeout(() => setShowCheckIn(true), 1500);
-      return () => clearTimeout(t);
-    }
-  }, [profile, profileLoading, user, isGuest, hasCheckedInToday]);
-
   const handleOnboardingComplete = async () => {
     setShowOnboarding(false);
     await refetchProfile();
     toast.success("Welcome — your journey starts here.", {
       description: "One gentle step at a time.",
     });
+  };
+
+  const handleFogCheckIn = (state: FogState) => {
+    saveTodayCheckIn(state, typeof localStorage === "undefined" ? null : localStorage);
+    setFogState(state);
+    setCheckInDone(true);
   };
 
   if (showOnboarding) return <OnboardingFlow onComplete={handleOnboardingComplete} />;
@@ -65,12 +77,12 @@ const Today = () => {
   const flameScale = 0.85 + (flame / 100) * 0.5; // 0.85 → 1.35
   const flameOpacity = 0.35 + (flame / 100) * 0.65; // 0.35 → 1.0
 
-  // ── Layer 2: The one step ─────────────────────────────────────────
-  const moduleRoute =
-    (recommendation && MODULE_ROUTES[recommendation.module]) || "/breathing";
+  const foggyDay = fogState === "foggy" || fogState === "wiped";
+  const moduleRoute = foggyDay
+    ? "/breathing"
+    : (recommendation && MODULE_ROUTES[recommendation.module]) || "/breathing";
 
   const handleBegin = () => {
-    if (!recommendation) return;
     navigate(moduleRoute);
   };
 
@@ -115,7 +127,34 @@ const Today = () => {
 
         {/* ── LAYER 2: THE ONE STEP (only primary action) ── */}
         <section aria-label="Your next step">
-          {isLoading && (
+          {!checkInDone && (
+            <div
+              data-testid="today-fog-checkin"
+              className="rounded-2xl border border-orange-500/25 bg-gradient-to-br from-orange-500/10 via-orange-500/5 to-amber-500/5 backdrop-blur-xl p-6 sm:p-8"
+            >
+              <h2 className="text-2xl font-serif text-white leading-snug text-center">
+                {TODAY_CHECKIN_PROMPT}
+              </h2>
+              <p className="text-sm text-white/60 mt-3 text-center">
+                One tap is enough.
+              </p>
+              <div className="mt-6 grid grid-cols-2 gap-3">
+                {TODAY_FOG_OPTIONS.map((option) => (
+                  <button
+                    key={option.id}
+                    type="button"
+                    data-testid={`fog-option-${option.id}`}
+                    onClick={() => handleFogCheckIn(option.id)}
+                    className="min-h-[56px] rounded-xl border border-white/15 bg-white/[0.06] text-lg text-white hover:bg-orange-500/15"
+                  >
+                    {option.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {checkInDone && isLoading && (
             <div className="rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-md p-8 text-center">
               <div className="mx-auto mb-3 w-8 h-8 rounded-full border-2 border-orange-400/40 border-t-orange-300 animate-spin" />
               <p className="text-sm text-white/60 font-serif italic">
@@ -124,86 +163,58 @@ const Today = () => {
             </div>
           )}
 
-          {!isLoading && recommendation && (
+          {checkInDone && !isLoading && (
             <div className="rounded-2xl border border-orange-500/25 bg-gradient-to-br from-orange-500/10 via-orange-500/5 to-amber-500/5 backdrop-blur-xl shadow-[0_20px_60px_-25px_rgba(249,115,22,0.5)] p-6 sm:p-8">
               <p className="text-[10px] tracking-[0.4em] uppercase text-orange-300/80 mb-3">
                 Your one step
               </p>
               <h2 className="text-2xl font-serif text-white leading-snug">
-                {recommendation.exercise}
+                {foggyDay ? "A single breath" : recommendation?.exercise || "A single breath"}
               </h2>
-              <p className="text-xs text-white/40 mt-2 tracking-wider uppercase">
-                {recommendation.duration} min
-              </p>
+              {!foggyDay && recommendation && (
+                <p className="text-xs text-white/40 mt-2 tracking-wider uppercase">
+                  {recommendation.duration} min
+                </p>
+              )}
               <p className="text-sm text-white/70 font-serif italic mt-4 leading-relaxed">
-                {recommendation.reason}
+                {foggyNextStepCopy(fogState)}
               </p>
 
               <div className="mt-6 flex flex-col sm:flex-row gap-3">
                 <Button
                   onClick={handleBegin}
-                  className="flex-1 bg-orange-500 hover:bg-orange-400 text-white font-medium shadow-[0_0_20px_rgba(251,146,60,0.35)]"
+                  className="flex-1 h-12 bg-orange-500 hover:bg-orange-400 text-white font-medium shadow-[0_0_20px_rgba(251,146,60,0.35)]"
                 >
                   Begin
                   <ArrowRight className="w-4 h-4 ml-1" />
                 </Button>
-                <Button
-                  onClick={handleNotToday}
-                  variant="ghost"
-                  disabled={isLoading}
-                  className="flex-1 text-white/60 hover:text-white hover:bg-white/5"
-                >
-                  <RefreshCw className={`w-4 h-4 mr-1 ${isLoading ? "animate-spin" : ""}`} />
-                  Not today
-                </Button>
+                {!foggyDay && (
+                  <Button
+                    onClick={handleNotToday}
+                    variant="ghost"
+                    disabled={isLoading}
+                    className="flex-1 text-white/60 hover:text-white hover:bg-white/5"
+                  >
+                    <RefreshCw className={`w-4 h-4 mr-1 ${isLoading ? "animate-spin" : ""}`} />
+                    Not today
+                  </Button>
+                )}
               </div>
-            </div>
-          )}
-
-          {!isLoading && !recommendation && (
-            <div className="rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-md p-6 sm:p-8 text-center">
-              <p className="text-[10px] tracking-[0.4em] uppercase text-orange-300/70 mb-3">
-                Start where you are
-              </p>
-              <h2 className="text-xl font-serif text-white">A single breath is enough.</h2>
-              <p className="text-sm text-white/60 font-serif italic mt-3 leading-relaxed">
-                No pressure today. Just one quiet moment with your breath.
-              </p>
-              <Button
-                onClick={() => navigate("/breathing")}
-                className="mt-6 bg-orange-500 hover:bg-orange-400 text-white"
-              >
-                Take a breath
-                <ArrowRight className="w-4 h-4 ml-1" />
-              </Button>
             </div>
           )}
         </section>
 
         {/* ── Secondary affordances (low emphasis) ── */}
         <section aria-label="More" className="flex flex-col items-center gap-3 pt-2">
-          <button
-            onClick={() => setShowCheckIn(true)}
-            className="inline-flex items-center gap-2 text-sm text-white/50 hover:text-white/80 transition-colors"
-          >
-            <HeartPulse className="w-4 h-4" />
-            How are you today?
-          </button>
           <Link
             to="/ai-companion"
-            className="inline-flex items-center gap-2 text-sm text-white/50 hover:text-white/80 transition-colors"
+            className="inline-flex items-center gap-2 text-sm text-white/50 hover:text-white/80 transition-colors min-h-[44px]"
           >
             <MessageCircle className="w-4 h-4" />
             Talk to Phoenix
           </Link>
         </section>
       </div>
-
-      <SimpleCheckIn
-        isOpen={showCheckIn}
-        onClose={() => setShowCheckIn(false)}
-        onComplete={refetchCheckin}
-      />
     </div>
   );
 };

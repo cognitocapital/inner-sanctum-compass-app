@@ -104,7 +104,7 @@ const Settings = () => {
   return (
     <div className="min-h-screen bg-gray-950 text-white">
       <Link
-        to="/dashboard"
+        to="/today"
         className="fixed top-5 left-5 z-30 w-10 h-10 rounded-full bg-white/10 backdrop-blur-md border border-white/15 flex items-center justify-center text-white/80 hover:bg-white/20"
         aria-label="Back"
       >

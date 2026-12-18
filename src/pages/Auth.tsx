@@ -9,6 +9,7 @@ import { toast } from "sonner";
 import { ArrowLeft, Loader2 } from "lucide-react";
 import authHero from "@/assets/auth-hero.jpg";
 import SEOHead from "@/components/seo/SEOHead";
+import { resolvePostAuthPath } from "@/lib/frontDoor";
 
 const Auth = () => {
   const navigate = useNavigate();
@@ -22,7 +23,7 @@ const Auth = () => {
   const [signupPassword, setSignupPassword] = useState("");
   const [signupName, setSignupName] = useState("");
 
-  const from = (location.state as any)?.from?.pathname || "/dashboard";
+  const from = resolvePostAuthPath((location.state as { from?: { pathname?: string } } | null)?.from?.pathname);
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -125,8 +126,19 @@ const Auth = () => {
             into the <span className="text-orange-400">flame</span>.
           </h1>
           <p className="mt-6 max-w-md text-white/65 font-serif italic text-lg leading-relaxed">
-            A clinical, agentic companion for traumatic brain injury recovery —
-            built on INCOG 2.0 evidence, paced for fragile minds.
+            A lived-experience companion for traumatic brain injury recovery.
+            One small step at a time.
+          </p>
+          <Button
+            type="button"
+            data-testid="auth-continue-guest-hero"
+            onClick={handleGuestMode}
+            className="mt-8 w-full max-w-md h-14 bg-orange-500 hover:bg-orange-400 text-white text-base font-semibold lg:hidden"
+          >
+            Continue as guest
+          </Button>
+          <p className="mt-2 max-w-md text-sm text-white/60 lg:hidden">
+            No account needed. Check in on how your head feels.
           </p>
           <div className="mt-8 flex items-center gap-4 text-[10px] tracking-[0.3em] uppercase text-white/40">
             <span>INCOG 2.0</span>
@@ -144,6 +156,20 @@ const Auth = () => {
               <div className="px-7 pt-7 pb-2 text-center">
                 <p className="text-[10px] tracking-[0.4em] uppercase text-orange-300/70 mb-2">Enter</p>
                 <h2 className="font-serif text-2xl text-white">Your Journey Awaits</h2>
+              </div>
+
+              <div className="hidden lg:block px-7 pt-4">
+                <Button
+                  type="button"
+                  data-testid="auth-continue-guest"
+                  onClick={handleGuestMode}
+                  className="w-full h-14 bg-orange-500 hover:bg-orange-400 text-white text-base font-semibold"
+                >
+                  Continue as guest
+                </Button>
+                <p className="mt-2 text-center text-sm text-white/60">
+                  No account needed. Progress stays on this device.
+                </p>
               </div>
 
               <Tabs defaultValue="login" className="w-full">
@@ -250,23 +276,9 @@ const Auth = () => {
               </Tabs>
 
               <div className="px-7 pb-6">
-                <div className="relative my-2">
-                  <div className="absolute inset-0 flex items-center">
-                    <span className="w-full border-t border-white/10" />
-                  </div>
-                  <div className="relative flex justify-center">
-                    <span className="bg-transparent px-3 text-[10px] tracking-[0.4em] uppercase text-white/30">Or</span>
-                  </div>
-                </div>
-                <button
-                  onClick={handleGuestMode}
-                  className="w-full text-center text-white/60 hover:text-white transition-colors py-2 text-sm font-serif italic"
-                >
-                  Wander as a guest
-                  <span className="block text-[10px] tracking-[0.3em] uppercase text-white/30 not-italic mt-1">
-                    Progress not saved
-                  </span>
-                </button>
+                <p className="text-center text-xs text-white/40">
+                  Sign in only if you want your journey saved.
+                </p>
               </div>
             </div>
 

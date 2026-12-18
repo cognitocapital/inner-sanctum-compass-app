@@ -58,7 +58,7 @@ const Insights = () => {
         {/* Header */}
         <div className="flex items-center justify-between gap-4 mb-8 flex-wrap">
           <Button asChild variant="ghost" className="text-white/70 hover:text-white hover:bg-white/10">
-            <Link to="/dashboard">
+            <Link to="/today">
               <ArrowLeft className="mr-2 h-4 w-4" />
               Phoenix Journey
             </Link>

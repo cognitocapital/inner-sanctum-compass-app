@@ -135,7 +135,7 @@ const DailyProtocol = () => {
 
         {/* Back to Phoenix Journey */}
         <Link
-          to="/dashboard"
+          to="/today"
           replace
           className="absolute top-5 left-5 z-20 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/15 flex items-center justify-center text-white transition-all duration-300 hover:scale-110"
           title="Back to Phoenix Journey"
@@ -402,7 +402,7 @@ const DailyProtocol = () => {
               <h2 className="text-3xl md:text-4xl font-serif text-white">Protocol Complete</h2>
               <p className="text-sm text-white/60 italic max-w-sm mx-auto">+25 XP — your phoenix grows stronger every day</p>
               <Button asChild className="rounded-full bg-gradient-to-r from-orange-500 to-amber-500 text-white min-h-[56px] px-8">
-                <Link to="/dashboard">Return to Path</Link>
+                <Link to="/today">Return to Path</Link>
               </Button>
               <AskAgentButton
                 context="I just finished my daily protocol. How did I do?"
