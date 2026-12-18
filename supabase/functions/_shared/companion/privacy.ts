@@ -1,7 +1,7 @@
 export const COMPANION_PRIVACY_NOTICE = {
   title: "Your privacy with Phoenix",
   stored:
-    "Phoenix stores your chat messages, daily head check-ins, and any memory notes you ask it to keep.",
+    "Phoenix stores your chat messages, daily head check-ins, guided session progress, and any memory notes you ask it to keep.",
   retention:
     "We keep this while your account is open. There is no automatic expiry date. You can delete any saved memory item at any time, or delete your whole account from Settings.",
   overseas:

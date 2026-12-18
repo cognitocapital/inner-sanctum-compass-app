@@ -24,6 +24,33 @@ import type {
   MemoryItem,
 } from "./types.ts";
 import { CRISIS_CONTACTS } from "./types.ts";
+import {
+  ACUTE_DISTRESS_REPLY,
+  DROP_REPLY,
+  PAUSE_REPLY,
+  STOP_BREATHER_REPLY,
+  TAKEAWAY_OFFER,
+  advanceGuidedSession,
+  confirmTakeaway,
+  currentStepView,
+  detectStartSessionType,
+  dropGuidedSession,
+  exitGuidedSessionForCrisis,
+  isAcuteDistress,
+  isNextPhrase,
+  isPausePhrase,
+  isStopPhrase,
+  parseSessionType,
+  pauseGuidedSession,
+  recordGuidedResponse,
+  replyForSession,
+  resumeGuidedSession,
+  startGuidedSession,
+  whereWasIForSession,
+  type GuidedSessionAction,
+  type GuidedSessionState,
+  type GuidedSessionType,
+} from "./guidedSessions.ts";
 
 function newId(prefix: string): string {
   return `${prefix}_${Math.random().toString(36).slice(2, 10)}`;
@@ -56,6 +83,181 @@ export interface ModelClient {
   complete(messages: Array<{ role: string; content: string }>): Promise<string>;
 }
 
+function asSession(value: unknown): GuidedSessionState | null {
+  if (!value || typeof value !== "object") return null;
+  const state = value as GuidedSessionState;
+  if (!state.sessionType || !state.status) return null;
+  return state;
+}
+
+function asAction(value: string | null | undefined): GuidedSessionAction | null {
+  if (!value) return null;
+  const allowed: GuidedSessionAction[] = [
+    "start",
+    "next",
+    "pause",
+    "resume",
+    "stop",
+    "drop",
+    "save_takeaway",
+    "skip_takeaway",
+    "where_was_i",
+  ];
+  return allowed.includes(value as GuidedSessionAction) ? (value as GuidedSessionAction) : null;
+}
+
+function guidedResult(
+  input: CompanionTurnInput,
+  reply: string,
+  session: GuidedSessionState | null,
+  savedMemory: MemoryItem[],
+  extras?: Partial<CompanionTurnResult>,
+): CompanionTurnResult {
+  const guarded = applyMedicalGuard(input.message, reply);
+  return {
+    reply: guarded.reply,
+    crisis: false,
+    crisisContacts: [],
+    crisisLogged: false,
+    alertsNotMonitored247: false,
+    fogState: input.fogState ?? session?.fogState ?? null,
+    recap: input.lastSessionRecap ?? null,
+    savedMemory,
+    deletedMemoryIds: [],
+    emailPayloads: [],
+    usedDeterministicPath: true,
+    medicalGuardApplied: guarded.applied,
+    guidedSession: session,
+    guidedStep: session ? currentStepView(session) : null,
+    sessionExited: Boolean(session && ["stopped", "dropped", "crisis_exit"].includes(session.status)),
+    takeawayOffer: Boolean(session?.takeawayOffered),
+    ...extras,
+  };
+}
+
+function handleGuidedTurn(
+  input: CompanionTurnInput,
+  savedMemory: MemoryItem[],
+  now: Date,
+): CompanionTurnResult | null {
+  const existing = asSession(input.guidedSession);
+  const action = asAction(input.guidedAction);
+  const startType =
+    parseSessionType(input.guidedSessionType) || detectStartSessionType(input.message);
+  const inSession = Boolean(existing && ["active", "paused", "completed"].includes(existing.status));
+  const wantsWhere = isWhereWasI(input.message) || action === "where_was_i";
+
+  if (!action && !inSession && !startType && !(wantsWhere && existing)) {
+    return null;
+  }
+
+  if (existing && (existing.status === "active" || existing.status === "paused")) {
+    if (isAcuteDistress(input.message) && existing.sessionType === "sit_with_uncomfortable") {
+      const stopped = dropOrStopAcute(existing, now);
+      return guidedResult(input, ACUTE_DISTRESS_REPLY, stopped, savedMemory, { sessionExited: true });
+    }
+  }
+
+  if (action === "start" || (!existing && startType && !wantsWhere)) {
+    const sessionType = (parseSessionType(input.guidedSessionType) || startType) as GuidedSessionType;
+    if (!sessionType) return null;
+    const session = startGuidedSession({
+      sessionType,
+      fogState: input.fogState,
+      now,
+    });
+    return guidedResult(input, replyForSession(session), session, savedMemory);
+  }
+
+  if (wantsWhere && existing) {
+    const offer = whereWasIForSession(existing);
+    if (offer) {
+      return guidedResult(input, offer, existing, savedMemory);
+    }
+  }
+
+  if (!existing) return null;
+
+  if (action === "stop" || isStopPhrase(input.message)) {
+    const session = existing.status === "crisis_exit" ? existing : stopSession(existing, now);
+    return guidedResult(input, STOP_BREATHER_REPLY, session, savedMemory, { sessionExited: true });
+  }
+
+  if (action === "pause" || isPausePhrase(input.message)) {
+    const session = pauseGuidedSession(existing, now);
+    return guidedResult(input, PAUSE_REPLY, session, savedMemory);
+  }
+
+  if (action === "drop") {
+    const session = dropGuidedSession(existing, now);
+    return guidedResult(input, DROP_REPLY, session, savedMemory, { sessionExited: true });
+  }
+
+  if (action === "resume") {
+    const session = resumeGuidedSession(existing, now);
+    return guidedResult(input, replyForSession(session), session, savedMemory);
+  }
+
+  if (action === "skip_takeaway") {
+    const session = { ...existing, takeawayOffered: false, pendingTakeaway: null, updatedAt: now.toISOString() };
+    return guidedResult(input, "No worries. Nothing saved.", session, savedMemory, { takeawayOffer: false });
+  }
+
+  if (action === "save_takeaway") {
+    const confirmed = Boolean(input.takeawayConfirmed);
+    const text = (input.takeaway || input.message || "").trim();
+    const { state, saved } = confirmTakeaway(existing, text, confirmed, now);
+    if (saved) {
+      savedMemory.push({
+        id: newId("mem"),
+        kind: "takeaway",
+        content: saved,
+        createdAt: now.toISOString(),
+      });
+      return guidedResult(input, `Saved your line: ${saved}`, state, savedMemory, { takeawayOffer: false });
+    }
+    return guidedResult(
+      input,
+      "Nothing saved. A takeaway only goes in if you write it and confirm.",
+      state,
+      savedMemory,
+    );
+  }
+
+  if (existing.status === "completed" && (action === "next" || !action)) {
+    return guidedResult(input, TAKEAWAY_OFFER, existing, savedMemory);
+  }
+
+  if (existing.status === "paused") {
+    const offer = whereWasIForSession(existing) || PAUSE_REPLY;
+    return guidedResult(input, offer, existing, savedMemory);
+  }
+
+  if (existing.status === "active" && (action === "next" || isNextPhrase(input.message))) {
+    const session = advanceGuidedSession(existing, input.message, now);
+    return guidedResult(input, replyForSession(session), session, savedMemory);
+  }
+
+  if (existing.status === "active" && input.message.trim()) {
+    const session = recordGuidedResponse(existing, input.message, now);
+    const view = currentStepView(session);
+    const reply = session.responses.length > existing.responses.length
+      ? `Got it. ${view.progressLabel}. Tap Next step when you're ready.`
+      : view.text;
+    return guidedResult(input, reply, session, savedMemory);
+  }
+
+  return guidedResult(input, replyForSession(existing), existing, savedMemory);
+}
+
+function stopSession(state: GuidedSessionState, now: Date): GuidedSessionState {
+  return { ...state, status: "stopped", takeawayOffered: false, updatedAt: now.toISOString() };
+}
+
+function dropOrStopAcute(state: GuidedSessionState, now: Date): GuidedSessionState {
+  return { ...state, status: "stopped", takeawayOffered: false, updatedAt: now.toISOString() };
+}
+
 export async function runCompanionTurn(
   input: CompanionTurnInput,
   model?: ModelClient,
@@ -70,6 +272,7 @@ export async function runCompanionTurn(
 
   const memory = [...input.memory, ...savedMemory];
   const recap = input.lastSessionRecap ?? null;
+  const existingSession = asSession(input.guidedSession);
 
   const earlyCrisis = detectCrisis({
     message: input.message,
@@ -77,7 +280,26 @@ export async function runCompanionTurn(
   });
 
   if (earlyCrisis.triggered) {
-    return crisisResult(input, earlyCrisis.matched, savedMemory, now);
+    const exited = existingSession ? exitGuidedSessionForCrisis(existingSession, now) : null;
+    return crisisResult(input, earlyCrisis.matched, savedMemory, now, exited);
+  }
+
+  const guided = handleGuidedTurn(input, savedMemory, now);
+  if (guided) {
+    const backupCrisis = detectCrisis({
+      message: input.message,
+      history: input.history,
+      modelCrisisFlag: input.modelCrisisFlag,
+    });
+    if (backupCrisis.triggered) {
+      const exited = existingSession
+        ? exitGuidedSessionForCrisis(existingSession, now)
+        : asSession(guided.guidedSession)
+          ? exitGuidedSessionForCrisis(asSession(guided.guidedSession)!, now)
+          : null;
+      return crisisResult(input, backupCrisis.matched, savedMemory, now, exited);
+    }
+    return guided;
   }
 
   let reply = "";
@@ -140,6 +362,7 @@ function crisisResult(
   _matched: string[],
   savedMemory: MemoryItem[],
   now: Date,
+  guidedSession: GuidedSessionState | null = null,
 ): CompanionTurnResult {
   const recipients = eligibleAlertRecipients(input.linkedClinicians);
   const canEmail = shouldSendAlertEmail(input.lastAlertEmailAt, now);
@@ -171,6 +394,10 @@ function crisisResult(
     emailPayloads,
     usedDeterministicPath: true,
     medicalGuardApplied: false,
+    guidedSession,
+    guidedStep: guidedSession ? currentStepView(guidedSession) : null,
+    sessionExited: Boolean(guidedSession),
+    takeawayOffer: false,
   };
 }
 
