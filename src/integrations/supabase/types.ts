@@ -487,6 +487,101 @@ export type Database = {
         }
         Relationships: []
       }
+      companion_reminder_deliveries: {
+        Row: {
+          acted_at: string | null
+          channel: string
+          delivered_at: string
+          id: string
+          reminder_id: string
+          snoozed_until: string | null
+          status: string
+          user_id: string
+        }
+        Insert: {
+          acted_at?: string | null
+          channel: string
+          delivered_at?: string
+          id?: string
+          reminder_id: string
+          snoozed_until?: string | null
+          status: string
+          user_id: string
+        }
+        Update: {
+          acted_at?: string | null
+          channel?: string
+          delivered_at?: string
+          id?: string
+          reminder_id?: string
+          snoozed_until?: string | null
+          status?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "companion_reminder_deliveries_reminder_id_fkey"
+            columns: ["reminder_id"]
+            isOneToOne: false
+            referencedRelation: "companion_reminders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      companion_reminders: {
+        Row: {
+          channel: string
+          created_at: string
+          days_of_week: number[]
+          id: string
+          kind: string
+          label: string
+          last_triggered_at: string | null
+          memory_id: string | null
+          opted_in: boolean
+          paused_until: string | null
+          session_id: string | null
+          time_of_day: string
+          timezone: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          channel?: string
+          created_at?: string
+          days_of_week?: number[]
+          id?: string
+          kind: string
+          label: string
+          last_triggered_at?: string | null
+          memory_id?: string | null
+          opted_in?: boolean
+          paused_until?: string | null
+          session_id?: string | null
+          time_of_day: string
+          timezone?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          channel?: string
+          created_at?: string
+          days_of_week?: number[]
+          id?: string
+          kind?: string
+          label?: string
+          last_triggered_at?: string | null
+          memory_id?: string | null
+          opted_in?: boolean
+          paused_until?: string | null
+          session_id?: string | null
+          time_of_day?: string
+          timezone?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       clinician_verification_codes: {
         Row: {
           code: string
