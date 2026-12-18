@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { Button } from "@/components/ui/button";
@@ -15,23 +15,94 @@ import { format } from "date-fns";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 
+type Verification = { status: "pending" | "verified" | "rejected"; method?: string | null } | null;
+
 export default function ClinicianPortal() {
   const { user } = useAuth();
-  const { isClinician, loading: rolesLoading } = useUserRoles();
+  const { isClinician, isAdmin, loading: rolesLoading } = useUserRoles();
   const { patients, loading: caseloadLoading, acceptInvite, refresh } = useClinicianCaseload();
   const { alerts, acknowledge } = useClinicianAlerts();
   const [selected, setSelected] = useState<string | null>(null);
   const [code, setCode] = useState("");
+  const [verifyCode, setVerifyCode] = useState("");
   const [accepting, setAccepting] = useState(false);
-  const [enrolling, setEnrolling] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [verification, setVerification] = useState<Verification>(null);
+  const [pending, setPending] = useState<Array<{ user_id: string; requested_at: string }>>([]);
+  const [issuedCode, setIssuedCode] = useState<string | null>(null);
 
-  const enrollSelf = async () => {
+  const loadVerification = async () => {
     if (!user) return;
-    setEnrolling(true);
-    const { error } = await supabase.from("user_roles").insert({ user_id: user.id, role: "clinician" });
-    setEnrolling(false);
-    if (error) toast.error("Could not enroll", { description: error.message });
-    else { toast.success("Clinician role enabled (beta)"); window.location.reload(); }
+    const { data } = await supabase
+      .from("clinician_verifications")
+      .select("status, method")
+      .eq("user_id", user.id)
+      .maybeSingle();
+    setVerification((data as Verification) || null);
+    if (isAdmin) {
+      const { data: rows } = await supabase
+        .from("clinician_verifications")
+        .select("user_id, requested_at")
+        .eq("status", "pending");
+      setPending(rows || []);
+    }
+  };
+
+  useEffect(() => {
+    loadVerification();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [user, isAdmin]);
+
+  const invokeAccess = async (body: Record<string, unknown>) => {
+    const { data, error } = await supabase.functions.invoke("clinician-access", { body });
+    if (error) throw error;
+    if (data?.error) throw new Error(data.error);
+    return data;
+  };
+
+  const requestAccess = async () => {
+    setBusy(true);
+    try {
+      await invokeAccess({ action: "request" });
+      toast.success("Request sent", { description: "Your clinician access stays pending until an admin approves it." });
+      await loadVerification();
+    } catch (err) {
+      toast.error("Could not request access", { description: err instanceof Error ? err.message : "Unknown error" });
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const redeemCode = async () => {
+    setBusy(true);
+    try {
+      await invokeAccess({ action: "redeem", code: verifyCode });
+      toast.success("Clinician access verified");
+      window.location.reload();
+    } catch (err) {
+      toast.error("Could not verify code", { description: err instanceof Error ? err.message : "Unknown error" });
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const approve = async (userId: string) => {
+    try {
+      await invokeAccess({ action: "approve", userId });
+      toast.success("Clinician approved");
+      await loadVerification();
+    } catch (err) {
+      toast.error("Could not approve", { description: err instanceof Error ? err.message : "Unknown error" });
+    }
+  };
+
+  const issueCode = async () => {
+    try {
+      const data = await invokeAccess({ action: "issue_code" });
+      setIssuedCode(data.code);
+    } catch (err) {
+      toast.error("Could not issue code", { description: err instanceof Error ? err.message : "Unknown error" });
+    }
   };
 
   const handleAccept = async () => {
@@ -43,6 +114,7 @@ export default function ClinicianPortal() {
   };
 
   const selectedPatient = patients.find((p) => p.patient_id === selected);
+  const verified = verification?.status === "verified" && isClinician;
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-background to-background/80">
@@ -62,23 +134,55 @@ export default function ClinicianPortal() {
           </div>
         </div>
 
-        <ClinicalDisclaimer type="info" title="Beta clinical prototype">
-          Visualisation and decision-support only. Not a substitute for clinical judgement. All access is audit-logged. Patients control their own consent and may revoke access at any time.
+        <ClinicalDisclaimer type="info" title="Verified clinical access">
+          Visualisation and decision-support only. Not a substitute for clinical judgement. All access is audit-logged. Patients control their own consent and may revoke access at any time. Crisis alerts are not monitored 24/7.
         </ClinicalDisclaimer>
+
+        {isAdmin && (
+          <Card className="bg-card/40 border-border/40">
+            <CardHeader>
+              <CardTitle className="text-base">Admin verification</CardTitle>
+              <CardDescription>Approve pending clinicians or issue a single-use verification code.</CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-3">
+              <Button onClick={issueCode} variant="outline">Issue verification code</Button>
+              {issuedCode && <p className="font-mono text-sm">{issuedCode}</p>}
+              {pending.length === 0 ? (
+                <p className="text-xs text-muted-foreground">No pending requests.</p>
+              ) : pending.map((row) => (
+                <div key={row.user_id} className="flex items-center justify-between text-sm">
+                  <span className="font-mono">{row.user_id.slice(0, 8)}</span>
+                  <Button size="sm" onClick={() => approve(row.user_id)}>Approve</Button>
+                </div>
+              ))}
+            </CardContent>
+          </Card>
+        )}
 
         {rolesLoading ? (
           <div className="text-sm text-muted-foreground py-12 text-center">Loading…</div>
-        ) : !isClinician ? (
+        ) : !verified ? (
           <Card className="bg-card/40 border-border/40">
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-base"><ShieldOff className="h-4 w-4" />Clinician access required</CardTitle>
-              <CardDescription>This portal is for licensed clinicians, OTs, SLPs, neuropsychologists and rehab professionals. During beta, you can self-enroll for evaluation. Hospitals will be onboarded via verified org accounts.</CardDescription>
+              <CardDescription>
+                This portal is for licensed clinicians, OTs, SLPs, neuropsychologists and rehab professionals.
+                Access stays pending until an admin approves it or you enter a single-use verification code.
+                You cannot grant yourself the clinician role.
+              </CardDescription>
             </CardHeader>
-            <CardContent>
-              <Button onClick={enrollSelf} disabled={enrolling} className="w-full">
-                {enrolling ? <Loader2 className="h-4 w-4 animate-spin" /> : "Enable clinician role (beta self-enroll)"}
+            <CardContent className="space-y-3">
+              {verification?.status === "pending" ? (
+                <p className="text-sm text-amber-200">Your request is pending review.</p>
+              ) : (
+                <Button onClick={requestAccess} disabled={busy} className="w-full">
+                  {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : "Request clinician access"}
+                </Button>
+              )}
+              <Input value={verifyCode} onChange={(e) => setVerifyCode(e.target.value)} placeholder="Verification code" className="font-mono uppercase" />
+              <Button onClick={redeemCode} disabled={busy || verifyCode.length < 8} variant="outline" className="w-full">
+                Verify with code
               </Button>
-              <p className="text-[11px] text-muted-foreground mt-2">Beta prototype — not for clinical decision-making. Audit-logged.</p>
             </CardContent>
           </Card>
         ) : selected && selectedPatient ? (
@@ -123,6 +227,7 @@ export default function ClinicianPortal() {
             </TabsContent>
 
             <TabsContent value="alerts" className="space-y-2 mt-4">
+              <p className="text-xs text-muted-foreground">Alerts are not monitored 24/7. If someone is in immediate danger, call 000.</p>
               {alerts.length === 0 ? (
                 <Card className="bg-card/40 border-border/40">
                   <CardContent className="py-6 text-center text-sm text-muted-foreground">No alerts.</CardContent>

@@ -105,6 +105,11 @@ const Privacy = () => {
               Phoenix's replies (table: <code className="text-amber-200/90 text-[12.5px] bg-white/5 px-1.5 py-0.5 rounded">ai_companion_logs</code>),
               so the conversation can continue across sessions.
             </li>
+            <li>
+              <strong>Companion check-ins and saved notes</strong> — today's
+              head state (Good / Okay / Foggy / Wiped), an optional one-line
+              note, and memory items you asked Phoenix to keep.
+            </li>
           </ul>
           <p className="text-white/55 text-[13px]">
             Some progress data (audio position, last-read chapter, soundscape
@@ -170,8 +175,8 @@ const Privacy = () => {
           <ul className="list-disc list-outside pl-5 space-y-1.5 marker:text-orange-400/60">
             <li>
               Your message — and a short context summary (recent check-ins,
-              streak, goals) — is sent to a third-party AI model to generate a
-              reply.
+              saved notes, goals) — is sent to a third-party AI model to generate a
+              reply. That processing may happen overseas.
             </li>
             <li>
               The full conversation is saved to your account so Phoenix can
@@ -184,15 +189,26 @@ const Privacy = () => {
             </li>
             <li>
               If a message contains content suggesting a crisis — for example
-              suicidal thoughts, self-harm, or a medical emergency — a{" "}
-              <strong>red-flag event</strong> is recorded, and if you have an
-              active clinician link an alert may be sent to them so they can
-              follow up. This is a safety feature, not a surveillance one. The
-              companion will also gently share Australian crisis contacts
-              (Lifeline 13 11 14, Suicide Call Back Service 1300 659 467, 000
-              for immediate danger).
+              suicidal thoughts, self-harm, hopelessness, or a medical emergency — a{" "}
+              <strong>red-flag event</strong> is recorded. If you have linked a
+              verified clinician and opted in to alerts, they may get a short
+              notice with who, when, and a link to the in-app alert. The email
+              does not include the chat transcript. Clinician alerts are{" "}
+              <strong>not monitored 24/7</strong>. The companion will show
+              Australian crisis contacts (000, Lifeline 13 11 14, Suicide Call
+              Back Service 1300 659 467).
             </li>
           </ul>
+        </Section>
+
+        <Section icon={Lock} title="How long we keep it">
+          <p>
+            Companion chats, check-ins, and saved notes stay on your account
+            while the account is open. You can delete any saved memory item
+            from the companion's Saved notes panel. Deleting your account
+            removes this data. There is no streak, and missed days are not
+            counted against you.
+          </p>
         </Section>
 
         <Section icon={Download} title="Your controls">

@@ -192,7 +192,7 @@ const Settings = () => {
             <p className="text-xs text-white/50">
               {isClinician
                 ? "You have clinician access — open the portal to view linked patients."
-                : "Are you a clinician evaluating this platform? Open the portal to enroll."}
+                : "Are you a clinician? Open the portal to request verified access."}
             </p>
             <Button asChild variant="outline" size="sm" className="bg-white/[0.04] border-white/15 text-white hover:bg-white/10">
               <Link to="/clinician"><Users className="h-4 w-4 mr-2" />Open Clinician Portal</Link>

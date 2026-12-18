@@ -358,6 +358,147 @@ export type Database = {
         }
         Relationships: []
       }
+      companion_alert_emails: {
+        Row: {
+          clinician_id: string
+          id: string
+          patient_id: string
+          payload: Json
+          sent_at: string
+        }
+        Insert: {
+          clinician_id: string
+          id?: string
+          patient_id: string
+          payload?: Json
+          sent_at?: string
+        }
+        Update: {
+          clinician_id?: string
+          id?: string
+          patient_id?: string
+          payload?: Json
+          sent_at?: string
+        }
+        Relationships: []
+      }
+      companion_checkins: {
+        Row: {
+          check_date: string
+          created_at: string
+          fog_state: string
+          id: string
+          note: string | null
+          user_id: string
+        }
+        Insert: {
+          check_date?: string
+          created_at?: string
+          fog_state: string
+          id?: string
+          note?: string | null
+          user_id: string
+        }
+        Update: {
+          check_date?: string
+          created_at?: string
+          fog_state?: string
+          id?: string
+          note?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
+      companion_memory: {
+        Row: {
+          content: string
+          created_at: string
+          deleted_at: string | null
+          id: string
+          kind: string
+          source: string
+          user_id: string
+        }
+        Insert: {
+          content: string
+          created_at?: string
+          deleted_at?: string | null
+          id?: string
+          kind: string
+          source?: string
+          user_id: string
+        }
+        Update: {
+          content?: string
+          created_at?: string
+          deleted_at?: string | null
+          id?: string
+          kind?: string
+          source?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      clinician_verification_codes: {
+        Row: {
+          code: string
+          created_at: string
+          created_by: string
+          expires_at: string
+          id: string
+          used_at: string | null
+          used_by: string | null
+        }
+        Insert: {
+          code: string
+          created_at?: string
+          created_by: string
+          expires_at?: string
+          id?: string
+          used_at?: string | null
+          used_by?: string | null
+        }
+        Update: {
+          code?: string
+          created_at?: string
+          created_by?: string
+          expires_at?: string
+          id?: string
+          used_at?: string | null
+          used_by?: string | null
+        }
+        Relationships: []
+      }
+      clinician_verifications: {
+        Row: {
+          method: string | null
+          notes: string | null
+          requested_at: string
+          status: string
+          user_id: string
+          verified_at: string | null
+          verified_by: string | null
+        }
+        Insert: {
+          method?: string | null
+          notes?: string | null
+          requested_at?: string
+          status?: string
+          user_id: string
+          verified_at?: string | null
+          verified_by?: string | null
+        }
+        Update: {
+          method?: string | null
+          notes?: string | null
+          requested_at?: string
+          status?: string
+          user_id?: string
+          verified_at?: string | null
+          verified_by?: string | null
+        }
+        Relationships: []
+      }
       daily_checkins: {
         Row: {
           check_date: string
@@ -934,6 +1075,10 @@ export type Database = {
       }
       is_linked_clinician: {
         Args: { _clinician_id: string; _patient_id: string }
+        Returns: boolean
+      }
+      is_verified_clinician: {
+        Args: { _user_id: string }
         Returns: boolean
       }
       is_org_admin: {
