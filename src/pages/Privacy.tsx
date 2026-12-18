@@ -110,6 +110,15 @@ const Privacy = () => {
               head state (Good / Okay / Foggy / Wiped), an optional one-line
               note, and memory items you asked Phoenix to keep.
             </li>
+            <li>
+              <strong>Companion reminders</strong> — if you opt in, the reminder
+              time, channel, and a short delivery log (tables:{" "}
+              <code className="text-amber-200/90 text-[12.5px] bg-white/5 px-1.5 py-0.5 rounded">companion_reminders</code>
+              {" "}and{" "}
+              <code className="text-amber-200/90 text-[12.5px] bg-white/5 px-1.5 py-0.5 rounded">companion_reminder_deliveries</code>
+              ). Reminders stay off until you turn them on. Email nudges never
+              include chat or saved notes.
+            </li>
           </ul>
           <p className="text-white/55 text-[13px]">
             Some progress data (audio position, last-read chapter, soundscape
@@ -203,11 +212,12 @@ const Privacy = () => {
 
         <Section icon={Lock} title="How long we keep it">
           <p>
-            Companion chats, check-ins, and saved notes stay on your account
-            while the account is open. You can delete any saved memory item
-            from the companion's Saved notes panel. Deleting your account
-            removes this data. There is no streak, and missed days are not
-            counted against you.
+            Companion chats, check-ins, saved notes, guided session progress,
+            and reminder settings stay on your account while the account is
+            open. You can delete any saved memory item from the companion's
+            Saved notes panel, or turn reminders off in one tap. Deleting your
+            account removes this data, including reminder delivery logs. There
+            is no streak, and missed days are not counted against you.
           </p>
         </Section>
 
@@ -229,8 +239,8 @@ const Privacy = () => {
               <strong>Delete your account</strong> — this runs the{" "}
               <code className="text-amber-200/90 text-[12.5px] bg-white/5 px-1.5 py-0.5 rounded">delete-account</code>{" "}
               function and permanently erases your profile, check-ins,
-              journal, quests, assessments, AI companion history, brain scans
-              and progress. There is no recovery after deletion.
+              journal, quests, assessments, AI companion history, reminders,
+              brain scans and progress. There is no recovery after deletion.
             </li>
           </ul>
           <div className="flex flex-wrap gap-2 pt-2">

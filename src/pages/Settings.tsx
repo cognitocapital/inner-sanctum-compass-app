@@ -242,7 +242,7 @@ const Settings = () => {
               <h2 className="font-serif text-xl text-red-200">Delete account</h2>
               <p className="text-sm text-white/60 mt-1">
                 Permanently erases your profile, journal entries, check-ins,
-                quests, brain scans, AI companion history and all progress.
+                quests, brain scans, AI companion history, reminders and all progress.
                 This cannot be undone.
               </p>
             </div>

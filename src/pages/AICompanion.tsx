@@ -15,6 +15,7 @@ import { openingReply } from "@/lib/companion/session";
 import type { CrisisContact, FogState, MemoryItem } from "@/lib/companion/types";
 import { CRISIS_CONTACTS } from "@/lib/companion/types";
 import { GuidedSessionsPanel } from "@/components/companion/GuidedSessionsPanel";
+import { RemindersPanel } from "@/components/companion/RemindersPanel";
 import {
   currentStepView,
   whereWasIForSession,
@@ -29,6 +30,35 @@ import {
   serializeSession,
 } from "@/lib/companion/guidedSessionStore";
 import { runCompanionTurn } from "@/lib/companion/engine";
+import {
+  completeReminder,
+  defaultReminders,
+  dismissForToday,
+  dropMemoryFollowUp,
+  isValidTimeOfDay,
+  listDueReminders,
+  markTriggered,
+  optOutAllReminders,
+  pendingTodayCard,
+  pickSingleDueCard,
+  recordDelivery,
+  toggleReminderOptIn,
+  type CompanionReminder,
+  type DueReminder,
+  type ReminderChannel,
+  type ReminderDelivery,
+} from "@/lib/companion/reminders";
+import {
+  REMINDER_STORAGE_KEY,
+  deliveryFromRow,
+  deliveryToRow,
+  emptyReminderState,
+  parseReminderState,
+  reminderFromRow,
+  reminderToRow,
+  serializeReminderState,
+  type ReminderStoreState,
+} from "@/lib/companion/reminderStore";
 
 type Msg = { role: "user" | "assistant"; content: string };
 
@@ -77,7 +107,11 @@ const AICompanion = () => {
   const [guidedStep, setGuidedStep] = useState<GuidedStepView | null>(null);
   const [pickerOpen, setPickerOpen] = useState(false);
   const [takeawayDraft, setTakeawayDraft] = useState("");
+  const [remindersOpen, setRemindersOpen] = useState(false);
+  const [reminderState, setReminderState] = useState<ReminderStoreState>(emptyReminderState());
+  const [dueCard, setDueCard] = useState<DueReminder | null>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const checkInRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const recognitionRef = useRef<{ start: () => void; stop: () => void; abort: () => void } | null>(null);
   const lastReadIdxRef = useRef<number>(-1);
@@ -140,6 +174,12 @@ const AICompanion = () => {
       restoreLocalCheckIn();
       const local = parseSession(localStorage.getItem(GUIDED_SESSION_STORAGE_KEY));
       if (local) applySession(local);
+      const localReminders = ensureReminderDefaults(
+        parseReminderState(localStorage.getItem(REMINDER_STORAGE_KEY)),
+        "guest",
+      );
+      setReminderState(localReminders);
+      localStorage.setItem(REMINDER_STORAGE_KEY, serializeReminderState(localReminders));
       setHistoryLoaded(true);
       return;
     }
@@ -188,6 +228,9 @@ const AICompanion = () => {
 
       const loadedSession = await loadGuidedSession(user.id);
       if (loadedSession) applySession(loadedSession);
+      const loadedReminders = await loadReminders(user.id);
+      setReminderState(loadedReminders);
+      localStorage.setItem(REMINDER_STORAGE_KEY, serializeReminderState(loadedReminders));
       setHistoryLoaded(true);
     };
     load();
@@ -335,6 +378,58 @@ const AICompanion = () => {
       /* migration may not be applied yet */
     }
     return parseSession(localStorage.getItem(GUIDED_SESSION_STORAGE_KEY));
+  };
+
+  const persistReminderState = async (next: ReminderStoreState) => {
+    setReminderState(next);
+    localStorage.setItem(REMINDER_STORAGE_KEY, serializeReminderState(next));
+    if (!user) return;
+    try {
+      if (next.reminders.length > 0) {
+        await supabase.from("companion_reminders").upsert(next.reminders.map((item) => reminderToRow(item)));
+      }
+      if (next.deliveries.length > 0) {
+        await supabase
+          .from("companion_reminder_deliveries")
+          .upsert(next.deliveries.map((item) => deliveryToRow(item)));
+      }
+    } catch {
+      /* local fallback already saved */
+    }
+  };
+
+  const loadReminders = async (userId: string): Promise<ReminderStoreState> => {
+    const local = parseReminderState(localStorage.getItem(REMINDER_STORAGE_KEY));
+    try {
+      const [{ data: reminderRows, error: reminderError }, { data: deliveryRows }] = await Promise.all([
+        supabase.from("companion_reminders").select("*").eq("user_id", userId),
+        supabase
+          .from("companion_reminder_deliveries")
+          .select("*")
+          .eq("user_id", userId)
+          .order("delivered_at", { ascending: true }),
+      ]);
+      if (!reminderError && reminderRows) {
+        const reminders = reminderRows
+          .map((row) => reminderFromRow(row as Record<string, unknown>))
+          .filter((row): row is CompanionReminder => Boolean(row));
+        const deliveries = (deliveryRows || [])
+          .map((row) => deliveryFromRow(row as Record<string, unknown>))
+          .filter((row): row is ReminderDelivery => Boolean(row));
+        return ensureReminderDefaults(
+          {
+            reminders,
+            deliveries,
+            droppedMemoryIds: local.droppedMemoryIds,
+            lastFollowUpAt: local.lastFollowUpAt,
+          },
+          userId,
+        );
+      }
+    } catch {
+      /* migration may not be applied yet */
+    }
+    return ensureReminderDefaults(local, userId);
   };
 
   const persistGuidedSession = async (session: GuidedSessionState | null) => {
@@ -541,6 +636,183 @@ const AICompanion = () => {
     }
   };
 
+  const refreshDueCard = (state: ReminderStoreState, now = new Date()) => {
+    const pending = pendingTodayCard({
+      reminders: state.reminders,
+      deliveries: state.deliveries,
+      memory,
+      droppedMemoryIds: state.droppedMemoryIds,
+      lastFollowUpAt: state.lastFollowUpAt,
+      fogState,
+      now,
+    });
+    if (pending) {
+      setDueCard(pending);
+      return;
+    }
+    const due = pickSingleDueCard(
+      listDueReminders({
+        reminders: state.reminders,
+        deliveries: state.deliveries,
+        memory,
+        droppedMemoryIds: state.droppedMemoryIds,
+        lastFollowUpAt: state.lastFollowUpAt,
+        fogState,
+        now,
+      }),
+    );
+    if (!due) {
+      setDueCard(null);
+      return;
+    }
+    const delivery = recordDelivery({ reminder: due.reminder, status: "due", now });
+    const next: ReminderStoreState = {
+      ...state,
+      reminders: state.reminders.map((item) =>
+        item.id === due.reminder.id ? markTriggered(item, now) : item,
+      ),
+      deliveries: [...state.deliveries, delivery],
+    };
+    setDueCard(due);
+    void persistReminderState(next);
+  };
+
+  useEffect(() => {
+    if (!historyLoaded) return;
+    if (searchParams.get("reminders") === "off") {
+      if (reminderState.reminders.some((item) => item.optedIn) || dueCard) {
+        const next = {
+          ...reminderState,
+          reminders: optOutAllReminders(reminderState.reminders),
+        };
+        void persistReminderState(next);
+        setDueCard(null);
+      }
+      return;
+    }
+    refreshDueCard(reminderState);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [historyLoaded, reminderState.reminders, reminderState.deliveries, fogState, memory, searchParams]);
+
+  const updateReminders = async (reminders: CompanionReminder[]) => {
+    const next = { ...reminderState, reminders };
+    await persistReminderState(next);
+  };
+
+  const handleToggleKind = async (kind: CompanionReminder["kind"], optedIn: boolean) => {
+    const now = new Date();
+    const reminders = reminderState.reminders.map((item) =>
+      item.kind === kind ? toggleReminderOptIn(item, optedIn, now) : item,
+    );
+    await updateReminders(reminders);
+  };
+
+  const handleTime = async (time: string) => {
+    if (!isValidTimeOfDay(time)) return;
+    const now = new Date().toISOString();
+    await updateReminders(
+      reminderState.reminders.map((item) => ({ ...item, timeOfDay: time, updatedAt: now })),
+    );
+  };
+
+  const handleChannel = async (channel: ReminderChannel) => {
+    const now = new Date().toISOString();
+    await updateReminders(
+      reminderState.reminders.map((item) => ({ ...item, channel, updatedAt: now })),
+    );
+  };
+
+  const handleSessionType = async (type: GuidedSessionType) => {
+    const now = new Date().toISOString();
+    await updateReminders(
+      reminderState.reminders.map((item) =>
+        item.kind === "guided_session" ? { ...item, sessionId: type, updatedAt: now } : item,
+      ),
+    );
+  };
+
+  const handleTurnOffAll = async () => {
+    await persistReminderState({
+      ...reminderState,
+      reminders: optOutAllReminders(reminderState.reminders),
+    });
+    setDueCard(null);
+    setRemindersOpen(false);
+  };
+
+  const handleNotToday = async () => {
+    if (!dueCard) return;
+    const now = new Date();
+    const result = dismissForToday(dueCard.reminder, now);
+    await persistReminderState({
+      ...reminderState,
+      reminders: reminderState.reminders.map((item) =>
+        item.id === result.reminder.id ? result.reminder : item,
+      ),
+      deliveries: [...reminderState.deliveries, result.delivery],
+      lastFollowUpAt: dueCard.followUp ? now.toISOString() : reminderState.lastFollowUpAt,
+    });
+    setDueCard(null);
+  };
+
+  const handleDropFollowUp = async () => {
+    if (!dueCard?.followUp) return;
+    const now = new Date();
+    const result = dismissForToday(dueCard.reminder, now);
+    await persistReminderState({
+      ...reminderState,
+      reminders: reminderState.reminders.map((item) =>
+        item.id === result.reminder.id ? result.reminder : item,
+      ),
+      deliveries: [...reminderState.deliveries, result.delivery],
+      droppedMemoryIds: dropMemoryFollowUp(reminderState.droppedMemoryIds, dueCard.followUp.memoryId),
+      lastFollowUpAt: now.toISOString(),
+    });
+    setDueCard(null);
+  };
+
+  const finishDueCard = async () => {
+    if (!dueCard) return;
+    const now = new Date();
+    const result = completeReminder(dueCard.reminder, now);
+    await persistReminderState({
+      ...reminderState,
+      reminders: reminderState.reminders.map((item) =>
+        item.id === result.reminder.id ? result.reminder : item,
+      ),
+      deliveries: [...reminderState.deliveries, result.delivery],
+      lastFollowUpAt: dueCard.followUp ? now.toISOString() : reminderState.lastFollowUpAt,
+    });
+    setDueCard(null);
+  };
+
+  const handleStartReminder = async () => {
+    if (!dueCard) return;
+    if (dueCard.reminder.kind === "daily_checkin") {
+      setCheckInDone(false);
+      setTimeout(() => checkInRef.current?.scrollIntoView({ behavior: "smooth" }), 50);
+      await finishDueCard();
+      return;
+    }
+    if (dueCard.reminder.kind === "guided_session") {
+      const sessionType = (dueCard.reminder.sessionId || "observer") as GuidedSessionType;
+      await finishDueCard();
+      await sendGuidedAction("start", { sessionType, message: sessionType });
+      return;
+    }
+    await finishDueCard();
+    inputRef.current?.focus();
+  };
+
+  const handleReplyFollowUp = async () => {
+    if (!dueCard?.followUp) return;
+    const prompt = dueCard.copy;
+    setMessages((prev) => [...prev, { role: "assistant", content: prompt }]);
+    setInput("");
+    await finishDueCard();
+    setTimeout(() => inputRef.current?.focus(), 50);
+  };
+
   const lowLoad = isLowLoad(fogState);
   const resumeOffer =
     guidedSession && ["paused", "active"].includes(guidedSession.status) && guidedStep?.status !== "active"
@@ -611,11 +883,35 @@ const AICompanion = () => {
             onSkipTakeaway={() => sendGuidedAction("skip_takeaway", { message: "No thanks" })}
             onTakeawayDraft={setTakeawayDraft}
           />
+          <div className="mt-3">
+            <RemindersPanel
+              open={remindersOpen}
+              reminders={reminderState.reminders}
+              dueCard={dueCard}
+              busy={isLoading}
+              hideBanner={Boolean(guidedStep)}
+              onOpen={() => {
+                setRemindersOpen(true);
+                setPickerOpen(false);
+              }}
+              onClose={() => setRemindersOpen(false)}
+              onToggleKind={handleToggleKind}
+              onPresetTime={handleTime}
+              onCustomTime={handleTime}
+              onChannel={handleChannel}
+              onSessionType={handleSessionType}
+              onTurnOffAll={handleTurnOffAll}
+              onStart={handleStartReminder}
+              onReply={handleReplyFollowUp}
+              onNotToday={handleNotToday}
+              onDropFollowUp={handleDropFollowUp}
+            />
+          </div>
         </div>
       )}
 
       {!checkInDone && historyLoaded && (
-        <div className="px-4 pt-6 max-w-lg mx-auto w-full">
+        <div className="px-4 pt-6 max-w-lg mx-auto w-full" ref={checkInRef}>
           <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-5 space-y-4">
             <h2 className="text-2xl font-serif">How's the head today?</h2>
             <p className="text-sm text-white/50">One tap is enough. You can skip this.</p>
@@ -639,6 +935,26 @@ const AICompanion = () => {
             <button onClick={() => saveCheckIn(null)} className="text-sm text-white/45 underline">
               Skip for now
             </button>
+          </div>
+          <div className="mt-3">
+            <RemindersPanel
+              open={remindersOpen}
+              reminders={reminderState.reminders}
+              dueCard={dueCard}
+              busy={isLoading}
+              onOpen={() => setRemindersOpen(true)}
+              onClose={() => setRemindersOpen(false)}
+              onToggleKind={handleToggleKind}
+              onPresetTime={handleTime}
+              onCustomTime={handleTime}
+              onChannel={handleChannel}
+              onSessionType={handleSessionType}
+              onTurnOffAll={handleTurnOffAll}
+              onStart={handleStartReminder}
+              onReply={handleReplyFollowUp}
+              onNotToday={handleNotToday}
+              onDropFollowUp={handleDropFollowUp}
+            />
           </div>
         </div>
       )}
@@ -786,6 +1102,7 @@ const AICompanion = () => {
             <p>{COMPANION_PRIVACY_NOTICE.overseas}</p>
             <p>{COMPANION_PRIVACY_NOTICE.deletion}</p>
             <p>{COMPANION_PRIVACY_NOTICE.alerts}</p>
+            <p>{COMPANION_PRIVACY_NOTICE.reminders}</p>
           </div>
         )}
         <p className="text-[10px] text-white/20 text-center mt-2">
@@ -795,5 +1112,10 @@ const AICompanion = () => {
     </div>
   );
 };
+
+function ensureReminderDefaults(state: ReminderStoreState, userId: string): ReminderStoreState {
+  if (state.reminders.length > 0) return state;
+  return { ...state, reminders: defaultReminders(userId) };
+}
 
 export default AICompanion;

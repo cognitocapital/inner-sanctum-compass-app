@@ -10,3 +10,5 @@ export * from "./engine";
 export * from "./session";
 export * from "./guidedSessions";
 export * from "./guidedSessionStore";
+export * from "./reminders";
+export * from "./reminderStore";
