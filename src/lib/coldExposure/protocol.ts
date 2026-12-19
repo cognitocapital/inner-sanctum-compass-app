@@ -183,3 +183,172 @@ export function shouldAnnounceRetentionComplete(
 ): boolean {
   return previousElapsed < RETENTION_WINDOW_SECONDS && nextElapsed >= RETENTION_WINDOW_SECONDS;
 }
+
+/** Stage 2 Guided Cold Exposure: Breath-Paced Flow is the default; Timer stays one tap away. */
+
+export type Stage2GuideMode = "breath-flow" | "timer";
+export const DEFAULT_STAGE2_GUIDE_MODE: Stage2GuideMode = "breath-flow";
+
+export const FLOW_BREATH_PRESETS = [
+  { breaths: 10, label: "10 breaths", hint: "~1.5 min" },
+  { breaths: 15, label: "15 breaths", hint: "~2 min" },
+  { breaths: 20, label: "20 breaths", hint: "~3 min" },
+  { breaths: 30, label: "30 breaths", hint: "~4.5 min" },
+] as const;
+
+export const DEFAULT_FLOW_BREATH_TARGET = 20;
+export const MIN_FLOW_BREATHS = 5;
+export const MAX_FLOW_BREATHS = 60;
+
+export type FlowCadence = "steady" | "gentle";
+export const DEFAULT_FLOW_CADENCE: FlowCadence = "steady";
+
+export const FLOW_CADENCE_TIMING: Record<
+  FlowCadence,
+  { inhaleMs: number; exhaleMs: number; label: string }
+> = {
+  steady: { inhaleMs: 4000, exhaleMs: 6000, label: "Steady (4s in · 6s out)" },
+  gentle: { inhaleMs: 3000, exhaleMs: 5000, label: "Gentle (3s in · 5s out)" },
+};
+
+export const FLOW_MODE_COPY =
+  "Count slow breaths, not seconds — drop into flow instead of watching the clock.";
+
+export type ColdVoiceCueKey =
+  | "start-delay"
+  | "countdown-321"
+  | "enter-cold"
+  | "breath-in"
+  | "breath-out"
+  | "drop-shoulders"
+  | "find-flow"
+  | "halfway"
+  | "five-left"
+  | "last-breath"
+  | "finish";
+
+export const COLD_VOICE_CUE_SCRIPTS: Record<ColdVoiceCueKey, string> = {
+  "start-delay":
+    "Put your phone down safely, step to the water, and take one steady breath. Cold starts in ten seconds.",
+  "countdown-321": "Three. Two. One. Into the cold.",
+  "enter-cold": "Meet the cold. Don't fight the gasp. Long, slow exhale out.",
+  "breath-in": "Breathe in, slowly.",
+  "breath-out": "And let it all the way out.",
+  "drop-shoulders":
+    "Drop your shoulders away from your ears. Soften your jaw. Stay with the breath, not the water.",
+  "find-flow": "Let the rhythm carry you. Slow breath in, longer breath out. You're in control.",
+  halfway: "Halfway there. Stay with the breath. Calm and steady.",
+  "five-left": "Five breaths left. Stay relaxed and smooth.",
+  "last-breath": "Last breath. Deep in, and slow all the way out.",
+  finish: "Well done. Step out, dry off, and let your body warm up naturally.",
+};
+
+export const COLD_VOICE_CUE_FILES: Record<ColdVoiceCueKey, string> = {
+  "start-delay": "start-delay.mp3",
+  "countdown-321": "countdown-321.mp3",
+  "enter-cold": "enter-cold.mp3",
+  "breath-in": "breath-in.mp3",
+  "breath-out": "breath-out.mp3",
+  "drop-shoulders": "drop-shoulders.mp3",
+  "find-flow": "find-flow.mp3",
+  halfway: "halfway.mp3",
+  "five-left": "five-left.mp3",
+  "last-breath": "last-breath.mp3",
+  finish: "finish.mp3",
+};
+
+export function clampFlowBreathTarget(value: number): number {
+  if (!Number.isFinite(value)) return DEFAULT_FLOW_BREATH_TARGET;
+  return Math.min(MAX_FLOW_BREATHS, Math.max(MIN_FLOW_BREATHS, Math.round(value)));
+}
+
+export function halfwayFlowBreath(target: number): number {
+  return Math.ceil(target / 2);
+}
+
+export function fiveBreathsLeftAt(target: number): number {
+  return target - 4;
+}
+
+export type FlowBreathPhase = "inhale" | "exhale";
+
+export type FlowCueDecision = {
+  voiceCue: ColdVoiceCueKey | null;
+  playChime: boolean;
+  visualCue: string;
+};
+
+export function flowCueForBreath(
+  breathNumber: number,
+  target: number,
+  phase: FlowBreathPhase,
+): FlowCueDecision {
+  const breath = Math.max(1, Math.round(breathNumber));
+  const goal = clampFlowBreathTarget(target);
+  const isFinal = breath >= goal;
+  const isFiveLeft = goal >= 8 && breath === fiveBreathsLeftAt(goal);
+  const isHalfway = goal >= 10 && breath === halfwayFlowBreath(goal);
+
+  if (isFinal) {
+    return {
+      voiceCue: phase === "inhale" ? "last-breath" : null,
+      playChime: phase === "inhale",
+      visualCue: COLD_VOICE_CUE_SCRIPTS["last-breath"],
+    };
+  }
+
+  if (isFiveLeft) {
+    return {
+      voiceCue: phase === "inhale" ? "five-left" : null,
+      playChime: phase === "inhale",
+      visualCue: COLD_VOICE_CUE_SCRIPTS["five-left"],
+    };
+  }
+
+  if (isHalfway) {
+    return {
+      voiceCue: phase === "inhale" ? "halfway" : null,
+      playChime: phase === "inhale",
+      visualCue: COLD_VOICE_CUE_SCRIPTS.halfway,
+    };
+  }
+
+  if (breath === 1) {
+    return {
+      voiceCue: phase === "inhale" ? "enter-cold" : null,
+      playChime: false,
+      visualCue: COLD_VOICE_CUE_SCRIPTS["enter-cold"],
+    };
+  }
+
+  if (breath === 2) {
+    return {
+      voiceCue: phase === "inhale" ? "breath-in" : "breath-out",
+      playChime: false,
+      visualCue:
+        phase === "inhale" ? COLD_VOICE_CUE_SCRIPTS["breath-in"] : COLD_VOICE_CUE_SCRIPTS["breath-out"],
+    };
+  }
+
+  if (breath === 3) {
+    return {
+      voiceCue: phase === "inhale" ? "drop-shoulders" : null,
+      playChime: false,
+      visualCue: COLD_VOICE_CUE_SCRIPTS["drop-shoulders"],
+    };
+  }
+
+  if (breath === 6 && goal >= 10) {
+    return {
+      voiceCue: phase === "inhale" ? "find-flow" : null,
+      playChime: false,
+      visualCue: COLD_VOICE_CUE_SCRIPTS["find-flow"],
+    };
+  }
+
+  return {
+    voiceCue: null,
+    playChime: phase === "inhale",
+    visualCue: "Stay with the breath. Calm and steady.",
+  };
+}

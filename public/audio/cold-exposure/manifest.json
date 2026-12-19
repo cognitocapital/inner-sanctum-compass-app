@@ -1,0 +1,63 @@
+{
+  "voice": "en-AU-WilliamNeural",
+  "locale": "en-AU",
+  "rate": "-10%",
+  "pitch": "-2Hz",
+  "cues": [
+    {
+      "key": "start-delay",
+      "filename": "start-delay.mp3",
+      "script": "Put your phone down safely, step to the water, and take one steady breath. Cold starts in ten seconds."
+    },
+    {
+      "key": "countdown-321",
+      "filename": "countdown-321.mp3",
+      "script": "Three. Two. One. Into the cold."
+    },
+    {
+      "key": "enter-cold",
+      "filename": "enter-cold.mp3",
+      "script": "Meet the cold. Don't fight the gasp. Long, slow exhale out."
+    },
+    {
+      "key": "breath-in",
+      "filename": "breath-in.mp3",
+      "script": "Breathe in, slowly."
+    },
+    {
+      "key": "breath-out",
+      "filename": "breath-out.mp3",
+      "script": "And let it all the way out."
+    },
+    {
+      "key": "drop-shoulders",
+      "filename": "drop-shoulders.mp3",
+      "script": "Drop your shoulders away from your ears. Soften your jaw. Stay with the breath, not the water."
+    },
+    {
+      "key": "find-flow",
+      "filename": "find-flow.mp3",
+      "script": "Let the rhythm carry you. Slow breath in, longer breath out. You're in control."
+    },
+    {
+      "key": "halfway",
+      "filename": "halfway.mp3",
+      "script": "Halfway there. Stay with the breath. Calm and steady."
+    },
+    {
+      "key": "five-left",
+      "filename": "five-left.mp3",
+      "script": "Five breaths left. Stay relaxed and smooth."
+    },
+    {
+      "key": "last-breath",
+      "filename": "last-breath.mp3",
+      "script": "Last breath. Deep in, and slow all the way out."
+    },
+    {
+      "key": "finish",
+      "filename": "finish.mp3",
+      "script": "Well done. Step out, dry off, and let your body warm up naturally."
+    }
+  ]
+}

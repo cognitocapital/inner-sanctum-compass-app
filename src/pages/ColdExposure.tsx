@@ -72,6 +72,7 @@ const ColdExposure = () => {
       holdSeconds: input.breath?.holdSeconds ?? 0,
       recoveryBreaths: input.breath?.recoveryBreaths ?? 0,
       coldSeconds: input.cold?.coldSeconds ?? 0,
+      coldBreaths: input.cold?.coldBreaths ?? 0,
       mode: input.cold?.mode ?? "breath-only",
     } as const;
 
@@ -89,6 +90,7 @@ const ColdExposure = () => {
           metrics: {
             holdSeconds: record.holdSeconds,
             coldSeconds: record.coldSeconds,
+            coldBreaths: record.coldBreaths,
             recoveryBreaths: record.recoveryBreaths,
             breathCount: record.breathCount,
           },
