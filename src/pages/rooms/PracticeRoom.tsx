@@ -21,17 +21,17 @@ const TRAIN: Item[] = [
 
 const Section = ({ title, items }: { title: string; items: Item[] }) => (
   <section className="space-y-3">
-    <h2 className="text-sm uppercase tracking-wider text-orange-400/80 font-semibold">{title}</h2>
+    <h2 className="text-sm uppercase tracking-[0.18em] text-terracotta-soft font-medium">{title}</h2>
     <div className="grid gap-3">
       {items.map(({ to, label, desc, Icon }) => (
         <Link key={to} to={to}>
-          <Card className="p-4 bg-gray-900/60 border-orange-500/20 hover:border-orange-400/50 transition-colors flex items-center gap-4">
-            <div className="p-2 rounded-lg bg-orange-500/10 text-orange-300">
+          <Card className="p-4 min-h-[72px] bg-[#1D1A17] border-[rgba(246,241,234,0.10)] hover:border-terracotta/35 transition-colors flex items-center gap-4">
+            <div className="p-3 rounded-2xl bg-[#25211D] text-terracotta-soft">
               <Icon size={22} />
             </div>
             <div className="flex-1">
-              <div className="text-white font-medium">{label}</div>
-              <div className="text-xs text-gray-400">{desc}</div>
+              <div className="text-cream font-medium text-base">{label}</div>
+              <div className="text-sm text-cream-muted">{desc}</div>
             </div>
           </Card>
         </Link>
@@ -42,16 +42,16 @@ const Section = ({ title, items }: { title: string; items: Item[] }) => (
 
 const PracticeRoom = () => {
   return (
-    <div className="min-h-screen bg-gradient-to-b from-gray-950 to-gray-900 pb-24 px-4 pt-8">
+    <div className="min-h-screen bg-canvas text-cream pb-36 px-4 pt-8">
       <SEOHead
         title="Practice — What a Journey"
         description="Self-directed practice: breathing, soundscapes, cold exposure, and cognitive training."
         path="/practice"
       />
       <div className="max-w-2xl mx-auto space-y-8">
-        <header className="space-y-1">
-          <h1 className="text-2xl font-semibold text-white">Practice</h1>
-          <p className="text-sm text-gray-400">Calm the system. Train the system.</p>
+        <header className="space-y-2">
+          <h1 className="text-3xl font-serif text-cream">Practice</h1>
+          <p className="text-base text-cream-muted">Calm the system. Train the system.</p>
         </header>
         <Section title="Calm" items={CALM} />
         <Section title="Train" items={TRAIN} />

@@ -28,9 +28,9 @@ export const PrimaryNav = () => {
     <nav
       aria-label="Primary"
       data-testid="primary-nav"
-      className="fixed bottom-0 left-0 right-0 z-50 bg-gray-900/95 backdrop-blur-lg border-t border-orange-500/30"
+      className="fixed bottom-0 left-0 right-0 z-50 bg-[#1D1A17]/92 backdrop-blur-xl border-t border-[rgba(246,241,234,0.10)]"
     >
-      <div className="flex items-center justify-around py-2 px-1 safe-area-pb max-w-2xl mx-auto">
+      <div className="flex items-center justify-around py-2 px-2 safe-area-pb max-w-2xl mx-auto">
         {TABS.map(({ to, label, Icon, match }) => {
           const active = match(pathname);
           return (
@@ -39,14 +39,14 @@ export const PrimaryNav = () => {
               to={to}
               aria-current={active ? "page" : undefined}
               className={cn(
-                "flex flex-col items-center justify-center gap-1 px-3 py-2 rounded-xl transition-colors min-w-[60px]",
+                "flex flex-col items-center justify-center gap-1 px-3 py-2 rounded-2xl transition-colors min-w-[60px] min-h-[52px]",
                 active
-                  ? "text-orange-400 bg-orange-500/15"
-                  : "text-gray-400 hover:text-gray-200"
+                  ? "text-[#1A1410] bg-terracotta"
+                  : "text-cream-muted hover:text-cream"
               )}
             >
-              <Icon size={20} />
-              <span className="text-[10px] font-medium">{label}</span>
+              <Icon size={20} strokeWidth={active ? 2.2 : 1.8} />
+              <span className="text-[11px] font-medium">{label}</span>
             </Link>
           );
         })}

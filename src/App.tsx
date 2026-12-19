@@ -76,7 +76,7 @@ const queryClient = new QueryClient();
 function RouteFallback() {
   return (
     <div
-      className="min-h-screen bg-gray-950 text-white/55 flex items-center justify-center"
+      className="min-h-screen bg-canvas text-cream-muted flex items-center justify-center"
       role="status"
       aria-live="polite"
       data-testid="route-fallback"

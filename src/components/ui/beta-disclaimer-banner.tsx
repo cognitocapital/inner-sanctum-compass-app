@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { AlertTriangle, X } from "lucide-react";
+import { X } from "lucide-react";
 
 const STORAGE_KEY = "beta-disclaimer-dismissed";
 
@@ -20,22 +20,19 @@ const BetaDisclaimerBanner = () => {
   if (dismissed) return null;
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 z-50 bg-amber-900/95 border-t border-amber-500/40 backdrop-blur-sm px-4 py-3">
-      <div className="container mx-auto flex items-center justify-between gap-3">
-        <div className="flex items-center gap-2 text-sm text-amber-100">
-          <AlertTriangle className="w-4 h-4 text-amber-400 flex-shrink-0" />
-          <span className="leading-snug">
-            Beta prototype — not medical advice.{" "}
-            <Link to="/disclaimer" className="underline text-amber-300 hover:text-amber-200">Disclaimer</Link>
-            <span className="text-amber-300/60"> · </span>
-            <Link to="/privacy" className="underline text-amber-300 hover:text-amber-200">Privacy</Link>
-            <span className="text-amber-300/60"> · </span>
-            <Link to="/terms" className="underline text-amber-300 hover:text-amber-200">Terms</Link>
-          </span>
-        </div>
+    <div className="relative z-10 mt-2 rounded-2xl border border-[rgba(246,241,234,0.10)] bg-[#1D1A17] px-4 py-3">
+      <div className="container mx-auto flex items-start justify-between gap-3">
+        <p className="text-sm text-cream-muted leading-relaxed">
+          Beta prototype — not medical advice.{" "}
+          <Link to="/disclaimer" className="underline text-terracotta-soft hover:text-cream">Disclaimer</Link>
+          <span className="text-cream-muted/70"> · </span>
+          <Link to="/privacy" className="underline text-terracotta-soft hover:text-cream">Privacy</Link>
+          <span className="text-cream-muted/70"> · </span>
+          <Link to="/terms" className="underline text-terracotta-soft hover:text-cream">Terms</Link>
+        </p>
         <button
           onClick={handleDismiss}
-          className="text-amber-300 hover:text-white flex-shrink-0 p-1"
+          className="text-cream-muted hover:text-cream flex-shrink-0 min-h-[48px] min-w-[48px] flex items-center justify-center"
           aria-label="Dismiss"
         >
           <X className="w-4 h-4" />

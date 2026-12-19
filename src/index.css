@@ -2,101 +2,109 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. */
+/* Warm Dawn Sanctuary — TBI photophobia & foggy-day first */
 
 @layer base {
   :root {
-    /* Phoenix Rising - Light Mode - Dramatic Fire Branding */
-    --background: 42 100% 97%;
-    --foreground: 0 0% 3%;
+    /* Deep warm charcoal-espresso canvas */
+    --background: 30 11% 7%;
+    --foreground: 35 43% 94%;
 
-    --card: 45 100% 99%;
-    --card-foreground: 0 0% 3%;
+    --card: 30 12% 10%;
+    --card-foreground: 35 43% 94%;
 
-    --popover: 45 100% 99%;
-    --popover-foreground: 0 0% 3%;
+    --popover: 30 12% 13%;
+    --popover-foreground: 35 43% 94%;
 
-    --primary: 14 100% 55%;
-    --primary-foreground: 45 100% 98%;
+    --primary: 21 66% 55%;
+    --primary-foreground: 30 18% 10%;
 
-    --secondary: 35 100% 94%;
-    --secondary-foreground: 0 0% 3%;
+    --secondary: 30 12% 13%;
+    --secondary-foreground: 35 43% 94%;
 
-    --muted: 35 100% 92%;
-    --muted-foreground: 0 0% 35%;
+    --muted: 30 12% 13%;
+    --muted-foreground: 33 13% 68%;
 
-    --accent: 20 100% 85%;
-    --accent-foreground: 0 0% 3%;
+    --accent: 30 12% 16%;
+    --accent-foreground: 35 43% 94%;
 
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 0 0% 98%;
+    --destructive: 8 62% 52%;
+    --destructive-foreground: 35 43% 94%;
 
-    --border: 25 100% 87%;
-    --input: 25 100% 87%;
-    --ring: 8 100% 50%;
+    --border: 30 10% 20%;
+    --input: 30 12% 16%;
+    --ring: 24 72% 64%;
 
-    --radius: 0.75rem;
+    --radius: 1rem;
 
-    /* Dramatic phoenix fire gradients inspired by the skateboard phoenix */
-    --flame-gradient: linear-gradient(135deg, hsl(0, 100%, 45%) 0%, hsl(8, 100%, 50%) 15%, hsl(14, 95%, 55%) 35%, hsl(25, 95%, 60%) 55%, hsl(35, 100%, 65%) 75%, hsl(45, 100%, 70%) 100%);
-    --ember-gradient: linear-gradient(135deg, hsl(0, 85%, 40%) 0%, hsl(8, 95%, 45%) 30%, hsl(14, 100%, 50%) 70%, hsl(25, 95%, 60%) 100%);
-    --phoenix-gradient: linear-gradient(135deg, hsl(330, 100%, 20%) 0%, hsl(0, 100%, 35%) 20%, hsl(8, 100%, 45%) 40%, hsl(14, 95%, 55%) 60%, hsl(25, 95%, 60%) 80%, hsl(45, 100%, 70%) 100%);
-    --wing-gradient: linear-gradient(45deg, hsl(0, 100%, 45%) 0%, hsl(8, 100%, 50%) 25%, hsl(14, 95%, 55%) 50%, hsl(25, 95%, 60%) 75%, hsl(35, 100%, 65%) 100%);
+    --canvas: #141210;
+    --surface: #1d1a17;
+    --surface-raised: #25211d;
+    --hairline: rgba(246, 241, 234, 0.10);
+    --cream: #f6f1ea;
+    --cream-muted: #b8afa4;
+    --terracotta: #d97742;
+    --terracotta-soft: #e59560;
+    --sage: #8a9a84;
+    --stone: #9a9086;
 
-    --sidebar-background: 25 100% 96%;
-    --sidebar-foreground: 0 0% 10%;
-    --sidebar-primary: 8 100% 50%;
-    --sidebar-primary-foreground: 0 0% 98%;
-    --sidebar-accent: 25 100% 94%;
-    --sidebar-accent-foreground: 0 0% 10%;
-    --sidebar-border: 25 100% 87%;
-    --sidebar-ring: 8 100% 50%;
+    --flame-gradient: linear-gradient(135deg, #c46538 0%, #d97742 48%, #e59560 100%);
+    --ember-gradient: linear-gradient(135deg, #b85a32 0%, #d97742 100%);
+    --phoenix-gradient: linear-gradient(160deg, #1d1a17 0%, #25211d 55%, #2c261f 100%);
+    --wing-gradient: linear-gradient(45deg, #d97742 0%, #e59560 100%);
+
+    --sidebar-background: 30 12% 10%;
+    --sidebar-foreground: 35 43% 94%;
+    --sidebar-primary: 21 66% 55%;
+    --sidebar-primary-foreground: 30 18% 10%;
+    --sidebar-accent: 30 12% 13%;
+    --sidebar-accent-foreground: 35 43% 94%;
+    --sidebar-border: 30 10% 18%;
+    --sidebar-ring: 24 72% 64%;
   }
 
   .dark {
-    /* Phoenix Rising - Dark Mode - Enhanced Drama */
-    --background: 0 0% 2%;
-    --foreground: 45 100% 95%;
+    --background: 30 11% 7%;
+    --foreground: 35 43% 94%;
 
-    --card: 0 0% 4%;
-    --card-foreground: 45 100% 95%;
+    --card: 30 12% 10%;
+    --card-foreground: 35 43% 94%;
 
-    --popover: 0 0% 4%;
-    --popover-foreground: 45 100% 95%;
+    --popover: 30 12% 13%;
+    --popover-foreground: 35 43% 94%;
 
-    --primary: 14 95% 65%;
-    --primary-foreground: 0 0% 5%;
+    --primary: 21 66% 55%;
+    --primary-foreground: 30 18% 10%;
 
-    --secondary: 0 0% 8%;
-    --secondary-foreground: 45 100% 95%;
+    --secondary: 30 12% 13%;
+    --secondary-foreground: 35 43% 94%;
 
-    --muted: 0 0% 8%;
-    --muted-foreground: 25 50% 70%;
+    --muted: 30 12% 13%;
+    --muted-foreground: 33 13% 68%;
 
-    --accent: 0 0% 10%;
-    --accent-foreground: 45 100% 95%;
+    --accent: 30 12% 16%;
+    --accent-foreground: 35 43% 94%;
 
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 0 0% 98%;
+    --destructive: 8 62% 52%;
+    --destructive-foreground: 35 43% 94%;
 
-    --border: 0 0% 10%;
-    --input: 0 0% 10%;
-    --ring: 14 95% 65%;
+    --border: 30 10% 20%;
+    --input: 30 12% 16%;
+    --ring: 24 72% 64%;
 
-    /* Enhanced dark mode gradients */
-    --flame-gradient: linear-gradient(135deg, hsl(8, 100%, 40%) 0%, hsl(14, 95%, 45%) 25%, hsl(25, 95%, 50%) 50%, hsl(39, 100%, 55%) 75%, hsl(45, 100%, 60%) 100%);
-    --ember-gradient: linear-gradient(135deg, hsl(0, 100%, 35%) 0%, hsl(8, 100%, 40%) 50%, hsl(14, 95%, 45%) 100%);
-    --phoenix-gradient: linear-gradient(135deg, hsl(340, 100%, 20%) 0%, hsl(8, 100%, 40%) 30%, hsl(25, 95%, 50%) 70%, hsl(45, 100%, 60%) 100%);
-    --wing-gradient: linear-gradient(45deg, hsl(8, 100%, 40%) 0%, hsl(25, 95%, 50%) 50%, hsl(0, 100%, 35%) 100%);
+    --flame-gradient: linear-gradient(135deg, #c46538 0%, #d97742 48%, #e59560 100%);
+    --ember-gradient: linear-gradient(135deg, #b85a32 0%, #d97742 100%);
+    --phoenix-gradient: linear-gradient(160deg, #1d1a17 0%, #25211d 55%, #2c261f 100%);
+    --wing-gradient: linear-gradient(45deg, #d97742 0%, #e59560 100%);
 
-    --sidebar-background: 0 0% 4%;
-    --sidebar-foreground: 45 100% 90%;
-    --sidebar-primary: 14 95% 65%;
-    --sidebar-primary-foreground: 0 0% 5%;
-    --sidebar-accent: 0 0% 8%;
-    --sidebar-accent-foreground: 45 100% 90%;
-    --sidebar-border: 0 0% 10%;
-    --sidebar-ring: 14 95% 65%;
+    --sidebar-background: 30 12% 10%;
+    --sidebar-foreground: 35 43% 94%;
+    --sidebar-primary: 21 66% 55%;
+    --sidebar-primary-foreground: 30 18% 10%;
+    --sidebar-accent: 30 12% 13%;
+    --sidebar-accent-foreground: 35 43% 94%;
+    --sidebar-border: 30 10% 18%;
+    --sidebar-ring: 24 72% 64%;
   }
 }
 
@@ -105,94 +113,91 @@
     @apply border-border;
   }
 
+  html {
+    color-scheme: dark;
+  }
+
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground font-sans antialiased;
     min-height: 100vh;
+    font-size: 16px;
+    line-height: 1.6;
+    background-color: var(--canvas);
+    color: var(--cream);
   }
-  
 
-  /* Enhanced Phoenix-specific image effects */
+  h1, h2, h3, .font-serif {
+    font-family: "Fraunces", "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
+  }
+
   .phoenix-image {
-    filter: drop-shadow(0 0 30px hsla(8, 100%, 50%, 0.8)) 
-            drop-shadow(0 0 50px hsla(25, 95%, 60%, 0.6))
-            drop-shadow(0 0 70px hsla(45, 100%, 70%, 0.4));
-    animation: phoenix-glow 3s ease-in-out infinite;
-  }
-
-  @keyframes phoenix-glow {
-    0%, 100% {
-      filter: drop-shadow(0 0 30px hsla(8, 100%, 50%, 0.8)) 
-              drop-shadow(0 0 50px hsla(25, 95%, 60%, 0.6))
-              drop-shadow(0 0 70px hsla(45, 100%, 70%, 0.4));
-    }
-    50% {
-      filter: drop-shadow(0 0 40px hsla(8, 100%, 50%, 1)) 
-              drop-shadow(0 0 70px hsla(25, 95%, 60%, 0.8))
-              drop-shadow(0 0 100px hsla(45, 100%, 70%, 0.6))
-              drop-shadow(0 0 120px hsla(0, 100%, 45%, 0.4));
-    }
+    filter: none;
+    animation: none;
   }
 }
 
-/* Enhanced gradient utilities inspired by dramatic phoenix */
+@layer components {
+  .sanctuary-canvas {
+    background-color: var(--canvas);
+    color: var(--cream);
+  }
+
+  .sanctuary-card {
+    background-color: var(--surface);
+    border: 1px solid var(--hairline);
+    border-radius: 1.25rem;
+  }
+
+  .sanctuary-card-raised {
+    background-color: var(--surface-raised);
+    border: 1px solid var(--hairline);
+    border-radius: 1.5rem;
+  }
+
+  .sanctuary-hairline {
+    border-color: var(--hairline);
+  }
+
+  .sanctuary-muted {
+    color: var(--cream-muted);
+  }
+
+  .sanctuary-cta {
+    background-color: var(--terracotta);
+    color: #1a1410;
+  }
+
+  .sanctuary-cta:hover {
+    background-color: var(--terracotta-soft);
+  }
+}
+
 @layer utilities {
   .bg-flame-gradient {
     background: var(--flame-gradient);
   }
-  
+
   .bg-ember-gradient {
     background: var(--ember-gradient);
   }
-  
+
   .bg-phoenix-gradient {
     background: var(--phoenix-gradient);
   }
-  
+
   .bg-wing-gradient {
     background: var(--wing-gradient);
   }
-  
+
   .text-flame-gradient {
     background: var(--flame-gradient);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
-    animation: flame-text-glow 2s ease-in-out infinite alternate;
-  }
-  
-  .border-flame-gradient {
-    border-image: var(--flame-gradient) 1;
   }
 
-  @keyframes flame-text-glow {
-    0% {
-      text-shadow: 0 0 10px hsla(8, 100%, 50%, 0.5);
-    }
-    100% {
-      text-shadow: 0 0 20px hsla(8, 100%, 50%, 0.8), 
-                   0 0 30px hsla(25, 95%, 60%, 0.6),
-                   0 0 40px hsla(45, 100%, 70%, 0.4);
-    }
-  }
-  
-  @keyframes ember-drift {
-    0% {
-      transform: translateX(-10px) translateY(-5px);
-      opacity: 0.8;
-    }
-    100% {
-      transform: translateX(10px) translateY(5px);
-      opacity: 1;
-    }
-  }
-  
-  @keyframes flame-texture {
-    0%, 100% {
-      background-position: 0% 0%, 100% 100%;
-    }
-    50% {
-      background-position: 100% 0%, 0% 100%;
-    }
+  .border-flame-gradient {
+    border-image: var(--flame-gradient) 1;
   }
 
   @keyframes wave-flow {
@@ -261,7 +266,6 @@
     animation: beta-wave 0.5s ease-in-out infinite;
   }
 
-  /* Accessibility: Reduced motion */
   @media (prefers-reduced-motion: reduce) {
     .wave-theta,
     .wave-alpha,
@@ -272,20 +276,18 @@
     }
   }
 
-  /* TBI-optimized low contrast mode */
   .tbi-low-contrast {
-    --primary: 210 40% 60%;
-    --foreground: 210 20% 30%;
-    --background: 210 30% 98%;
+    --primary: 33 13% 68%;
+    --foreground: 35 20% 82%;
+    --background: 30 11% 9%;
   }
 
   .dark .tbi-low-contrast {
-    --primary: 210 40% 50%;
-    --foreground: 210 20% 80%;
-    --background: 210 20% 8%;
+    --primary: 33 13% 62%;
+    --foreground: 35 20% 82%;
+    --background: 30 11% 9%;
   }
 
-  /* Scalable font utility for accessibility */
   .font-scale-125 {
     font-size: 125%;
   }
@@ -294,37 +296,30 @@
     font-size: 150%;
   }
 
-  /* Phoenix Mind Academy - 2026 Cosmic Dark Design System */
   .academy-glass {
-    background: hsla(0, 0%, 12%, 0.85);
+    background: rgba(29, 26, 23, 0.88);
     backdrop-filter: blur(24px);
     -webkit-backdrop-filter: blur(24px);
-    border: 1px solid hsla(40, 100%, 55%, 0.12);
-    box-shadow: inset 0 1px 0 hsla(40, 100%, 70%, 0.06),
-                0 8px 32px hsla(0, 0%, 0%, 0.4);
+    border: 1px solid var(--hairline);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.28);
   }
 
   .academy-glass-strong {
-    background: hsla(0, 0%, 14%, 0.9);
+    background: rgba(37, 33, 29, 0.92);
     backdrop-filter: blur(32px);
     -webkit-backdrop-filter: blur(32px);
-    border: 1px solid hsla(40, 100%, 55%, 0.18);
-    box-shadow: inset 0 1px 0 hsla(40, 100%, 70%, 0.08),
-                inset 0 -1px 0 hsla(0, 0%, 0%, 0.3),
-                0 12px 48px hsla(0, 0%, 0%, 0.5);
+    border: 1px solid var(--hairline);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.32);
   }
 
   .academy-neomorphic {
-    background: hsla(0, 0%, 12%, 0.8);
-    border: 1px solid hsla(40, 100%, 55%, 0.08);
-    box-shadow: 6px 6px 16px hsla(0, 0%, 0%, 0.6),
-                -4px -4px 12px hsla(40, 100%, 60%, 0.04),
-                inset 0 1px 0 hsla(40, 100%, 70%, 0.05);
+    background: rgba(29, 26, 23, 0.86);
+    border: 1px solid var(--hairline);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
   }
 
   .academy-glow-amber {
-    box-shadow: 0 0 20px hsla(36, 100%, 55%, 0.15),
-                0 0 60px hsla(36, 100%, 50%, 0.08);
+    box-shadow: none;
   }
 
   @keyframes ember-rise {
@@ -341,38 +336,32 @@
     }
   }
 
-  @keyframes soft-pulse-glow {
-    0%, 100% {
-      box-shadow: 0 0 20px hsla(36, 100%, 55%, 0.2);
-    }
-    50% {
-      box-shadow: 0 0 40px hsla(36, 100%, 55%, 0.35),
-                  0 0 80px hsla(36, 100%, 50%, 0.15);
-    }
-  }
-
   .animate-ember-rise {
     animation: ember-rise 3s ease-out forwards;
   }
 
   .animate-soft-pulse-glow {
-    animation: soft-pulse-glow 3s ease-in-out infinite;
+    animation: none;
   }
 }
-/* Cinematic Hero animations */
+
 @media (prefers-reduced-motion: no-preference) {
   @keyframes cinematic-zoom {
     from { transform: scale(1); }
-    to { transform: scale(1.06) translate(-0.5%, -1%); }
+    to { transform: scale(1.04); }
   }
   @keyframes cinematic-drift {
-    from { transform: scale(1.1) translate(-0.5%, 0); }
-    to   { transform: scale(1.14) translate(0.8%, -0.8%); }
+    from { transform: scale(1.04); }
+    to   { transform: scale(1.06); }
   }
   @keyframes cinematic-ember-float {
     0%, 100% { transform: translate3d(0, 0, 0); opacity: 0; }
-    20%      { opacity: 0.8; }
-    50%      { transform: translate3d(14px, -90px, 0); opacity: 0.5; }
-    80%      { opacity: 0.6; }
+    20%      { opacity: 0.35; }
+    50%      { transform: translate3d(8px, -40px, 0); opacity: 0.2; }
+    80%      { opacity: 0.25; }
   }
+}
+
+.safe-area-pb {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
 }
