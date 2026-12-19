@@ -699,7 +699,7 @@ const GratitudeJourney = () => {
                         href="/cold-exposure" 
                         className="px-3 py-1 bg-[#24201C] text-[#F6F1EA] rounded-full text-xs hover:bg-[#2C2722] transition-colors"
                       >
-                        Open cold comfort
+                        Open Cold Exposure
                       </a>
                     </div>
                   </div>

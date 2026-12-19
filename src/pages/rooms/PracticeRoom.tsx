@@ -9,7 +9,7 @@ type Item = { to: string; label: string; desc: string; Icon: typeof Wind };
 const CALM: Item[] = [
   { to: "/breathing",     label: "Breathing",     desc: "Slow, gentle breathing",    Icon: Wind },
   { to: "/soundscapes",   label: "Soundscapes",   desc: "Quiet sound for rest",        Icon: Music },
-  { to: "/cold-exposure", label: "Cold comfort", desc: "Cool splash, with a safety check", Icon: Snowflake },
+  { to: "/cold-exposure", label: "Cold Exposure", desc: "Deliberate cold exposure, built safely for recovery", Icon: Snowflake },
 ];
 
 // TODO (open call A): rehab placement is provisional — Mind here under Train,
