@@ -421,7 +421,7 @@ export async function runCompanionTurn(
     reply = parsed.reply;
     modelCrisisFlag = modelCrisisFlag || parsed.crisisFlag;
   } else {
-    reply = "I'm here. Next step: tell me one thing you need right now.";
+    reply = "Yeah, I'm here. Next step: tell me one thing you need right now.";
   }
 
   const backupCrisis = detectCrisis({
@@ -496,7 +496,7 @@ function handleIceBathTurn(
   if (input.fogState === "foggy" || input.fogState === "wiped") {
     return { reply: foggySkipReply(), usedDeterministicPath: true };
   }
-  if (!currentReply || currentReply.startsWith("I'm here.")) {
+  if (!currentReply || currentReply.startsWith("I'm here.") || currentReply.startsWith("Yeah, I'm here.")) {
     return { reply: clearedColdGuidance(input.fogState), usedDeterministicPath: true };
   }
   return { reply: currentReply, usedDeterministicPath };

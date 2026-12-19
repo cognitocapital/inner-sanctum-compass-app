@@ -79,7 +79,7 @@ const Index = () => {
                                 onClick={startPhoenix}
                                 className="h-14 w-full bg-orange-500 hover:bg-orange-600 text-white text-lg font-semibold shadow-lg"
                             >
-                                Try Phoenix
+                                Talk to Phoenix
                                 <ArrowRight className="ml-2 h-5 w-5" />
                             </Button>
                             <p className="text-sm text-white/70 text-center md:text-left">

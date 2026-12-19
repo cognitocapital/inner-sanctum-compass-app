@@ -497,7 +497,7 @@ const PhoenixPath = () => {
       >
         <Link
           to="/ai-companion"
-          aria-label="Ask Phoenix — AI companion"
+          aria-label="Talk to Phoenix — AI companion"
           className="group relative flex items-center gap-2 pl-3 pr-4 h-14 rounded-full bg-gradient-to-br from-amber-400 via-orange-500 to-rose-500 shadow-lg shadow-amber-500/30 hover:shadow-amber-500/60 hover:scale-105 active:scale-95 transition-all duration-200"
         >
           {/* Pulse ring */}
@@ -515,7 +515,7 @@ const PhoenixPath = () => {
             />
           </span>
           <span className="relative text-sm font-medium text-white tracking-wide pr-1">
-            Ask Phoenix
+            Talk to Phoenix
           </span>
         </Link>
       </motion.div>

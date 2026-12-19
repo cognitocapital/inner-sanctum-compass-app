@@ -43,7 +43,8 @@ function memoryStorage(initial: Record<string, string> = {}) {
 describe("UX Milestone 1 — clear front door and one Today home", () => {
   it("1. A signed-out visitor can start from the landing page and complete a foggy check-in without an account", () => {
     const landing = read("src/pages/Index.tsx");
-    expect(landing).toContain("Try Phoenix");
+    expect(landing).toContain("Talk to Phoenix");
+    expect(landing).not.toContain("Try Phoenix");
     expect(landing).toContain("continueAsGuest");
     expect(landing).toContain("HOME_PATH");
     expect(landing).toContain("Read the book");
