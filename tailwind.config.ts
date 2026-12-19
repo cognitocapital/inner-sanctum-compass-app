@@ -26,17 +26,21 @@ export default {
 				canvas: '#141210',
 				surface: {
 					DEFAULT: '#1D1A17',
-					raised: '#25211D',
+					raised: '#24201C',
+				},
+				sidebar: {
+					DEFAULT: '#181512',
 				},
 				cream: {
 					DEFAULT: '#F6F1EA',
-					muted: '#B8AFA4',
+					muted: '#B8AFA6',
+					faint: '#877E75',
 				},
 				terracotta: {
 					DEFAULT: '#D97742',
-					soft: '#E59560',
+					soft: '#E48957',
 				},
-				sage: '#8A9A84',
+				sage: '#7FA88C',
 				stone: '#9A9086',
 				hairline: 'rgba(246, 241, 234, 0.10)',
 				border: 'hsl(var(--border))',

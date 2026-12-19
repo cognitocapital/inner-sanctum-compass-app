@@ -162,7 +162,7 @@ export const AudiobookPlayer = ({ apiKey, voiceId = "9BWtsMINqrJLrRacOk9x" }: Au
           <h3 className="text-lg font-semibold text-gray-800 mb-2">
             {currentChapter.title}
           </h3>
-          <p className="text-sm text-gray-600">
+          <p className="text-sm text-[#B8AFA6]">
             Chapter {currentChapterIndex + 1} of {chapters.length}
           </p>
         </div>
@@ -190,7 +190,7 @@ export const AudiobookPlayer = ({ apiKey, voiceId = "9BWtsMINqrJLrRacOk9x" }: Au
           <Button
             onClick={handlePlayPause}
             disabled={isLoading}
-            className="bg-orange-500 hover:bg-orange-600 text-white w-16 h-16 rounded-full"
+            className="bg-orange-500 hover:bg-orange-600 text-[#F6F1EA] w-16 h-16 rounded-full"
           >
             {isLoading ? (
               <div className="w-6 h-6 border-2 border-white border-t-transparent rounded-full animate-spin" />
@@ -256,7 +256,7 @@ export const AudiobookPlayer = ({ apiKey, voiceId = "9BWtsMINqrJLrRacOk9x" }: Au
                 variant={index === currentChapterIndex ? "default" : "outline"}
                 size="sm"
                 className={index === currentChapterIndex 
-                  ? "bg-orange-500 hover:bg-orange-600 text-white" 
+                  ? "bg-orange-500 hover:bg-orange-600 text-[#F6F1EA]" 
                   : "border-orange-500/50 hover:bg-orange-500/10"
                 }
               >

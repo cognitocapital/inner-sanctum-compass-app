@@ -7,14 +7,14 @@ export const MODULE_DATA: Omit<ModuleCardProps, "delay">[] = [
     description: "Rise from the ashes with guided breathing that rewires your brain, reduces anxiety, and accelerates cognitive recovery.",
     features: [
       "Box Breathing (4-4-4-4)",
-      "Wim Hof Method",
-      "HRV Training",
+      "Calm breathing",
+      "Gentle exhale",
       "Stress Dissolution"
     ],
     iconVariant: "breath",
     href: "/breathing",
     buttonText: "Begin Breathing",
-    gradient: "bg-gradient-to-br from-orange-950/90 via-red-950/80 to-orange-900/70 border border-orange-500/30",
+    gradient: "bg-gradient-to-br from-orange-950/90 via-red-950/80 to-[#1D1A17]/70 border border-orange-500/30",
     iconGradient: "from-orange-500 to-red-500",
     textColor: "text-orange-50",
     subtextColor: "text-orange-200/80",
@@ -87,7 +87,7 @@ export const MODULE_DATA: Omit<ModuleCardProps, "delay">[] = [
   },
   {
     title: "Neurotech Arsenal",
-    subtitle: "INCOG 2.0 Clinical Suite",
+    subtitle: "Rehab practice",
     description: "Complete cognitive rehabilitation: VR Vestibular, Speech-Language, N-Back training, GMT, and professional programs.",
     features: [
       "VR Vestibular & Speech",

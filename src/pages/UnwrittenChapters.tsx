@@ -12,8 +12,6 @@ import {
   Sparkles, MessageCircle, Calendar, Award, Flame
 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
-import { usePhoenixGamification, FeatherCount } from "@/components/ui/phoenix-gamification";
-import EvidenceBadge from "@/components/clinical/EvidenceBadge";
 import NestVisualization from "@/components/circle/NestVisualization";
 import ProfileQuiz from "@/components/circle/ProfileQuiz";
 import PeerChat from "@/components/circle/PeerChat";
@@ -125,8 +123,6 @@ const UnwrittenChapters = () => {
   const [selectedConnection, setSelectedConnection] = useState<string | null>(null);
   
   const { toast } = useToast();
-  const { state: gamification, addXp } = usePhoenixGamification();
-
   // Load data from localStorage
   useEffect(() => {
     const savedStories = localStorage.getItem('unwrittenChapters');
@@ -196,8 +192,6 @@ const UnwrittenChapters = () => {
     setStories([story, ...stories]);
     setNewStory({ title: "", author: "", content: "", category: "recovery" });
     setIsWriting(false);
-    addXp(30, "Shared story");
-
     toast({
       title: "Your chapter has been shared! 📖",
       description: "Thank you for inspiring others with your story."
@@ -210,14 +204,12 @@ const UnwrittenChapters = () => {
         ? { ...story, likes: story.likes + 1 }
         : story
     ));
-    addXp(5, "Supported peer");
   };
 
   const handleProfileComplete = (profile: UserProfile) => {
     setUserProfile(profile);
     localStorage.setItem('circleProfile', JSON.stringify(profile));
     setShowProfileQuiz(false);
-    addXp(50, "Created Circle profile");
     toast({
       title: "Welcome to the Phoenix Circle! 🔥",
       description: "You can now connect with fellow survivors."
@@ -228,7 +220,6 @@ const UnwrittenChapters = () => {
     const newConnections = [...connections, peerId];
     setConnections(newConnections);
     localStorage.setItem('circleConnections', JSON.stringify(newConnections));
-    addXp(20, "Made connection");
     toast({
       title: "Connection made! 🤝",
       description: "You can now chat with your new peer."
@@ -257,7 +248,7 @@ const UnwrittenChapters = () => {
   // Chat view
   if (activeChatPeer) {
     return (
-      <div className="min-h-screen bg-gradient-to-b from-background via-background to-primary/5 p-4 md:p-8">
+      <div className="min-h-screen bg-[#141210] p-4 md:p-8">
         <div className="max-w-2xl mx-auto">
           <PeerChat
             peerName={activeChatPeer.name}
@@ -270,7 +261,7 @@ const UnwrittenChapters = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-background via-background to-primary/5 relative overflow-hidden">
+    <div className="min-h-screen bg-[#141210] relative overflow-hidden">
       {/* Animated background particles */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
         {[...Array(12)].map((_, i) => (
@@ -304,9 +295,6 @@ const UnwrittenChapters = () => {
               Back to Dashboard
             </Link>
           </Button>
-          <div className="flex items-center gap-4">
-            <FeatherCount count={gamification.feathers} />
-          </div>
         </div>
 
         {/* Header */}
@@ -318,7 +306,7 @@ const UnwrittenChapters = () => {
             transition={{ type: "spring", stiffness: 200 }}
           >
             <div className="w-full h-full rounded-full bg-gradient-to-br from-teal-500 to-blue-600 flex items-center justify-center shadow-2xl shadow-primary/30">
-              <Users className="h-10 w-10 text-white" />
+              <Users className="h-10 w-10 text-[#F6F1EA]" />
             </div>
             <motion.div
               className="absolute inset-0 rounded-full border-2 border-primary/50"
@@ -334,18 +322,7 @@ const UnwrittenChapters = () => {
             Connect with fellow phoenix warriors, share your journey, and build lasting supportive relationships.
           </p>
           
-          <div className="flex justify-center gap-3 flex-wrap">
-            <EvidenceBadge 
-              level="A" 
-              domain="Group Interventions"
-              description="INCOG 2.0 + 2025 Canadian TBI guidelines support group therapy for social cognition"
-              pubmedId="36594858"
-            />
-            <Badge variant="outline" className="bg-teal-500/10 border-teal-500/30 text-teal-400">
-              <Sparkles className="w-3 h-3 mr-1" />
-              20% isolation reduction
-            </Badge>
-          </div>
+          <p className="text-sm text-[#B8AFA6]">A quiet place to share and feel less alone.</p>
         </header>
 
         {/* Profile Quiz Modal */}
@@ -535,7 +512,7 @@ const UnwrittenChapters = () => {
                           </Button>
                           <Button onClick={handleSubmitStory} className="bg-primary hover:bg-primary/90">
                             <Share2 className="mr-2 h-4 w-4" />
-                            Share +30 XP
+                            Share this chapter
                           </Button>
                         </div>
                       </div>
@@ -609,7 +586,7 @@ const UnwrittenChapters = () => {
                             {story.likes} {story.likes === 1 ? 'like' : 'likes'}
                           </Button>
                           <Badge variant="outline" className="text-xs">
-                            +5 XP
+                            Noted
                           </Badge>
                         </div>
                       </CardContent>

@@ -131,14 +131,14 @@ export const DailyCheckInModal = ({ isOpen, onClose, onComplete }: DailyCheckInM
         exit={{ opacity: 0, scale: 0.95 }}
         className="w-full max-w-md"
       >
-        <Card className="bg-gradient-to-br from-gray-900 to-gray-800 border-orange-500/20 shadow-2xl">
+        <Card className="bg-gradient-to-br from-[#1D1A17] to-[#24201C] border-orange-500/20 shadow-2xl">
           {/* Header */}
           <CardHeader className="relative pb-2">
             <Button
               variant="ghost"
               size="icon"
               onClick={onClose}
-              className="absolute top-4 right-4 text-white/60 hover:text-white hover:bg-white/10"
+              className="absolute top-4 right-4 text-[#B8AFA6] hover:text-[#F6F1EA] hover:bg-[#24201C]"
             >
               <X className="w-4 h-4" />
             </Button>
@@ -160,7 +160,7 @@ export const DailyCheckInModal = ({ isOpen, onClose, onComplete }: DailyCheckInM
                       ? "bg-orange-500" 
                       : index === step 
                         ? "bg-orange-500/50" 
-                        : "bg-white/10"
+                        : "bg-[#24201C]"
                   }`}
                 />
               ))}
@@ -179,7 +179,7 @@ export const DailyCheckInModal = ({ isOpen, onClose, onComplete }: DailyCheckInM
                 {/* Step 0: Mood */}
                 {step === 0 && (
                   <div className="space-y-4">
-                    <CardTitle className="text-white text-xl">{steps[0].title}</CardTitle>
+                    <CardTitle className="text-[#F6F1EA] text-xl">{steps[0].title}</CardTitle>
                     <div className="flex justify-between gap-2">
                       {MOOD_OPTIONS.map((option) => {
                         const Icon = option.icon;
@@ -190,11 +190,11 @@ export const DailyCheckInModal = ({ isOpen, onClose, onComplete }: DailyCheckInM
                             className={`flex-1 p-3 rounded-lg border transition-all flex flex-col items-center gap-1 ${
                               mood === option.value
                                 ? "bg-orange-500/20 border-orange-500"
-                                : "bg-white/5 border-white/10 hover:bg-white/10"
+                                : "bg-[#1D1A17] border-[#F6F1EA]/10 hover:bg-[#24201C]"
                             }`}
                           >
                             <Icon className={`w-6 h-6 ${option.color}`} />
-                            <span className="text-xs text-white/70">{option.label}</span>
+                            <span className="text-xs text-[#B8AFA6]">{option.label}</span>
                           </button>
                         );
                       })}
@@ -205,7 +205,7 @@ export const DailyCheckInModal = ({ isOpen, onClose, onComplete }: DailyCheckInM
                 {/* Step 1: Energy */}
                 {step === 1 && (
                   <div className="space-y-4">
-                    <CardTitle className="text-white text-xl flex items-center gap-2">
+                    <CardTitle className="text-[#F6F1EA] text-xl flex items-center gap-2">
                       <Zap className="w-5 h-5 text-yellow-400" />
                       {steps[1].title}
                     </CardTitle>
@@ -217,11 +217,11 @@ export const DailyCheckInModal = ({ isOpen, onClose, onComplete }: DailyCheckInM
                           className={`flex-1 p-4 rounded-lg border transition-all flex flex-col items-center gap-1 ${
                             energy === value
                               ? "bg-yellow-500/20 border-yellow-500"
-                              : "bg-white/5 border-white/10 hover:bg-white/10"
+                              : "bg-[#1D1A17] border-[#F6F1EA]/10 hover:bg-[#24201C]"
                           }`}
                         >
-                          <span className="text-lg font-bold text-white">{value}</span>
-                          <span className="text-xs text-white/50">
+                          <span className="text-lg font-bold text-[#F6F1EA]">{value}</span>
+                          <span className="text-xs text-[#877E75]">
                             {value === 1 ? "Empty" : value === 5 ? "Full" : ""}
                           </span>
                         </button>
@@ -233,7 +233,7 @@ export const DailyCheckInModal = ({ isOpen, onClose, onComplete }: DailyCheckInM
                 {/* Step 2: Sleep */}
                 {step === 2 && (
                   <div className="space-y-4">
-                    <CardTitle className="text-white text-xl flex items-center gap-2">
+                    <CardTitle className="text-[#F6F1EA] text-xl flex items-center gap-2">
                       <Moon className="w-5 h-5 text-indigo-400" />
                       {steps[2].title}
                     </CardTitle>
@@ -245,11 +245,11 @@ export const DailyCheckInModal = ({ isOpen, onClose, onComplete }: DailyCheckInM
                           className={`flex-1 p-4 rounded-lg border transition-all flex flex-col items-center gap-1 ${
                             sleep === value
                               ? "bg-indigo-500/20 border-indigo-500"
-                              : "bg-white/5 border-white/10 hover:bg-white/10"
+                              : "bg-[#1D1A17] border-[#F6F1EA]/10 hover:bg-[#24201C]"
                           }`}
                         >
-                          <span className="text-lg font-bold text-white">{value}</span>
-                          <span className="text-xs text-white/50">
+                          <span className="text-lg font-bold text-[#F6F1EA]">{value}</span>
+                          <span className="text-xs text-[#877E75]">
                             {value === 1 ? "Poor" : value === 5 ? "Great" : ""}
                           </span>
                         </button>
@@ -261,11 +261,11 @@ export const DailyCheckInModal = ({ isOpen, onClose, onComplete }: DailyCheckInM
                 {/* Step 3: Symptoms */}
                 {step === 3 && (
                   <div className="space-y-4">
-                    <CardTitle className="text-white text-xl flex items-center gap-2">
+                    <CardTitle className="text-[#F6F1EA] text-xl flex items-center gap-2">
                       <Activity className="w-5 h-5 text-red-400" />
                       {steps[3].title}
                     </CardTitle>
-                    <p className="text-white/60 text-sm">Select any that apply (optional)</p>
+                    <p className="text-[#B8AFA6] text-sm">Select any that apply (optional)</p>
                     <div className="flex flex-wrap gap-2">
                       {SYMPTOM_OPTIONS.map((symptom) => (
                         <button
@@ -274,7 +274,7 @@ export const DailyCheckInModal = ({ isOpen, onClose, onComplete }: DailyCheckInM
                           className={`px-3 py-2 rounded-full border text-sm transition-all ${
                             symptoms.includes(symptom.id)
                               ? "bg-red-500/20 border-red-500 text-red-300"
-                              : "bg-white/5 border-white/10 text-white/70 hover:bg-white/10"
+                              : "bg-[#1D1A17] border-[#F6F1EA]/10 text-[#B8AFA6] hover:bg-[#24201C]"
                           }`}
                         >
                           {symptom.label}
@@ -295,16 +295,16 @@ export const DailyCheckInModal = ({ isOpen, onClose, onComplete }: DailyCheckInM
                 {/* Step 4: Gratitude */}
                 {step === 4 && (
                   <div className="space-y-4">
-                    <CardTitle className="text-white text-xl flex items-center gap-2">
+                    <CardTitle className="text-[#F6F1EA] text-xl flex items-center gap-2">
                       <Heart className="w-5 h-5 text-rose-400" />
                       {steps[4].title}
                     </CardTitle>
-                    <p className="text-white/60 text-sm">What's one thing you're grateful for today? (optional)</p>
+                    <p className="text-[#B8AFA6] text-sm">What's one thing you're grateful for today? (optional)</p>
                     <Textarea
                       value={gratitude}
                       onChange={(e) => setGratitude(e.target.value)}
                       placeholder="I'm grateful for..."
-                      className="bg-white/10 border-white/20 text-white placeholder:text-white/40 min-h-[100px]"
+                      className="bg-[#24201C] border-white/20 text-[#F6F1EA] placeholder:text-[#877E75] min-h-[100px]"
                     />
                   </div>
                 )}
@@ -317,7 +317,7 @@ export const DailyCheckInModal = ({ isOpen, onClose, onComplete }: DailyCheckInM
                 variant="ghost"
                 onClick={() => setStep(prev => Math.max(0, prev - 1))}
                 disabled={step === 0}
-                className="text-white/60 hover:text-white"
+                className="text-[#B8AFA6] hover:text-[#F6F1EA]"
               >
                 Back
               </Button>
@@ -326,8 +326,8 @@ export const DailyCheckInModal = ({ isOpen, onClose, onComplete }: DailyCheckInM
                 onClick={handleNext}
                 disabled={!canProceed() || isSubmitting}
                 className={step === steps.length - 1 
-                  ? "bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600 text-white"
-                  : "bg-orange-500 hover:bg-orange-600 text-white"
+                  ? "bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600 text-[#F6F1EA]"
+                  : "bg-orange-500 hover:bg-orange-600 text-[#F6F1EA]"
                 }
               >
                 {isSubmitting ? (

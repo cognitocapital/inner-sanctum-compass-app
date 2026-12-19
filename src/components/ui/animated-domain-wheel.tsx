@@ -126,7 +126,7 @@ export const AnimatedDomainWheel = ({
                 strokeDasharray={bgStrokeDasharray}
                 strokeDashoffset={bgStrokeDashoffset}
                 strokeLinecap="round"
-                className="text-white/10"
+                className="text-[#F6F1EA]/10"
                 style={{ transform: 'rotate(-90deg)', transformOrigin: 'center' }}
               />
               
@@ -211,7 +211,7 @@ export const AnimatedDomainWheel = ({
               >
                 {domains.find(d => d.id === activeDomain)?.name}
               </div>
-              <div className="text-2xl font-bold text-white mt-1">
+              <div className="text-2xl font-bold text-[#F6F1EA] mt-1">
                 {domains.find(d => d.id === activeDomain)?.progress}%
               </div>
             </motion.div>

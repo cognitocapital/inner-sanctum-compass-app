@@ -18,14 +18,14 @@ export function ChapterEndNav({ chapterNumber }: ChapterEndNavProps) {
   return (
     <div
       data-testid={`chapter-${chapterNumber}-end`}
-      className="flex flex-col gap-3 mt-14 pt-8 border-t border-white/10"
+      className="flex flex-col gap-3 mt-14 pt-8 border-t border-[#F6F1EA]/10"
     >
       <div className="flex flex-col sm:flex-row justify-between items-stretch sm:items-center gap-3">
       {previous ? (
         <Button
           asChild
           variant="ghost"
-          className="min-h-[48px] text-white/70 hover:text-white hover:bg-white/5"
+          className="min-h-[48px] text-[#B8AFA6] hover:text-[#F6F1EA] hover:bg-[#1D1A17]"
         >
           <Link to={previous.to}>
             <ArrowLeft className="mr-2 h-4 w-4" />
@@ -36,7 +36,7 @@ export function ChapterEndNav({ chapterNumber }: ChapterEndNavProps) {
         <Button
           asChild
           variant="ghost"
-          className="min-h-[48px] text-white/70 hover:text-white hover:bg-white/5"
+          className="min-h-[48px] text-[#B8AFA6] hover:text-[#F6F1EA] hover:bg-[#1D1A17]"
         >
           <Link to="/book">
             <ArrowLeft className="mr-2 h-4 w-4" />

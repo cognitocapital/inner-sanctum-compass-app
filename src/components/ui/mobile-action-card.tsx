@@ -37,7 +37,7 @@ export const MobileActionCard = ({
         hover: "hover:border-cyan-400 active:bg-cyan-900/40" 
       },
       blue: { 
-        bg: "from-blue-900/30 to-gray-900/30", 
+        bg: "from-blue-900/30 to-[#141210]/30", 
         border: "border-blue-500/40", 
         hover: "hover:border-blue-400 active:bg-blue-900/40" 
       },
@@ -83,7 +83,7 @@ export const MobileActionCard = ({
       )}
     >
       {icon && <div className="text-2xl md:text-3xl">{icon}</div>}
-      <div className="text-sm md:text-base font-semibold text-white">{title}</div>
+      <div className="text-sm md:text-base font-semibold text-[#F6F1EA]">{title}</div>
       {description && (
         <div className="text-[10px] md:text-xs text-gray-300">{description}</div>
       )}

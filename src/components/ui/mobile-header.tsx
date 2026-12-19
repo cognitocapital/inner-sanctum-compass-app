@@ -27,11 +27,11 @@ export const MobileHeader = ({
 }: MobileHeaderProps) => {
   const getTextColor = () => {
     const colors: Record<string, { title: string; subtitle: string; back: string }> = {
-      orange: { title: "text-orange-100", subtitle: "text-orange-200", back: "text-orange-300 hover:text-white" },
-      cyan: { title: "text-cyan-100", subtitle: "text-cyan-200", back: "text-cyan-300 hover:text-white" },
-      blue: { title: "text-blue-100", subtitle: "text-blue-200", back: "text-blue-300 hover:text-white" },
-      green: { title: "text-green-100", subtitle: "text-green-200", back: "text-green-300 hover:text-white" },
-      purple: { title: "text-purple-100", subtitle: "text-purple-200", back: "text-purple-300 hover:text-white" },
+      orange: { title: "text-orange-100", subtitle: "text-orange-200", back: "text-orange-300 hover:text-[#F6F1EA]" },
+      cyan: { title: "text-cyan-100", subtitle: "text-cyan-200", back: "text-cyan-300 hover:text-[#F6F1EA]" },
+      blue: { title: "text-blue-100", subtitle: "text-blue-200", back: "text-blue-300 hover:text-[#F6F1EA]" },
+      green: { title: "text-green-100", subtitle: "text-green-200", back: "text-green-300 hover:text-[#F6F1EA]" },
+      purple: { title: "text-purple-100", subtitle: "text-purple-200", back: "text-purple-300 hover:text-[#F6F1EA]" },
     };
     return colors[accentColor] || colors.orange;
   };

@@ -13,7 +13,7 @@ import ChapterEndNav from "@/components/book/ChapterEndNav";
 const Chapter9 = () => {
   useEffect(() => { window.scrollTo(0, 0); }, []);
   return (
-    <div className="min-h-screen bg-[#0a0a0f] text-white relative overflow-hidden">
+    <div className="min-h-screen bg-[#141210] text-[#F6F1EA] relative overflow-hidden">
       <PageAudioPlayer audioSrc={[chapter9Audio.url, "/audio/chapter9-part2.mp3", "/audio/chapter9-part3.mp3"]} />
       <ChapterNavArrows currentPath="/chapter-9" />
       <SEOHead title="Chapter 9: The Business Dilemma - What a Journey" description="Balancing career and recovery after a traumatic brain injury." path="/chapter-9" />
@@ -24,7 +24,7 @@ const Chapter9 = () => {
 
         {/* Home link, top-left */}
         <div className="absolute top-4 left-4 md:top-6 md:left-6 z-20">
-          <Button asChild variant="ghost" className="text-white/80 hover:text-white hover:bg-white/10 backdrop-blur-sm rounded-full">
+          <Button asChild variant="ghost" className="text-[#F6F1EA]/80 hover:text-[#F6F1EA] hover:bg-[#24201C] backdrop-blur-sm rounded-full">
             <Link to="/">
               <ArrowLeft className="mr-2 h-4 w-4" />
               Home
@@ -38,8 +38,8 @@ const Chapter9 = () => {
           height={1080}
           className="absolute inset-0 w-full h-full object-cover scale-105 animate-[fade-in_1.6s_ease-out]"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0f] via-[#0a0a0f]/40 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0a0a0f]/70 via-transparent to-[#0a0a0f]/70" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#141210] via-[#141210]/40 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#141210]/70 via-transparent to-[#141210]/70" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_transparent_30%,_rgba(10,10,15,0.7)_100%)]" />
 
         <div className="absolute inset-0 pointer-events-none overflow-hidden">
@@ -55,10 +55,10 @@ const Chapter9 = () => {
             <p className="text-amber-400/80 tracking-[0.3em] text-xs md:text-sm uppercase mb-4 animate-[fade-in_1.2s_ease-out_0.3s_both]">
               Chapter Nine
             </p>
-            <h1 className="font-serif text-5xl md:text-7xl lg:text-8xl font-bold text-white leading-[1.05] mb-4 animate-[fade-in_1.4s_ease-out_0.5s_both] drop-shadow[0_4px_30px_rgba(0,0,0,0.8)]">
+            <h1 className="font-serif text-5xl md:text-7xl lg:text-8xl font-bold text-[#F6F1EA] leading-[1.05] mb-4 animate-[fade-in_1.4s_ease-out_0.5s_both] drop-shadow[0_4px_30px_rgba(0,0,0,0.8)]">
               The Business Dilemma
             </h1>
-            <p className="text-white/60 text-base md:text-lg max-w-2xl font-light italic animate-[fade-in_1.6s_ease-out_0.7s_both]">
+            <p className="text-[#B8AFA6] text-base md:text-lg max-w-2xl font-light italic animate-[fade-in_1.6s_ease-out_0.7s_both]">
               A vertigo on the rooftop, a tightrope between recovery and the relentless demands of work.
             </p>
           </div>
@@ -68,12 +68,12 @@ const Chapter9 = () => {
 
       {/* Editorial article */}
       <div className="relative z-10 max-w-3xl mx-auto px-6 md:px-10 py-16 md:py-24">
-        <article className="relative rounded-3xl border border-white/10 bg-white/[0.03] backdrop-blur-xl p-8 md:p-14 shadow-[0_30px_120px_-30px_rgba(0,0,0,0.8)] animate-[fade-in_0.8s_ease-out]">
+        <article className="relative rounded-3xl border border-[#F6F1EA]/10 bg-[#1D1A17] backdrop-blur-xl p-8 md:p-14 shadow-[0_30px_120px_-30px_rgba(0,0,0,0.8)] animate-[fade-in_0.8s_ease-out]">
           <div className="absolute -top-px left-1/2 -translate-x-1/2 w-32 h-px bg-gradient-to-r from-transparent via-amber-400/60 to-transparent" />
 
-          <div className="prose prose-invert prose-lg max-w-none prose-p:text-white/80 prose-p:leading-relaxed prose-p:font-light">
+          <div className="prose prose-invert prose-lg max-w-none prose-p:text-[#F6F1EA]/80 prose-p:leading-relaxed prose-p:font-light">
 
-            <p className="text-lg leading-relaxed mb-6 first-letter:text-6xl first-letter:font-serif first-letter:text-amber-400 first-letter:float-left first-letter:mr-3 first-letter:leading-none first-letter:mt-1">
+            <p className="text-lg leading-relaxed mb-6 first-letter:text-6xl first-letter:font-serif first-letter:text-[#D97742] first-letter:float-left first-letter:mr-3 first-letter:leading-none first-letter:mt-1">
               The accident had thrown my personal life into disarray, but there was another major area that demanded my attention: my business. I couldn't just let it fall by the wayside. I'd worked too hard for too long to let it crumble. But how do you run a business when you can barely string a coherent sentence together? The doctors had been very clear: "Don't stress your brain." But what did that even mean when you're a business owner? Every decision, every email, every phone call felt like a monumental task. I was constantly torn between the need to rest and recover and the relentless demands of my work. I was, as I've mentioned before, doing more than I should be doing.
             </p>
 
@@ -81,7 +81,7 @@ const Chapter9 = () => {
               The pressure was immense. I was terrified of making mistakes, of letting down my clients, of jeopardizing the future of my business. And with my cognitive function still impaired, the fear of screwing up was even more intense. It was a vicious cycle: the more stressed I got, the harder it was to think clearly, and the more likely I was to make mistakes. After much soul-searching, I made the difficult decision to restructure my business. It was the only way I could see to alleviate some of the pressure and create a more sustainable situation for myself. This involved having some tough conversations and making significant changes to how things were run.
             </p>
 
-            <blockquote className="my-10 pl-6 border-l-2 border-amber-400/60 italic text-white/90 font-serif text-xl leading-relaxed">
+            <blockquote className="my-10 pl-6 border-l-2 border-[#D97742]/50 italic text-[#F6F1EA] font-serif text-xl leading-relaxed">
               One of the hardest parts was figuring out what to do about my most trusted employee. I couldn't just leave him high and dry. He'd been with me through thick and thin, and I felt a deep sense of responsibility to him. So, I set about finding him a new job, with the same rate of pay, somewhere he could continue to use his skills and experience. It was a stressful process, but it was important to me to do right by him. Letting go wasn't just logistical—it was emotional. Guilt gnawed at me, but I knew it was necessary. Resilience isn't just surviving; it's adapting, even when it bloody hurts.
             </blockquote>
 

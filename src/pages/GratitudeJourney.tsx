@@ -187,7 +187,7 @@ const GratitudeJourney = () => {
   const pathProgress = Math.min(pathLength * 3, 100);
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-gray-900 to-orange-900 text-white relative overflow-hidden">
+    <div className="min-h-screen bg-[#141210] text-[#F6F1EA] relative overflow-hidden">
       {/* Animated background elements */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
         {/* Primary flame particles */}
@@ -213,7 +213,7 @@ const GratitudeJourney = () => {
       
       <div className="relative z-10 max-w-6xl mx-auto animate-fade-in p-4">
         <div className="mb-8">
-          <Button asChild variant="ghost" className="pl-0 text-gray-300 hover:text-white transition-colors">
+          <Button asChild variant="ghost" className="pl-0 text-gray-300 hover:text-[#F6F1EA] transition-colors">
             <Link to="/today">
               <ArrowLeft className="mr-2 h-4 w-4" />
               Back to Dashboard
@@ -241,7 +241,7 @@ const GratitudeJourney = () => {
             <div className="absolute -bottom-5 right-8 w-3 h-3 bg-orange-500 rounded-full animate-[float_3s_ease-in-out_infinite_1.5s] opacity-80"></div>
           </div>
           
-          <h1 className="text-5xl md:text-7xl font-serif font-bold text-center text-white mb-4 drop-shadow-lg">
+          <h1 className="text-5xl md:text-7xl font-serif font-bold text-center text-[#F6F1EA] mb-4 drop-shadow-lg">
             Phoenix Heart Sanctuary
           </h1>
           <p className="text-lg md:text-xl text-gray-300 mt-4 max-w-3xl mx-auto leading-relaxed mb-6">
@@ -263,7 +263,7 @@ const GratitudeJourney = () => {
         </div>
 
         <Tabs defaultValue="gratitude" className="w-full">
-          <TabsList className="grid w-full grid-cols-4 mb-8 bg-white/10 backdrop-blur-sm">
+          <TabsList className="grid w-full grid-cols-4 mb-8 bg-[#24201C] backdrop-blur-sm">
             <TabsTrigger value="gratitude" className="flex items-center gap-2">
               <Heart className="h-4 w-4" />
               Gratitude
@@ -289,7 +289,7 @@ const GratitudeJourney = () => {
                 <Card className="backdrop-blur-sm bg-white/80 border-orange-500/20 shadow-2xl">
                   <CardHeader>
                     <CardTitle className="text-orange-600">Add to Your Path</CardTitle>
-                    <p className="text-sm text-gray-600 italic">
+                    <p className="text-sm text-[#B8AFA6] italic">
                       "{currentPrompt}"
                     </p>
                   </CardHeader>
@@ -320,7 +320,7 @@ const GratitudeJourney = () => {
                             <Badge
                               key={mood}
                               variant={selectedMood === mood ? "default" : "outline"}
-                              className={`cursor-pointer capitalize ${selectedMood === mood ? 'bg-orange-500 text-white' : 'border-orange-300 text-gray-700'}`}
+                              className={`cursor-pointer capitalize ${selectedMood === mood ? 'bg-orange-500 text-[#F6F1EA]' : 'border-orange-300 text-gray-700'}`}
                               onClick={() => setSelectedMood(mood)}
                             >
                               {mood}
@@ -332,7 +332,7 @@ const GratitudeJourney = () => {
 
                     <Button 
                       onClick={addGratitudeEntry}
-                      className="w-full bg-orange-500 hover:bg-orange-600 text-white font-semibold shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105"
+                      className="w-full bg-orange-500 hover:bg-orange-600 text-[#F6F1EA] font-semibold shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105"
                       disabled={!newEntry.trim()}
                     >
                       <Plus className="mr-2 h-4 w-4" />
@@ -354,7 +354,7 @@ const GratitudeJourney = () => {
                   <CardContent>
                     <div className="text-center space-y-3">
                       <div className="text-2xl font-bold text-orange-600">{entries.length}</div>
-                      <p className="text-sm text-gray-600">Gratitude steps taken</p>
+                      <p className="text-sm text-[#B8AFA6]">Gratitude steps taken</p>
                       <div className="text-xs text-gray-500">
                         {entries.length === 0 ? "Take your first step today" : 
                          entries.length === 1 ? "One step forward - keep going!" :
@@ -372,7 +372,7 @@ const GratitudeJourney = () => {
                     </CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <p className="text-sm text-gray-600 italic text-center">
+                    <p className="text-sm text-[#B8AFA6] italic text-center">
                       "Pause to honor where your path has led you today. Look back at a step you're proud of—what are you grateful for?"
                     </p>
                   </CardContent>
@@ -383,7 +383,7 @@ const GratitudeJourney = () => {
             {/* Journey Entries */}
             {entries.length > 0 && (
               <div className="mt-8">
-                <h2 className="text-2xl font-serif font-bold text-white mb-6 drop-shadow-lg">Your Path of Gratitude</h2>
+                <h2 className="text-2xl font-serif font-bold text-[#F6F1EA] mb-6 drop-shadow-lg">Your Path of Gratitude</h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {entries.map((entry, index) => (
                     <Card key={entry.id} className="backdrop-blur-sm bg-white/80 border-orange-500/10 hover:border-orange-500/30 transition-all duration-300 shadow-xl">
@@ -421,7 +421,7 @@ const GratitudeJourney = () => {
                       <Shield className="mr-2 h-5 w-5" />
                       Self-Compassion Practice
                     </CardTitle>
-                    <p className="text-sm text-gray-600">
+                    <p className="text-sm text-[#B8AFA6]">
                       Based on Dr. Kristin Neff's research on self-compassion and emotional healing
                     </p>
                   </CardHeader>
@@ -476,7 +476,7 @@ const GratitudeJourney = () => {
 
                     <Button 
                       onClick={addSelfCompassionEntry}
-                      className="w-full bg-pink-500 hover:bg-pink-600 text-white font-semibold shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105"
+                      className="w-full bg-pink-500 hover:bg-pink-600 text-[#F6F1EA] font-semibold shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105"
                       disabled={!compassionForm.situation.trim()}
                     >
                       <Heart className="mr-2 h-4 w-4" />
@@ -496,15 +496,15 @@ const GratitudeJourney = () => {
                   <CardContent className="space-y-3 text-sm">
                     <div>
                       <strong className="text-pink-600">Self-Kindness:</strong>
-                      <p className="text-gray-600">Treating yourself with the same kindness you'd show a good friend.</p>
+                      <p className="text-[#B8AFA6]">Treating yourself with the same kindness you'd show a good friend.</p>
                     </div>
                     <div>
                       <strong className="text-pink-600">Mindfulness:</strong>
-                      <p className="text-gray-600">Observing thoughts and feelings without getting caught up in them.</p>
+                      <p className="text-[#B8AFA6]">Observing thoughts and feelings without getting caught up in them.</p>
                     </div>
                     <div>
                       <strong className="text-pink-600">Common Humanity:</strong>
-                      <p className="text-gray-600">Recognizing that suffering is part of the shared human experience.</p>
+                      <p className="text-[#B8AFA6]">Recognizing that suffering is part of the shared human experience.</p>
                     </div>
                   </CardContent>
                 </Card>
@@ -518,7 +518,7 @@ const GratitudeJourney = () => {
                   <CardContent>
                     <div className="text-center space-y-2">
                       <div className="text-xl font-bold text-pink-600">{selfCompassionEntries.length}</div>
-                      <p className="text-xs text-gray-600">Healing practices completed</p>
+                      <p className="text-xs text-[#B8AFA6]">Healing practices completed</p>
                     </div>
                   </CardContent>
                 </Card>
@@ -528,7 +528,7 @@ const GratitudeJourney = () => {
             {/* Self-Compassion Entries */}
             {selfCompassionEntries.length > 0 && (
               <div className="mt-8">
-                <h2 className="text-2xl font-serif font-bold text-white mb-6 drop-shadow-lg">Your Self-Compassion Journey</h2>
+                <h2 className="text-2xl font-serif font-bold text-[#F6F1EA] mb-6 drop-shadow-lg">Your Self-Compassion Journey</h2>
                 <div className="grid grid-cols-1 gap-4">
                   {selfCompassionEntries.map((entry, index) => (
                     <Card key={entry.id} className="backdrop-blur-sm bg-white/80 border-pink-500/10 hover:border-pink-500/30 transition-all duration-300 shadow-xl">
@@ -581,7 +581,7 @@ const GratitudeJourney = () => {
           <TabsContent value="techniques">
             <div className="grid gap-6">
               <div className="text-center mb-6">
-                <h2 className="text-3xl font-serif font-bold text-white mb-4">Evidence-Based Therapeutic Techniques</h2>
+                <h2 className="text-3xl font-serif font-bold text-[#F6F1EA] mb-4">Evidence-Based Therapeutic Techniques</h2>
                 <p className="text-gray-300 max-w-3xl mx-auto">
                   Research-backed practices for emotional healing, trauma recovery, and post-traumatic growth
                 </p>
@@ -594,7 +594,7 @@ const GratitudeJourney = () => {
                       <Brain className="mr-2 h-5 w-5" />
                       {technique.title}
                     </CardTitle>
-                    <p className="text-gray-600">{technique.description}</p>
+                    <p className="text-[#B8AFA6]">{technique.description}</p>
                   </CardHeader>
                   <CardContent className="space-y-4">
                     <div>
@@ -626,19 +626,19 @@ const GratitudeJourney = () => {
                   <div className="grid md:grid-cols-2 gap-4">
                     <div className="p-4 bg-orange-50 rounded-lg">
                       <h4 className="font-semibold text-gray-800">"Self-Compassion" by Dr. Kristin Neff</h4>
-                      <p className="text-sm text-gray-600 mt-1">The definitive guide to self-compassion research and practice</p>
+                      <p className="text-sm text-[#B8AFA6] mt-1">The definitive guide to self-compassion research and practice</p>
                     </div>
                     <div className="p-4 bg-orange-50 rounded-lg">
                       <h4 className="font-semibold text-gray-800">"Radical Acceptance" by Tara Brach</h4>
-                      <p className="text-sm text-gray-600 mt-1">Buddhist psychology for emotional healing and awakening</p>
+                      <p className="text-sm text-[#B8AFA6] mt-1">Buddhist psychology for emotional healing and awakening</p>
                     </div>
                     <div className="p-4 bg-orange-50 rounded-lg">
                       <h4 className="font-semibold text-gray-800">"The Body Keeps the Score" by Dr. Bessel van der Kolk</h4>
-                      <p className="text-sm text-gray-600 mt-1">Groundbreaking research on trauma and recovery</p>
+                      <p className="text-sm text-[#B8AFA6] mt-1">Groundbreaking research on trauma and recovery</p>
                     </div>
                     <div className="p-4 bg-orange-50 rounded-lg">
                       <h4 className="font-semibold text-gray-800">"Thanks! How Gratitude Can Make You Happier" by Robert Emmons</h4>
-                      <p className="text-sm text-gray-600 mt-1">Scientific research on gratitude and well-being</p>
+                      <p className="text-sm text-[#B8AFA6] mt-1">Scientific research on gratitude and well-being</p>
                     </div>
                   </div>
                 </CardContent>
@@ -647,7 +647,7 @@ const GratitudeJourney = () => {
               <Card className="backdrop-blur-sm bg-white/80 border-orange-500/20 shadow-2xl">
                 <CardHeader>
                   <CardTitle className="text-orange-600">Influential Teachers & Content</CardTitle>
-                  <p className="text-sm text-gray-600">Follow these transformational teachers across platforms</p>
+                  <p className="text-sm text-[#B8AFA6]">Follow these transformational teachers across platforms</p>
                 </CardHeader>
                 <CardContent className="space-y-6">
                   {/* Eckhart Tolle */}
@@ -667,7 +667,7 @@ const GratitudeJourney = () => {
                         href="https://twitter.com/EckhartTolle" 
                         target="_blank" 
                         rel="noopener noreferrer" 
-                        className="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-xs hover:bg-gray-200 transition-colors"
+                        className="px-3 py-1 bg-[#141210] text-gray-700 rounded-full text-xs hover:bg-gray-200 transition-colors"
                       >
                         X (Twitter)
                       </a>
@@ -690,42 +690,16 @@ const GratitudeJourney = () => {
                     </div>
                   </div>
 
-                  {/* Wim Hof */}
-                  <div className="p-4 bg-cyan-50 rounded-lg">
-                    <h4 className="font-semibold text-cyan-800 mb-2">Wim Hof - The Iceman</h4>
-                    <p className="text-sm text-cyan-700 mb-3">Breathing techniques, cold exposure, and mental resilience</p>
+                  {/* Gentle cool practice */}
+                  <div className="p-4 bg-[#1D1A17] border border-[#F6F1EA]/10 rounded-lg">
+                    <h4 className="font-semibold text-[#F6F1EA] mb-2">A note on cold practice</h4>
+                    <p className="text-sm text-[#B8AFA6] mb-3">Start with a cool face splash. Stop if you feel unwell.</p>
                     <div className="flex flex-wrap gap-2">
                       <a 
-                        href="https://www.youtube.com/@wimhof1" 
-                        target="_blank" 
-                        rel="noopener noreferrer" 
-                        className="px-3 py-1 bg-red-100 text-red-700 rounded-full text-xs hover:bg-red-200 transition-colors"
+                        href="/cold-exposure" 
+                        className="px-3 py-1 bg-[#24201C] text-[#F6F1EA] rounded-full text-xs hover:bg-[#2C2722] transition-colors"
                       >
-                        YouTube
-                      </a>
-                      <a 
-                        href="https://twitter.com/iceman_hof" 
-                        target="_blank" 
-                        rel="noopener noreferrer" 
-                        className="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-xs hover:bg-gray-200 transition-colors"
-                      >
-                        X (Twitter)
-                      </a>
-                      <a 
-                        href="https://open.spotify.com/search/wim%20hof" 
-                        target="_blank" 
-                        rel="noopener noreferrer" 
-                        className="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs hover:bg-green-200 transition-colors"
-                      >
-                        Spotify
-                      </a>
-                      <a 
-                        href="https://www.audible.com/author/Wim-Hof/B077GDMQP9" 
-                        target="_blank" 
-                        rel="noopener noreferrer" 
-                        className="px-3 py-1 bg-orange-100 text-orange-700 rounded-full text-xs hover:bg-orange-200 transition-colors"
-                      >
-                        Audible
+                        Open cold comfort
                       </a>
                     </div>
                   </div>
@@ -747,7 +721,7 @@ const GratitudeJourney = () => {
                         href="https://twitter.com/DrJoeDispenza" 
                         target="_blank" 
                         rel="noopener noreferrer" 
-                        className="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-xs hover:bg-gray-200 transition-colors"
+                        className="px-3 py-1 bg-[#141210] text-gray-700 rounded-full text-xs hover:bg-gray-200 transition-colors"
                       >
                         X (Twitter)
                       </a>

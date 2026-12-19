@@ -66,7 +66,7 @@ const Soundscapes = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-gray-900 to-orange-900 text-white dark relative overflow-hidden">
+    <div className="min-h-screen bg-[#141210] text-[#F6F1EA] dark relative overflow-hidden">
       <SEOHead
         title="Healing Soundscapes | What a Journey"
         description="Human-recorded 432 Hz, 528 Hz, Solfeggio, and Tibetan singing bowl tracks for TBI recovery and deep healing."
@@ -84,7 +84,7 @@ const Soundscapes = () => {
 
         {/* Atmospheric overlays */}
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_transparent_0%,_rgba(0,0,0,0.55)_70%,_rgba(0,0,0,0.9)_100%)]" />
-        <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-b from-transparent via-gray-900/70 to-gray-900" />
+        <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-b from-transparent via-[#141210]/70 to-[#141210]" />
         <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black/60 to-transparent" />
 
         {/* Drifting embers */}
@@ -100,7 +100,7 @@ const Soundscapes = () => {
         {/* Back to home */}
         <Link
           to="/"
-          className="absolute top-5 left-5 z-20 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/15 flex items-center justify-center text-white transition-all duration-300 hover:scale-110"
+          className="absolute top-5 left-5 z-20 w-10 h-10 rounded-full bg-[#24201C] hover:bg-[#2C2722] backdrop-blur-sm border border-[#F6F1EA]/12 flex items-center justify-center text-[#F6F1EA] transition-all duration-300 hover:scale-110"
           title="Back to Home"
         >
           <ArrowLeft className="h-5 w-5" />
@@ -112,14 +112,14 @@ const Soundscapes = () => {
             <p className="text-orange-300/80 tracking-[0.4em] text-xs md:text-sm font-light uppercase mb-4">
               A Healing Module · What a Journey
             </p>
-            <h1 className="font-serif font-bold text-white text-5xl md:text-7xl leading-none drop-shadow-[0_4px_24px_rgba(0,0,0,0.8)]">
+            <h1 className="font-serif font-bold text-[#F6F1EA] text-5xl md:text-7xl leading-none drop-shadow-[0_4px_24px_rgba(0,0,0,0.8)]">
               Healing Soundscapes
             </h1>
-            <p className="mt-6 text-white/75 text-base md:text-lg max-w-xl font-light italic leading-relaxed mx-auto md:mx-0">
+            <p className="mt-6 text-[#B8AFA6] text-base md:text-lg max-w-xl font-light italic leading-relaxed mx-auto md:mx-0">
               Human-recorded 432 Hz, 528 Hz, Solfeggio scales and Tibetan singing bowls — frequencies to quiet the storm and reset the nervous system.
             </p>
 
-            <p className="mt-8 flex items-start gap-2 text-xs text-white/60 max-w-md mx-auto md:mx-0">
+            <p className="mt-8 flex items-start gap-2 text-xs text-[#B8AFA6] max-w-md mx-auto md:mx-0">
               <AlertTriangle className="h-3.5 w-3.5 text-orange-300/70 flex-shrink-0 mt-0.5" />
               <span>
                 Not medical advice — start at low volume.{" "}
@@ -129,14 +129,14 @@ const Soundscapes = () => {
               </span>
             </p>
             <div className="mt-4">
-              <ShareMomentButton toolId="soundscapes" label="Share this practice" className="text-white/70" />
+              <ShareMomentButton toolId="soundscapes" label="Share this practice" className="text-[#B8AFA6]" />
             </div>
           </div>
         </div>
 
         {/* Scroll cue */}
         <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-10 animate-[float_2.5s_ease-in-out_infinite]">
-          <ChevronDown className="h-6 w-6 text-white/60" />
+          <ChevronDown className="h-6 w-6 text-[#B8AFA6]" />
         </div>
       </section>
       {/* ============ END HERO ============ */}
@@ -148,7 +148,7 @@ const Soundscapes = () => {
             <Music className="h-3.5 w-3.5" />
             Choose Your Frequency
           </p>
-          <h2 className="font-serif text-3xl md:text-4xl text-white font-bold">The Library</h2>
+          <h2 className="font-serif text-3xl md:text-4xl text-[#F6F1EA] font-bold">The Library</h2>
           <div className="mt-4 mx-auto w-16 h-px bg-gradient-to-r from-transparent via-orange-400/60 to-transparent" />
         </div>
 
@@ -161,8 +161,8 @@ const Soundscapes = () => {
               className={cn(
                 "flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-all backdrop-blur-sm border",
                 activeCategory === cat.key
-                  ? "bg-orange-500 border-orange-400 text-white shadow-lg shadow-orange-500/30"
-                  : "bg-white/5 border-white/15 text-white/70 hover:bg-white/10 hover:text-white"
+                  ? "bg-orange-500 border-orange-400 text-[#F6F1EA] shadow-lg shadow-orange-500/30"
+                  : "bg-[#1D1A17] border-[#F6F1EA]/12 text-[#B8AFA6] hover:bg-[#24201C] hover:text-[#F6F1EA]"
               )}
             >
               <span>{cat.icon}</span>
@@ -190,7 +190,7 @@ const Soundscapes = () => {
                     "relative cursor-pointer transition-all duration-500 rounded-2xl border backdrop-blur-xl overflow-hidden group h-full",
                     isActive
                       ? "border-orange-400/60 bg-gradient-to-br from-orange-500/15 via-amber-500/5 to-transparent shadow-2xl shadow-orange-500/20"
-                      : "border-white/10 bg-white/[0.03] hover:border-orange-400/40 hover:bg-white/[0.06]",
+                      : "border-[#F6F1EA]/10 bg-[#1D1A17] hover:border-orange-400/40 hover:bg-white/[0.06]",
                     !isAvailable && "opacity-60"
                   )}
                 >
@@ -202,16 +202,16 @@ const Soundscapes = () => {
                           "text-3xl w-14 h-14 rounded-xl flex items-center justify-center shrink-0 border transition-all",
                           isActive && isPlaying
                             ? "bg-orange-500/20 border-orange-400/50 shadow-[0_0_20px_rgba(251,146,60,0.4)] animate-pulse"
-                            : "bg-white/5 border-white/10 group-hover:border-orange-400/30"
+                            : "bg-[#1D1A17] border-[#F6F1EA]/10 group-hover:border-orange-400/30"
                         )}
                       >
                         {track.icon}
                       </div>
                       <div className="min-w-0 flex-1">
-                        <h3 className="font-serif font-semibold text-white text-base leading-tight">
+                        <h3 className="font-serif font-semibold text-[#F6F1EA] text-base leading-tight">
                           {track.title}
                         </h3>
-                        <p className="text-xs text-white/60 mt-1.5 line-clamp-2 leading-relaxed">
+                        <p className="text-xs text-[#B8AFA6] mt-1.5 line-clamp-2 leading-relaxed">
                           {track.description}
                         </p>
                         <div className="flex items-center gap-2 mt-3">
@@ -221,7 +221,7 @@ const Soundscapes = () => {
                             </span>
                           )}
                           {!isAvailable && (
-                            <span className="inline-block text-[10px] tracking-wider uppercase px-2 py-0.5 rounded-full bg-white/5 text-white/40 border border-white/10">
+                            <span className="inline-block text-[10px] tracking-wider uppercase px-2 py-0.5 rounded-full bg-[#1D1A17] text-[#877E75] border border-[#F6F1EA]/10">
                               Coming soon
                             </span>
                           )}
@@ -261,8 +261,8 @@ const Soundscapes = () => {
               className="mb-10"
             >
               <figure className="relative max-w-3xl mx-auto rounded-2xl border border-orange-400/20 bg-gradient-to-br from-orange-500/10 via-amber-500/5 to-transparent backdrop-blur-xl p-8 md:p-10">
-                <Quote className="absolute -top-4 left-8 h-8 w-8 text-orange-400/80 bg-gray-900 rounded-full p-1.5 border border-orange-400/30" />
-                <blockquote className="font-serif text-lg md:text-xl text-white/90 italic leading-relaxed text-center">
+                <Quote className="absolute -top-4 left-8 h-8 w-8 text-orange-400/80 bg-[#141210] rounded-full p-1.5 border border-orange-400/30" />
+                <blockquote className="font-serif text-lg md:text-xl text-[#F6F1EA] italic leading-relaxed text-center">
                   "{selectedTrack.manuscriptTieIn}"
                 </blockquote>
                 <figcaption className="mt-5 text-xs tracking-[0.3em] uppercase text-orange-300/70 text-center">
@@ -280,7 +280,7 @@ const Soundscapes = () => {
             animate={{ opacity: 1, y: 0 }}
             className="sticky bottom-4 z-40"
           >
-            <div className="relative rounded-2xl border border-orange-400/30 bg-gray-900/85 backdrop-blur-2xl shadow-2xl shadow-orange-500/20 overflow-hidden">
+            <div className="relative rounded-2xl border border-orange-400/30 bg-[#141210]/85 backdrop-blur-2xl shadow-2xl shadow-orange-500/20 overflow-hidden">
               <div className="absolute inset-0 bg-gradient-to-r from-orange-500/5 via-transparent to-amber-500/5 pointer-events-none" />
               <div className="relative p-4">
                 <div className="flex items-center gap-4">
@@ -290,7 +290,7 @@ const Soundscapes = () => {
                       {selectedTrack.icon}
                     </div>
                     <div className="min-w-0">
-                      <p className="text-sm font-serif font-semibold text-white truncate">
+                      <p className="text-sm font-serif font-semibold text-[#F6F1EA] truncate">
                         {selectedTrack.title}
                       </p>
                       {timeRemaining !== null && (
@@ -312,8 +312,8 @@ const Soundscapes = () => {
                           className={cn(
                             "text-xs px-2 py-1 rounded-md transition-colors font-mono",
                             timerMinutes === opt.minutes
-                              ? "bg-orange-500 text-white"
-                              : "text-white/50 hover:bg-white/10 hover:text-white"
+                              ? "bg-orange-500 text-[#F6F1EA]"
+                              : "text-[#877E75] hover:bg-[#24201C] hover:text-[#F6F1EA]"
                           )}
                         >
                           {opt.label}
@@ -327,8 +327,8 @@ const Soundscapes = () => {
                       size="icon"
                       onClick={() => setIsLooping(!isLooping)}
                       className={cn(
-                        "h-9 w-9 hover:bg-white/10",
-                        isLooping ? "text-orange-300" : "text-white/50 hover:text-white"
+                        "h-9 w-9 hover:bg-[#24201C]",
+                        isLooping ? "text-orange-300" : "text-[#877E75] hover:text-[#F6F1EA]"
                       )}
                     >
                       <Repeat className="h-4 w-4" />
@@ -339,7 +339,7 @@ const Soundscapes = () => {
                       size="icon"
                       onClick={togglePlay}
                       disabled={!selectedTrack.audioUrl}
-                      className="h-12 w-12 rounded-full bg-gradient-to-br from-orange-500 to-amber-500 hover:from-orange-400 hover:to-amber-400 text-white shadow-lg shadow-orange-500/40 disabled:opacity-30 transition-all hover:scale-105"
+                      className="h-12 w-12 rounded-full bg-gradient-to-br from-orange-500 to-amber-500 hover:from-orange-400 hover:to-amber-400 text-[#F6F1EA] shadow-lg shadow-orange-500/40 disabled:opacity-30 transition-all hover:scale-105"
                     >
                       {isPlaying ? (
                         <Pause className="h-5 w-5" />
@@ -354,7 +354,7 @@ const Soundscapes = () => {
                         variant="ghost"
                         size="icon"
                         onClick={() => setIsMuted(!isMuted)}
-                        className="h-9 w-9 text-white/50 hover:text-white hover:bg-white/10"
+                        className="h-9 w-9 text-[#877E75] hover:text-[#F6F1EA] hover:bg-[#24201C]"
                       >
                         {isMuted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
                       </Button>
@@ -371,7 +371,7 @@ const Soundscapes = () => {
 
                 {/* Mobile timer row */}
                 <div className="sm:hidden flex items-center gap-1 mt-3 justify-center">
-                  <Timer className="h-3 w-3 text-white/40" />
+                  <Timer className="h-3 w-3 text-[#877E75]" />
                   {TIMER_OPTIONS.map((opt) => (
                     <button
                       key={opt.minutes}
@@ -379,8 +379,8 @@ const Soundscapes = () => {
                       className={cn(
                         "text-xs px-2.5 py-1 rounded-md transition-colors font-mono",
                         timerMinutes === opt.minutes
-                          ? "bg-orange-500 text-white"
-                          : "text-white/50 hover:bg-white/10 hover:text-white"
+                          ? "bg-orange-500 text-[#F6F1EA]"
+                          : "text-[#877E75] hover:bg-[#24201C] hover:text-[#F6F1EA]"
                       )}
                     >
                       {opt.label}
@@ -396,7 +396,7 @@ const Soundscapes = () => {
         <div className="mt-16 pb-20">
           <div className="text-center mb-8">
             <p className="text-orange-300/80 tracking-[0.4em] text-xs font-light uppercase mb-3">The Science</p>
-            <h2 className="font-serif text-3xl md:text-4xl text-white font-bold">About Healing Frequencies</h2>
+            <h2 className="font-serif text-3xl md:text-4xl text-[#F6F1EA] font-bold">About Healing Frequencies</h2>
             <div className="mt-4 mx-auto w-16 h-px bg-gradient-to-r from-transparent via-orange-400/60 to-transparent" />
           </div>
 
@@ -409,16 +409,16 @@ const Soundscapes = () => {
             ].map((item) => (
               <div
                 key={item.hz}
-                className="rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-xl p-6 hover:border-orange-400/30 hover:bg-white/[0.06] transition-all duration-500"
+                className="rounded-2xl border border-[#F6F1EA]/10 bg-[#1D1A17] backdrop-blur-xl p-6 hover:border-orange-400/30 hover:bg-white/[0.06] transition-all duration-500"
               >
                 <p className="font-mono text-orange-300 text-sm tracking-wider">{item.hz}</p>
-                <h3 className="font-serif text-xl text-white font-semibold mt-1">{item.label}</h3>
-                <p className="text-sm text-white/65 mt-3 leading-relaxed">{item.body}</p>
+                <h3 className="font-serif text-xl text-[#F6F1EA] font-semibold mt-1">{item.label}</h3>
+                <p className="text-sm text-[#B8AFA6] mt-3 leading-relaxed">{item.body}</p>
               </div>
             ))}
           </div>
 
-          <p className="text-xs text-white/45 text-center mt-8 max-w-2xl mx-auto leading-relaxed italic">
+          <p className="text-xs text-[#877E75] text-center mt-8 max-w-2xl mx-auto leading-relaxed italic">
             All tracks are human-recorded — no AI-generated audio. Sources include royalty-free libraries with real instruments: Tibetan bowls, crystal bowls, gongs, and soft synth layers.
           </p>
         </div>

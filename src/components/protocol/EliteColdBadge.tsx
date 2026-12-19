@@ -39,8 +39,8 @@ export const EliteColdBadge = ({ unlocked, onShare }: EliteColdBadgeProps) => {
           <Shield className="w-4 h-4 text-cyan-400" />
           <span className="text-xs uppercase tracking-wider text-cyan-400 font-medium">Elite Unlock</span>
         </div>
-        <h3 className="text-lg font-serif text-white">Phoenix Cold Resilience</h3>
-        <p className="text-sm text-white/40 mt-1">For cleared growth mode only — you've earned this.</p>
+        <h3 className="text-lg font-serif text-[#F6F1EA]">Phoenix Cold Resilience</h3>
+        <p className="text-sm text-[#877E75] mt-1">For cleared growth mode only — you've earned this.</p>
       </div>
 
       <Button

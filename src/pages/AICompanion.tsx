@@ -1897,7 +1897,7 @@ const AICompanion = () => {
       </div>
 
       <div
-        className="sticky bottom-0 z-30 px-3 pt-1 pb-[calc(5.75rem+env(safe-area-inset-bottom,0px))]"
+        className="sticky bottom-0 z-30 px-3 pt-1 pb-[calc(5.75rem+env(safe-area-inset-bottom,0px))] lg:pb-6"
         data-testid="companion-composer"
       >
         <div className="max-w-lg mx-auto rounded-3xl border border-[rgba(246,241,234,0.10)] bg-[#1D1A17]/96 backdrop-blur-md p-2">

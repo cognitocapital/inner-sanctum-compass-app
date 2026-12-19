@@ -14,7 +14,7 @@ const Dedication = () => {
     const openAudiobook = useOpenAudiobook();
     
     return (
-        <div className="min-h-screen bg-gradient-to-b from-gray-900 to-orange-900 text-foreground relative overflow-hidden">
+        <div className="min-h-screen bg-[#141210] text-foreground relative overflow-hidden">
       <PageAudioPlayer audioSrc={["/audio/dedication.mp3"]} />
       <ChapterNavArrows currentPath="/dedication" />
             <SEOHead title="Dedication - What a Journey" description="The dedication page of What a Journey by Michael Heron, a TBI recovery memoir." path="/dedication" />
@@ -30,7 +30,7 @@ const Dedication = () => {
 
               {/* Atmospheric overlays */}
               <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_transparent_0%,_rgba(0,0,0,0.55)_70%,_rgba(0,0,0,0.9)_100%)]" />
-              <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-b from-transparent via-gray-900/70 to-gray-900" />
+              <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-b from-transparent via-[#141210]/70 to-[#141210]" />
               <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black/60 to-transparent" />
 
               {/* Drifting embers / dust motes — echoing the feather */}
@@ -44,14 +44,14 @@ const Dedication = () => {
 
               {/* Title block — editorial, bottom-left */}
               <div className="absolute inset-x-0 bottom-0 z-10 px-6 md:px-16 pb-20 md:pb-28 animate-[fade-in_2s_ease-out_0.4s_both]">
-                <div className="max-w-4xl mx-auto">
+                <div className="max-w-2xl mx-auto">
                   <p className="text-amber-300/80 tracking-[0.4em] text-xs md:text-sm font-light uppercase mb-4">
                     What a Journey · Michael Heron
                   </p>
-                  <h1 className="font-serif font-bold text-white text-6xl md:text-8xl leading-none drop-shadow-[0_4px_24px_rgba(0,0,0,0.8)]">
+                  <h1 className="font-serif font-bold text-[#F6F1EA] text-6xl md:text-8xl leading-none drop-shadow-[0_4px_24px_rgba(0,0,0,0.8)]">
                     Dedication
                   </h1>
-                  <p className="mt-6 text-white/70 text-base md:text-lg max-w-xl font-light italic leading-relaxed">
+                  <p className="mt-6 text-[#B8AFA6] text-base md:text-lg max-w-xl font-light italic leading-relaxed">
                     For every brave soul who refuses to be defined by their limitations.
                   </p>
                 </div>
@@ -69,7 +69,7 @@ const Dedication = () => {
             </div>
             
             <div className="container mx-auto px-4 py-12 md:py-20 relative z-10">
-                <main className="max-w-4xl mx-auto">
+                <main className="max-w-2xl mx-auto">
                     <Card className="backdrop-blur-sm bg-white/90 border-orange-500/20 shadow-2xl">
                         <CardContent className="p-12">
                             <div className="text-center mb-12">
@@ -102,9 +102,9 @@ const Dedication = () => {
                                         aria-hidden="true"
                                         className="w-full h-72 md:h-96 object-cover object-center"
                                       />
-                                      <div className="absolute inset-0 bg-gradient-to-r from-gray-900/90 via-gray-900/55 to-gray-900/90" />
+                                      <div className="absolute inset-0 bg-gradient-to-r from-[#1D1A17] via-[#1D1A17] to-[#141210]/90" />
                                       <blockquote className="absolute inset-0 flex items-center justify-center px-8 md:px-16">
-                                        <p className="text-xl md:text-3xl font-serif italic text-white text-center leading-snug max-w-2xl drop-shadow-[0_2px_12px_rgba(0,0,0,0.8)]">
+                                        <p className="text-xl md:text-3xl font-serif italic text-[#F6F1EA] text-center leading-snug max-w-2xl drop-shadow-[0_2px_12px_rgba(0,0,0,0.8)]">
                                           &ldquo;May you discover the extraordinary power
                                           <span className="block mt-2 text-amber-300">that resides within you.&rdquo;</span>
                                         </p>
@@ -118,7 +118,7 @@ const Dedication = () => {
                                 <Button 
                                     onClick={() => openAudiobook("dedication")}
                                     size="lg" 
-                                    className="bg-gradient-to-r from-orange-600 to-red-600 hover:from-orange-500 hover:to-red-500 text-white font-semibold shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105"
+                                    className="bg-gradient-to-r from-orange-600 to-red-600 hover:from-orange-500 hover:to-red-500 text-[#F6F1EA] font-semibold shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105"
                                 >
                                     <Headphones className="mr-2 h-5 w-5" />
                                     Start Listening

@@ -61,7 +61,7 @@ export const MODULE_PREVIEWS: ModulePreview[] = [
   },
   {
     id: "incog",
-    title: "INCOG 2.0 Modules",
+    title: "Rehab modules",
     tagline: "Evidence-based tools: GMT, memory, ADL mastery.",
     icon: null,
     gradient: "from-emerald-500 to-teal-600",
@@ -93,20 +93,20 @@ export const ModulePreviewCard = ({ preview, className }: ModulePreviewCardProps
       {/* Animated background effect */}
       <div
         className={cn(
-          "absolute inset-0 bg-white/10 transition-opacity duration-500",
+          "absolute inset-0 bg-[#24201C] transition-opacity duration-500",
           isHovered ? "opacity-20" : "opacity-0"
         )}
       />
       
       {/* Content */}
       <div className="relative z-10">
-        <h4 className="text-white font-bold text-lg mb-1">{preview.title}</h4>
-        <p className="text-white/80 text-sm italic">{preview.tagline}</p>
+        <h4 className="text-[#F6F1EA] font-bold text-lg mb-1">{preview.title}</h4>
+        <p className="text-[#F6F1EA]/80 text-sm italic">{preview.tagline}</p>
         
         {/* Preview action hint */}
         <div
           className={cn(
-            "flex items-center gap-2 mt-3 text-white/60 text-xs transition-all duration-300",
+            "flex items-center gap-2 mt-3 text-[#B8AFA6] text-xs transition-all duration-300",
             isHovered ? "opacity-100 translate-y-0" : "opacity-0 translate-y-2"
           )}
         >
@@ -118,7 +118,7 @@ export const ModulePreviewCard = ({ preview, className }: ModulePreviewCardProps
       {/* Decorative elements */}
       <div
         className={cn(
-          "absolute -bottom-4 -right-4 w-20 h-20 bg-white/10 rounded-full transition-all duration-500",
+          "absolute -bottom-4 -right-4 w-20 h-20 bg-[#24201C] rounded-full transition-all duration-500",
           isHovered ? "scale-150 opacity-30" : "scale-100 opacity-10"
         )}
       />

@@ -13,7 +13,7 @@ import ChapterEndNav from "@/components/book/ChapterEndNav";
 const Chapter18 = () => {
   useEffect(() => { window.scrollTo(0, 0); }, []);
   return (
-    <div className="min-h-screen bg-[#0a0a0f] text-white relative overflow-hidden">
+    <div className="min-h-screen bg-[#141210] text-[#F6F1EA] relative overflow-hidden">
       <PageAudioPlayer audioSrc={chapter18Audio.url} />
       <ChapterNavArrows currentPath="/chapter-18" />
       <SEOHead title="Chapter 18: Unwritten Chapters - What a Journey" description="Embracing the unknown and the chapters yet to be written." path="/chapter-18" />
@@ -24,7 +24,7 @@ const Chapter18 = () => {
 
         {/* Home link, top-left */}
         <div className="absolute top-4 left-4 md:top-6 md:left-6 z-20">
-          <Button asChild variant="ghost" className="text-white/80 hover:text-white hover:bg-white/10 backdrop-blur-sm rounded-full">
+          <Button asChild variant="ghost" className="text-[#F6F1EA]/80 hover:text-[#F6F1EA] hover:bg-[#24201C] backdrop-blur-sm rounded-full">
             <Link to="/">
               <ArrowLeft className="mr-2 h-4 w-4" />
               Home
@@ -38,8 +38,8 @@ const Chapter18 = () => {
           height={1080}
           className="absolute inset-0 w-full h-full object-cover scale-105 animate-fade-in"
         />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_transparent_0%,_rgba(10,10,15,0.55)_55%,_#0a0a0f_100%)]" />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#0a0a0f]/40 via-transparent to-[#0a0a0f]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_transparent_0%,_rgba(20,18,16,0.55)_55%,_#141210_100%)]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#141210]/40 via-transparent to-[#141210]" />
 
         {/* Floating amber motes */}
         <div className="absolute inset-0 pointer-events-none">
@@ -51,7 +51,7 @@ const Chapter18 = () => {
 
         <div className="absolute bottom-0 left-0 right-0 px-6 pb-20 md:pb-28 text-center">
           <p className="text-amber-300/80 tracking-[0.4em] uppercase text-xs md:text-sm mb-4 font-light">Chapter Eighteen</p>
-          <h1 className="font-serif text-5xl md:text-7xl lg:text-8xl font-light tracking-tight text-white leading-[1.05] mb-6">
+          <h1 className="font-serif text-5xl md:text-7xl lg:text-8xl font-light tracking-tight text-[#F6F1EA] leading-[1.05] mb-6">
             Unwritten <span className="italic text-amber-200/90">Chapters</span>
           </h1>
           <div className="mx-auto h-px w-24 bg-gradient-to-r from-transparent via-amber-300/60 to-transparent" />
@@ -60,10 +60,10 @@ const Chapter18 = () => {
       </div>
 
       <div className="relative z-10 max-w-3xl mx-auto px-4 md:px-6 -mt-16 md:-mt-24 pb-20">
-        <article className="relative rounded-3xl border border-white/10 bg-white/[0.03] backdrop-blur-xl p-8 md:p-14 shadow-[0_30px_120px_-30px_rgba(0,0,0,0.8)] animate-fade-in">
-          <div className="prose prose-invert prose-lg max-w-none font-light text-white/85 leading-[1.85]">
+        <article className="relative rounded-3xl border border-[#F6F1EA]/10 bg-[#1D1A17] backdrop-blur-xl p-8 md:p-14 shadow-[0_30px_120px_-30px_rgba(0,0,0,0.8)] animate-fade-in">
+          <div className="prose prose-invert prose-lg max-w-none font-light text-[#F6F1EA] leading-[1.85]">
 
-            <p className="first-letter:text-6xl first-letter:font-serif first-letter:text-amber-400 first-letter:float-left first-letter:mr-3 first-letter:leading-none first-letter:mt-1">
+            <p className="first-letter:text-6xl first-letter:font-serif first-letter:text-[#D97742] first-letter:float-left first-letter:mr-3 first-letter:leading-none first-letter:mt-1">
               This journey, from that fateful Australia Day to this present moment, has been a whirlwind of challenges, triumphs, setbacks, and breakthroughs. It's been a journey of pain and healing, of fear and courage, of despair and hope. I've shared my story with you—the good, the bad, and the ugly—in the hope that it might offer some solace, some guidance, some inspiration to those who are navigating their own difficult paths.
             </p>
 
@@ -71,7 +71,7 @@ const Chapter18 = () => {
               But the truth is, my story is far from over. The ending is still unwritten. And that's the beauty of it. Life is full of uncertainty, and while that can be scary at times, it's also where the magic happens.
             </p>
 
-            <blockquote className="my-10 pl-6 border-l-2 border-amber-400/60 italic text-white/90 font-serif text-xl md:text-2xl leading-relaxed not-prose">
+            <blockquote className="my-10 pl-6 border-l-2 border-[#D97742]/50 italic text-[#F6F1EA] font-serif text-xl md:text-2xl leading-relaxed not-prose">
               It's in the unwritten chapters that we have the opportunity to grow, to transform, to become the best versions of ourselves.
             </blockquote>
 

@@ -439,7 +439,7 @@ export const PROTOCOL_WEEKS: WeekData[] = [
     chapterPath: "/chapter-17",
     practice: {
       breathing: {
-        name: "Wim Hof Breathing",
+        name: "Gentle breathing",
         inhale: 2,
         hold: 0,
         exhale: 2,
@@ -448,7 +448,7 @@ export const PROTOCOL_WEEKS: WeekData[] = [
       },
       challenge: {
         type: 'cold',
-        name: "Wim Hof Protocol",
+        name: "Gentle cool practice",
         description: "Breathing + 5 minute cold exposure",
         duration: "20 minutes total"
       }

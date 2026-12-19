@@ -19,7 +19,7 @@ export interface DomainQuizResults {
   quantaMessage: string;
 }
 
-// INCOG 2.0 domains with manuscript quanta
+// rehab practice domains with manuscript quanta
 const domains = [
   {
     id: 'attention',
@@ -135,12 +135,12 @@ export const DomainQuiz = ({ onComplete, className }: DomainQuizProps) => {
   };
 
   return (
-    <Card className={cn("bg-slate-900/80 border-orange-500/20 overflow-hidden", className)}>
+    <Card className={cn("bg-[#1D1A17] border-orange-500/20 overflow-hidden", className)}>
       <CardHeader className="pb-2">
         <div className="flex items-center justify-between">
           <CardTitle className="text-lg text-orange-100 flex items-center gap-2">
             <Brain className="w-5 h-5 text-orange-400" />
-            INCOG 2.0 Domain Assessment
+            Focus check-in
           </CardTitle>
           <Badge variant="outline" className="text-orange-300 border-orange-500/30">
             {currentStep + 1} / {domains.length}
@@ -172,7 +172,7 @@ export const DomainQuiz = ({ onComplete, className }: DomainQuizProps) => {
               </motion.div>
               
               <div>
-                <h3 className="text-lg font-semibold text-white">
+                <h3 className="text-lg font-semibold text-[#F6F1EA]">
                   {currentDomain.name}
                 </h3>
                 <p className="text-sm text-orange-200/80 mt-1">
@@ -180,7 +180,7 @@ export const DomainQuiz = ({ onComplete, className }: DomainQuizProps) => {
                 </p>
               </div>
               
-              <div className="flex items-center justify-center gap-2 py-2 px-4 bg-white/5 rounded-lg">
+              <div className="flex items-center justify-center gap-2 py-2 px-4 bg-[#1D1A17] rounded-lg">
                 <Sparkles className="w-4 h-4 text-amber-400" />
                 <p className="text-xs text-orange-300/70 italic">
                   {currentDomain.quanta}
@@ -230,7 +230,7 @@ export const DomainQuiz = ({ onComplete, className }: DomainQuizProps) => {
 
         {/* Completed domains summary */}
         {currentStep > 0 && (
-          <div className="flex flex-wrap gap-2 pt-2 border-t border-white/10">
+          <div className="flex flex-wrap gap-2 pt-2 border-t border-[#F6F1EA]/10">
             {domains.slice(0, currentStep).map((domain) => (
               <Badge 
                 key={domain.id} 

@@ -409,7 +409,7 @@ const ErrorlessLearning = ({ onComplete }: { onComplete: (score: number) => void
               <div className={`w-6 h-6 rounded-full flex items-center justify-center ${
                 idx < step ? 'bg-green-500' : idx === step ? 'bg-primary' : 'bg-muted'
               }`}>
-                {idx < step ? <CheckCircle className="w-4 h-4 text-white" /> : <span className="text-xs text-white">{idx + 1}</span>}
+                {idx < step ? <CheckCircle className="w-4 h-4 text-[#F6F1EA]" /> : <span className="text-xs text-[#F6F1EA]">{idx + 1}</span>}
               </div>
               <div>
                 <p className="font-medium text-sm">{s.step}</p>
@@ -619,7 +619,7 @@ const DomainExercises = ({ domain, onComplete, className }: DomainExercisesProps
               domain === 'executive' ? 'from-purple-500 to-violet-500' :
               'from-pink-500 to-rose-500'
             }`}>
-              <Icon className="w-4 h-4 text-white" />
+              <Icon className="w-4 h-4 text-[#F6F1EA]" />
             </div>
             {domain} Exercises
           </CardTitle>
@@ -659,7 +659,7 @@ const DomainExercises = ({ domain, onComplete, className }: DomainExercisesProps
                     <div className="flex-1">
                       <div className="flex items-center gap-2 mb-1">
                         <span className="font-medium text-sm">{exercise.name}</span>
-                        <EvidenceBadge level={exercise.incogLevel} domain="INCOG 2.0" />
+                        <EvidenceBadge level={exercise.incogLevel} domain="rehab practice" />
                       </div>
                       <p className="text-xs text-muted-foreground">{exercise.description}</p>
                       {exercise.manuscriptRef && (

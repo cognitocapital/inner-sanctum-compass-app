@@ -43,7 +43,7 @@ export const DopamineGraph = ({ moodHistory, sessionDurations, className }: Dopa
             <Zap className="w-4 h-4 text-cyan-400" />
             <span className="text-xs text-cyan-300">Dopamine Response</span>
           </div>
-          <div className="text-2xl font-bold text-white">
+          <div className="text-2xl font-bold text-[#F6F1EA]">
             {data.length > 0 ? Math.round(data[data.length - 1]?.dopamineEstimate || 0) : 0}%
           </div>
           <div className="flex items-center gap-1 mt-1">
@@ -65,7 +65,7 @@ export const DopamineGraph = ({ moodHistory, sessionDurations, className }: Dopa
             <Brain className="w-4 h-4 text-purple-400" />
             <span className="text-xs text-purple-300">Adaptation Level</span>
           </div>
-          <div className="text-2xl font-bold text-white">
+          <div className="text-2xl font-bold text-[#F6F1EA]">
             {Math.min(100, Math.round(avgDuration * 0.8 + avgMood * 10))}%
           </div>
           <div className="text-xs text-purple-300 mt-1">

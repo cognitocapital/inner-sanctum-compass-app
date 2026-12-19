@@ -180,29 +180,29 @@ export const GOSEAssessment = ({ onComplete, onCancel }: GOSEAssessmentProps) =>
 
   if (showResults && result) {
     return (
-      <Card className="bg-gradient-to-br from-gray-900 to-gray-800 border-purple-500/20">
+      <Card className="bg-gradient-to-br from-[#1D1A17] to-[#24201C] border-purple-500/20">
         <CardHeader className="text-center">
           <div className="mx-auto w-16 h-16 rounded-full bg-purple-500/20 flex items-center justify-center mb-4">
             <ClipboardCheck className="w-8 h-8 text-purple-400" />
           </div>
-          <CardTitle className="text-white text-2xl">GOSE Assessment Complete</CardTitle>
-          <CardDescription className="text-white/60">
+          <CardTitle className="text-[#F6F1EA] text-2xl">GOSE Assessment Complete</CardTitle>
+          <CardDescription className="text-[#B8AFA6]">
             Glasgow Outcome Scale - Extended
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-6">
           <div className="text-center">
             <div className={`text-6xl font-bold ${result.color}`}>{result.score}</div>
-            <div className="text-white/50 text-sm">out of 8</div>
-            <Badge className={`mt-2 ${result.color} bg-white/10`}>
+            <div className="text-[#877E75] text-sm">out of 8</div>
+            <Badge className={`mt-2 ${result.color} bg-[#24201C]`}>
               {result.severity}
             </Badge>
           </div>
 
-          <div className="bg-white/5 rounded-lg p-4 border border-white/10">
+          <div className="bg-[#1D1A17] rounded-lg p-4 border border-[#F6F1EA]/10">
             <div className="flex items-start gap-2">
               <Info className="w-4 h-4 text-blue-400 mt-0.5" />
-              <div className="text-sm text-white/70">
+              <div className="text-sm text-[#B8AFA6]">
                 <p className="mb-2">The GOSE measures overall recovery after brain injury on an 8-point scale:</p>
                 <ul className="space-y-1 text-xs">
                   <li>1 = Dead</li>
@@ -219,14 +219,14 @@ export const GOSEAssessment = ({ onComplete, onCancel }: GOSEAssessmentProps) =>
             <Button
               variant="outline"
               onClick={onCancel}
-              className="flex-1 border-white/20 text-white/70 hover:text-white"
+              className="flex-1 border-white/20 text-[#B8AFA6] hover:text-[#F6F1EA]"
             >
               Close
             </Button>
             <Button
               onClick={handleSubmit}
               disabled={isSubmitting}
-              className="flex-1 bg-purple-500 hover:bg-purple-600 text-white"
+              className="flex-1 bg-purple-500 hover:bg-purple-600 text-[#F6F1EA]"
             >
               {isSubmitting ? "Saving..." : "Save Result"}
             </Button>
@@ -237,17 +237,17 @@ export const GOSEAssessment = ({ onComplete, onCancel }: GOSEAssessmentProps) =>
   }
 
   return (
-    <Card className="bg-gradient-to-br from-gray-900 to-gray-800 border-purple-500/20">
+    <Card className="bg-gradient-to-br from-[#1D1A17] to-[#24201C] border-purple-500/20">
       <CardHeader>
         <div className="flex items-center justify-between mb-2">
           <Badge variant="outline" className="border-purple-500/50 text-purple-400">
             GOSE Assessment
           </Badge>
-          <span className="text-white/50 text-sm">
+          <span className="text-[#877E75] text-sm">
             {currentQuestion + 1} / {GOSE_QUESTIONS.length}
           </span>
         </div>
-        <Progress value={progress} className="h-1.5 bg-white/10" />
+        <Progress value={progress} className="h-1.5 bg-[#24201C]" />
       </CardHeader>
 
       <CardContent>
@@ -261,9 +261,9 @@ export const GOSEAssessment = ({ onComplete, onCancel }: GOSEAssessmentProps) =>
             className="space-y-4"
           >
             <div>
-              <h3 className="text-white text-lg font-medium mb-2">{currentQ.question}</h3>
+              <h3 className="text-[#F6F1EA] text-lg font-medium mb-2">{currentQ.question}</h3>
               {currentQ.description && (
-                <p className="text-white/50 text-sm">{currentQ.description}</p>
+                <p className="text-[#877E75] text-sm">{currentQ.description}</p>
               )}
             </div>
 
@@ -278,12 +278,12 @@ export const GOSEAssessment = ({ onComplete, onCancel }: GOSEAssessmentProps) =>
                   className={`flex items-center space-x-3 p-3 rounded-lg border transition-all cursor-pointer ${
                     answers[currentQ.id] === option.value
                       ? "bg-purple-500/20 border-purple-500"
-                      : "bg-white/5 border-white/10 hover:bg-white/10"
+                      : "bg-[#1D1A17] border-[#F6F1EA]/10 hover:bg-[#24201C]"
                   }`}
                   onClick={() => handleAnswer(option.value)}
                 >
                   <RadioGroupItem value={option.value} id={option.value} />
-                  <Label htmlFor={option.value} className="text-white/80 cursor-pointer flex-1">
+                  <Label htmlFor={option.value} className="text-[#F6F1EA]/80 cursor-pointer flex-1">
                     {option.label}
                   </Label>
                 </div>
@@ -296,7 +296,7 @@ export const GOSEAssessment = ({ onComplete, onCancel }: GOSEAssessmentProps) =>
           <Button
             variant="ghost"
             onClick={currentQuestion === 0 ? onCancel : handleBack}
-            className="text-white/60 hover:text-white"
+            className="text-[#B8AFA6] hover:text-[#F6F1EA]"
           >
             <ArrowLeft className="mr-2 h-4 w-4" />
             {currentQuestion === 0 ? "Cancel" : "Back"}
@@ -304,7 +304,7 @@ export const GOSEAssessment = ({ onComplete, onCancel }: GOSEAssessmentProps) =>
           <Button
             onClick={handleNext}
             disabled={!answers[currentQ.id]}
-            className="bg-purple-500 hover:bg-purple-600 text-white"
+            className="bg-purple-500 hover:bg-purple-600 text-[#F6F1EA]"
           >
             {currentQuestion === GOSE_QUESTIONS.length - 1 ? "See Results" : "Continue"}
             <ArrowRight className="ml-2 h-4 w-4" />

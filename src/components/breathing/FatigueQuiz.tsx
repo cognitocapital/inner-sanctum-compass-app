@@ -163,7 +163,7 @@ export const FatigueQuiz = ({ onComplete, className }: FatigueQuizProps) => {
   const Icon = currentQuestion.icon;
 
   return (
-    <Card className={cn("bg-slate-900/80 border-orange-500/20 overflow-hidden", className)}>
+    <Card className={cn("bg-[#1D1A17] border-orange-500/20 overflow-hidden", className)}>
       <CardHeader className="pb-2">
         <div className="flex items-center justify-between">
           <CardTitle className="text-lg text-orange-100 flex items-center gap-2">
@@ -196,7 +196,7 @@ export const FatigueQuiz = ({ onComplete, className }: FatigueQuizProps) => {
                 <Icon className="w-7 h-7 text-orange-400" />
               </motion.div>
               
-              <h3 className="text-xl font-semibold text-white">
+              <h3 className="text-xl font-semibold text-[#F6F1EA]">
                 {currentQuestion.question}
               </h3>
               
@@ -216,7 +216,7 @@ export const FatigueQuiz = ({ onComplete, className }: FatigueQuizProps) => {
                 className="py-4"
               />
               
-              <div className="flex justify-between text-sm text-white/60">
+              <div className="flex justify-between text-sm text-[#B8AFA6]">
                 <span>{currentQuestion.lowLabel}</span>
                 <span className="text-2xl font-bold text-orange-400">
                   {answers[currentQuestion.id]}

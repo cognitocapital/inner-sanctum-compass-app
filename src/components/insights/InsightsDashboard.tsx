@@ -110,68 +110,68 @@ export const InsightsDashboard = () => {
     <div className="space-y-6">
       {/* Header */}
       <div>
-        <h2 className="text-2xl font-bold text-white flex items-center gap-2">
+        <h2 className="text-2xl font-bold text-[#F6F1EA] flex items-center gap-2">
           <TrendingUp className="w-6 h-6 text-emerald-400" />
           Recovery Insights
         </h2>
-        <p className="text-white/60 mt-1">
+        <p className="text-[#B8AFA6] mt-1">
           {returningPracticeCopy()}
         </p>
       </div>
 
       {/* Quick Stats Grid */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <Card className="bg-gray-950/80 bg-gradient-to-br from-orange-500/10 to-red-500/10 border-orange-500/20">
+        <Card className="bg-[#141210]/80 bg-gradient-to-br from-orange-500/10 to-red-500/10 border-orange-500/20">
           <CardContent className="p-4">
             <div className="flex items-center gap-3">
               <div className="p-2 rounded-lg bg-orange-500/20">
                 <Flame className="w-5 h-5 text-orange-400" />
               </div>
               <div>
-                <div className="text-2xl font-bold text-white">{stats.totalSessions}</div>
-                <div className="text-xs text-white/50">Practices logged</div>
+                <div className="text-2xl font-bold text-[#F6F1EA]">{stats.totalSessions}</div>
+                <div className="text-xs text-[#877E75]">Practices logged</div>
               </div>
             </div>
           </CardContent>
         </Card>
 
-        <Card className="bg-gray-950/80 bg-gradient-to-br from-purple-500/10 to-pink-500/10 border-purple-500/20">
+        <Card className="bg-[#141210]/80 bg-gradient-to-br from-purple-500/10 to-pink-500/10 border-purple-500/20">
           <CardContent className="p-4">
             <div className="flex items-center gap-3">
               <div className="p-2 rounded-lg bg-purple-500/20">
                 <Zap className="w-5 h-5 text-purple-400" />
               </div>
               <div>
-                <div className="text-2xl font-bold text-white">{stats.totalXp}</div>
-                <div className="text-xs text-white/50">Total XP</div>
+                <div className="text-2xl font-bold text-[#F6F1EA]">{stats.totalXp}</div>
+                <div className="text-xs text-[#877E75]">Total XP</div>
               </div>
             </div>
           </CardContent>
         </Card>
 
-        <Card className="bg-gray-950/80 bg-gradient-to-br from-cyan-500/10 to-blue-500/10 border-cyan-500/20">
+        <Card className="bg-[#141210]/80 bg-gradient-to-br from-cyan-500/10 to-blue-500/10 border-cyan-500/20">
           <CardContent className="p-4">
             <div className="flex items-center gap-3">
               <div className="p-2 rounded-lg bg-cyan-500/20">
                 <Clock className="w-5 h-5 text-cyan-400" />
               </div>
               <div>
-                <div className="text-2xl font-bold text-white">{stats.totalMinutes}</div>
-                <div className="text-xs text-white/50">Total Minutes</div>
+                <div className="text-2xl font-bold text-[#F6F1EA]">{stats.totalMinutes}</div>
+                <div className="text-xs text-[#877E75]">Total Minutes</div>
               </div>
             </div>
           </CardContent>
         </Card>
 
-        <Card className="bg-gray-950/80 bg-gradient-to-br from-emerald-500/10 to-green-500/10 border-emerald-500/20">
+        <Card className="bg-[#141210]/80 bg-gradient-to-br from-emerald-500/10 to-green-500/10 border-emerald-500/20">
           <CardContent className="p-4">
             <div className="flex items-center gap-3">
               <div className="p-2 rounded-lg bg-emerald-500/20">
                 <Target className="w-5 h-5 text-emerald-400" />
               </div>
               <div>
-                <div className="text-2xl font-bold text-white">{checkinData.length}</div>
-                <div className="text-xs text-white/50">Check-ins</div>
+                <div className="text-2xl font-bold text-[#F6F1EA]">{checkinData.length}</div>
+                <div className="text-xs text-[#877E75]">Check-ins</div>
               </div>
             </div>
           </CardContent>
@@ -180,67 +180,67 @@ export const InsightsDashboard = () => {
 
       {/* Trend Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <Card className="bg-white/5 border-white/10">
+        <Card className="bg-[#1D1A17] border-[#F6F1EA]/10">
           <CardContent className="p-4">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Heart className="w-5 h-5 text-rose-400" />
-                <span className="text-white/70">Mood</span>
+                <span className="text-[#B8AFA6]">Mood</span>
               </div>
               <Badge className={moodTrend >= 0 ? "bg-emerald-500/20 text-emerald-400" : "bg-red-500/20 text-red-400"}>
                 {moodTrend >= 0 ? "+" : ""}{moodTrend}%
               </Badge>
             </div>
-            <p className="text-xs text-white/50 mt-2">vs previous week</p>
+            <p className="text-xs text-[#877E75] mt-2">vs previous week</p>
           </CardContent>
         </Card>
 
-        <Card className="bg-white/5 border-white/10">
+        <Card className="bg-[#1D1A17] border-[#F6F1EA]/10">
           <CardContent className="p-4">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Zap className="w-5 h-5 text-yellow-400" />
-                <span className="text-white/70">Energy</span>
+                <span className="text-[#B8AFA6]">Energy</span>
               </div>
               <Badge className={energyTrend >= 0 ? "bg-emerald-500/20 text-emerald-400" : "bg-red-500/20 text-red-400"}>
                 {energyTrend >= 0 ? "+" : ""}{energyTrend}%
               </Badge>
             </div>
-            <p className="text-xs text-white/50 mt-2">vs previous week</p>
+            <p className="text-xs text-[#877E75] mt-2">vs previous week</p>
           </CardContent>
         </Card>
 
-        <Card className="bg-white/5 border-white/10">
+        <Card className="bg-[#1D1A17] border-[#F6F1EA]/10">
           <CardContent className="p-4">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Activity className="w-5 h-5 text-indigo-400" />
-                <span className="text-white/70">Sleep</span>
+                <span className="text-[#B8AFA6]">Sleep</span>
               </div>
               <Badge className={sleepTrend >= 0 ? "bg-emerald-500/20 text-emerald-400" : "bg-red-500/20 text-red-400"}>
                 {sleepTrend >= 0 ? "+" : ""}{sleepTrend}%
               </Badge>
             </div>
-            <p className="text-xs text-white/50 mt-2">vs previous week</p>
+            <p className="text-xs text-[#877E75] mt-2">vs previous week</p>
           </CardContent>
         </Card>
       </div>
 
       {/* Charts */}
       <Tabs defaultValue="trends" className="space-y-4">
-        <TabsList className="bg-white/5">
-          <TabsTrigger value="trends" className="data-[state=active]:bg-white/10">
+        <TabsList className="bg-[#1D1A17]">
+          <TabsTrigger value="trends" className="data-[state=active]:bg-[#24201C]">
             Mood Trends
           </TabsTrigger>
-          <TabsTrigger value="modules" className="data-[state=active]:bg-white/10">
+          <TabsTrigger value="modules" className="data-[state=active]:bg-[#24201C]">
             Module Usage
           </TabsTrigger>
         </TabsList>
 
         <TabsContent value="trends">
-          <Card className="bg-white/5 border-white/10">
+          <Card className="bg-[#1D1A17] border-[#F6F1EA]/10">
             <CardHeader>
-              <CardTitle className="text-white text-lg">14-Day Mood & Energy Trends</CardTitle>
+              <CardTitle className="text-[#F6F1EA] text-lg">14-Day Mood & Energy Trends</CardTitle>
             </CardHeader>
             <CardContent>
               {chartData.length > 0 ? (
@@ -259,7 +259,7 @@ export const InsightsDashboard = () => {
                   </LineChart>
                 </ResponsiveContainer>
               ) : (
-                <div className="h-[300px] flex items-center justify-center text-white/50">
+                <div className="h-[300px] flex items-center justify-center text-[#877E75]">
                   Complete daily check-ins to see your trends
                 </div>
               )}
@@ -268,9 +268,9 @@ export const InsightsDashboard = () => {
         </TabsContent>
 
         <TabsContent value="modules">
-          <Card className="bg-white/5 border-white/10">
+          <Card className="bg-[#1D1A17] border-[#F6F1EA]/10">
             <CardHeader>
-              <CardTitle className="text-white text-lg">Time Spent by Module</CardTitle>
+              <CardTitle className="text-[#F6F1EA] text-lg">Time Spent by Module</CardTitle>
             </CardHeader>
             <CardContent>
               {moduleBreakdown.length > 0 ? (
@@ -300,14 +300,14 @@ export const InsightsDashboard = () => {
                     {moduleBreakdown.map((item, index) => (
                       <div key={item.name} className="flex items-center gap-2">
                         <div className="w-3 h-3 rounded-full" style={{ backgroundColor: COLORS[index % COLORS.length] }} />
-                        <span className="text-white/70 capitalize">{item.name}</span>
-                        <span className="text-white/50 text-sm">({item.value} min)</span>
+                        <span className="text-[#B8AFA6] capitalize">{item.name}</span>
+                        <span className="text-[#877E75] text-sm">({item.value} min)</span>
                       </div>
                     ))}
                   </div>
                 </div>
               ) : (
-                <div className="h-[250px] flex items-center justify-center text-white/50">
+                <div className="h-[250px] flex items-center justify-center text-[#877E75]">
                   Complete sessions to see your module breakdown
                 </div>
               )}

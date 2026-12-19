@@ -92,7 +92,7 @@ export const NormativeTrendGraph = ({
       </div>
 
       <div className="flex items-center gap-4 text-sm mb-4 ml-12">
-        <span className="text-white/35">{metric}</span>
+        <span className="text-[#F6F1EA]/35">{metric}</span>
         {comparison && (
           <span className={cn(
             "text-xs",
@@ -163,11 +163,11 @@ export const NormativeTrendGraph = ({
       <div className="flex justify-center gap-6 mt-3 text-xs">
         <div className="flex items-center gap-2">
           <div className="w-4 h-0.5 bg-amber-500 rounded" />
-          <span className="text-white/35">Your Progress</span>
+          <span className="text-[#F6F1EA]/35">Your Progress</span>
         </div>
         <div className="flex items-center gap-2">
           <div className="w-4 h-0.5 bg-cyan-500 rounded opacity-60" style={{ borderBottom: '1px dashed' }} />
-          <span className="text-white/35">{normativeLabel}</span>
+          <span className="text-[#F6F1EA]/35">{normativeLabel}</span>
         </div>
       </div>
 
@@ -179,7 +179,7 @@ export const NormativeTrendGraph = ({
       >
         <div className="flex items-start gap-2">
           <Info className="h-4 w-4 text-amber-400/50 mt-0.5 shrink-0" />
-          <p className="text-white/25 text-xs italic">
+          <p className="text-[#F6F1EA]/25 text-xs italic">
             Ch3 "emotional rollercoaster" — your trends reveal patterns in the storm
           </p>
         </div>

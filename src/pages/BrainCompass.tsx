@@ -80,7 +80,7 @@ const BrainCompass = () => {
   );
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-[#0b0a14] via-[#15101f] to-[#1a1208] text-amber-50 relative overflow-hidden">
+    <div className="min-h-screen bg-[#141210] text-amber-50 relative overflow-hidden">
       <SEOHead
         title="Phoenix Brain Compass — Clinical 3D TBI Atlas"
         description="Interactive 3D neuroanatomical atlas mapping how TBI affects 22 brain regions, linked to manuscript chapters, recovery protocols, and personalised AI insights."

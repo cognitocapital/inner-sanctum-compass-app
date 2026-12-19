@@ -114,7 +114,7 @@ export const FogDayFallback = ({ selectedId, onSelect }: FogDayFallbackProps) =>
             className={`min-h-[44px] px-4 py-2 rounded-full border text-sm font-semibold transition-all ${
               view === v.id
                 ? "bg-amber-500 text-slate-950 border-amber-500"
-                : "border-amber-500/30 text-amber-200 bg-slate-950/40 hover:bg-amber-500/10"
+                : "border-amber-500/30 text-amber-200 bg-[#1D1A17]/40 hover:bg-amber-500/10"
             }`}
             aria-pressed={view === v.id}
           >
@@ -204,7 +204,7 @@ export const FogDayFallback = ({ selectedId, onSelect }: FogDayFallbackProps) =>
       </svg>
 
       {selected && (
-        <div className="mt-4 w-full max-w-2xl rounded-xl border border-amber-500/30 bg-slate-950/60 p-4">
+        <div className="mt-4 w-full max-w-2xl rounded-xl border border-amber-500/30 bg-[#1D1A17]/60 p-4">
           <p className="text-amber-100 text-base font-semibold">{selected.label}</p>
           <p className="text-blue-100/90 text-sm mt-1">{selected.function}</p>
           <p className="text-blue-200/80 text-sm mt-2 leading-relaxed">{selected.tbiSequelae}</p>

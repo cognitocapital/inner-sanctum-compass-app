@@ -120,9 +120,9 @@ const Auth = () => {
             No account needed. Check in on how your head feels.
           </p>
           <div className="mt-7 flex items-center gap-4 text-[11px] tracking-[0.18em] uppercase text-cream-muted">
-            <span>INCOG 2.0</span>
+            <span>Lived experience</span>
             <span className="w-6 h-px bg-[rgba(246,241,234,0.16)]" />
-            <span>NINDS Aligned</span>
+            <span>One step at a time</span>
             <span className="w-6 h-px bg-[rgba(246,241,234,0.16)]" />
             <span>Beta</span>
           </div>

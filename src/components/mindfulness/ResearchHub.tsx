@@ -124,7 +124,7 @@ const ResearchHub = () => {
                     <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
                     <Input
                         placeholder="Search research papers, protocols..."
-                        className="pl-10 bg-white/10 border-blue-400/30"
+                        className="pl-10 bg-[#24201C] border-blue-400/30"
                         value={searchTerm}
                         onChange={(e) => setSearchTerm(e.target.value)}
                     />
@@ -150,7 +150,7 @@ const ResearchHub = () => {
             </div>
 
             <Tabs defaultValue="research" className="w-full">
-                <TabsList className="grid w-full grid-cols-4 bg-white/10">
+                <TabsList className="grid w-full grid-cols-4 bg-[#24201C]">
                     <TabsTrigger value="research" className="data-[state=active]:bg-blue-500/30">Latest Research</TabsTrigger>
                     <TabsTrigger value="protocols" className="data-[state=active]:bg-blue-500/30">Clinical Protocols</TabsTrigger>
                     <TabsTrigger value="institutions" className="data-[state=active]:bg-blue-500/30">Research Centers</TabsTrigger>
@@ -160,7 +160,7 @@ const ResearchHub = () => {
                 <TabsContent value="research" className="space-y-4 mt-6">
                     <div className="grid gap-4">
                         {filteredResearch.map((paper, index) => (
-                            <Card key={index} className="bg-white/5 border-blue-400/20 hover:border-blue-400/40 transition-colors">
+                            <Card key={index} className="bg-[#1D1A17] border-blue-400/20 hover:border-blue-400/40 transition-colors">
                                 <CardHeader>
                                     <div className="flex justify-between items-start gap-4">
                                         <div className="flex-1">
@@ -209,7 +209,7 @@ const ResearchHub = () => {
                 <TabsContent value="protocols" className="space-y-4 mt-6">
                     <div className="grid gap-4">
                         {researchData.protocols.map((protocol, index) => (
-                            <Card key={index} className="bg-white/5 border-green-400/20">
+                            <Card key={index} className="bg-[#1D1A17] border-green-400/20">
                                 <CardHeader>
                                     <div className="flex justify-between items-start">
                                         <div>
@@ -251,7 +251,7 @@ const ResearchHub = () => {
                 <TabsContent value="institutions" className="space-y-4 mt-6">
                     <div className="grid gap-4">
                         {researchData.institutions.map((institution, index) => (
-                            <Card key={index} className="bg-white/5 border-purple-400/20">
+                            <Card key={index} className="bg-[#1D1A17] border-purple-400/20">
                                 <CardHeader>
                                     <div className="flex justify-between items-start">
                                         <div>
@@ -291,7 +291,7 @@ const ResearchHub = () => {
                 <TabsContent value="trends" className="space-y-4 mt-6">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         {researchData.trends.map((trend, index) => (
-                            <Card key={index} className="bg-white/5 border-orange-400/20">
+                            <Card key={index} className="bg-[#1D1A17] border-orange-400/20">
                                 <CardContent className="pt-6">
                                     <div className="flex items-center justify-between mb-3">
                                         <h3 className="font-medium text-orange-300">{trend.topic}</h3>
@@ -306,7 +306,7 @@ const ResearchHub = () => {
                         ))}
                     </div>
 
-                    <Card className="bg-white/5 border-orange-400/20">
+                    <Card className="bg-[#1D1A17] border-orange-400/20">
                         <CardHeader>
                             <CardTitle className="text-orange-300">Research Activity Timeline</CardTitle>
                         </CardHeader>

@@ -13,7 +13,7 @@ import ChapterEndNav from "@/components/book/ChapterEndNav";
 const Chapter13 = () => {
   useEffect(() => { window.scrollTo(0, 0); }, []);
   return (
-    <div className="min-h-screen bg-[#0a0a0f] text-white relative overflow-hidden">
+    <div className="min-h-screen bg-[#141210] text-[#F6F1EA] relative overflow-hidden">
       <PageAudioPlayer audioSrc={[chapter13Audio.url, "/audio/chapter13-part2.mp3"]} />
       <ChapterNavArrows currentPath="/chapter-13" />
       <SEOHead title="Chapter 13: The Power of Gratitude - What a Journey" description="Discovering the transformative power of gratitude in recovery." path="/chapter-13" />
@@ -24,7 +24,7 @@ const Chapter13 = () => {
 
         {/* Home link, top-left */}
         <div className="absolute top-4 left-4 md:top-6 md:left-6 z-20">
-          <Button asChild variant="ghost" className="text-white/80 hover:text-white hover:bg-white/10 backdrop-blur-sm rounded-full">
+          <Button asChild variant="ghost" className="text-[#F6F1EA]/80 hover:text-[#F6F1EA] hover:bg-[#24201C] backdrop-blur-sm rounded-full">
             <Link to="/">
               <ArrowLeft className="mr-2 h-4 w-4" />
               Home
@@ -38,8 +38,8 @@ const Chapter13 = () => {
           height={1080}
           className="absolute inset-0 w-full h-full object-cover scale-105 animate-[fade-in_1.6s_ease-out]"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0f] via-[#0a0a0f]/40 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0a0a0f]/70 via-transparent to-[#0a0a0f]/70" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#141210] via-[#141210]/40 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#141210]/70 via-transparent to-[#141210]/70" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_transparent_30%,_rgba(10,10,15,0.7)_100%)]" />
 
         <div className="absolute inset-0 pointer-events-none overflow-hidden">
@@ -55,10 +55,10 @@ const Chapter13 = () => {
             <p className="text-amber-400/80 tracking-[0.3em] text-xs md:text-sm uppercase mb-4 animate-[fade-in_1.2s_ease-out_0.3s_both]">
               Chapter Thirteen
             </p>
-            <h1 className="font-serif text-5xl md:text-7xl lg:text-8xl font-bold text-white leading-[1.05] mb-4 animate-[fade-in_1.4s_ease-out_0.5s_both] drop-shadow[0_4px_30px_rgba(0,0,0,0.8)]">
+            <h1 className="font-serif text-5xl md:text-7xl lg:text-8xl font-bold text-[#F6F1EA] leading-[1.05] mb-4 animate-[fade-in_1.4s_ease-out_0.5s_both] drop-shadow[0_4px_30px_rgba(0,0,0,0.8)]">
               The Power of Gratitude
             </h1>
-            <p className="text-white/60 text-base md:text-lg max-w-2xl font-light italic animate-[fade-in_1.6s_ease-out_0.7s_both]">
+            <p className="text-[#B8AFA6] text-base md:text-lg max-w-2xl font-light italic animate-[fade-in_1.6s_ease-out_0.7s_both]">
               An open hand, a warm cup, a daughter's report card — the small anchors that held the storm.
             </p>
           </div>
@@ -68,12 +68,12 @@ const Chapter13 = () => {
 
       {/* Editorial article */}
       <div className="relative z-10 max-w-3xl mx-auto px-6 md:px-10 py-16 md:py-24">
-        <article className="relative rounded-3xl border border-white/10 bg-white/[0.03] backdrop-blur-xl p-8 md:p-14 shadow-[0_30px_120px_-30px_rgba(0,0,0,0.8)] animate-[fade-in_0.8s_ease-out]">
+        <article className="relative rounded-3xl border border-[#F6F1EA]/10 bg-[#1D1A17] backdrop-blur-xl p-8 md:p-14 shadow-[0_30px_120px_-30px_rgba(0,0,0,0.8)] animate-[fade-in_0.8s_ease-out]">
           <div className="absolute -top-px left-1/2 -translate-x-1/2 w-32 h-px bg-gradient-to-r from-transparent via-amber-400/60 to-transparent" />
 
-          <div className="prose prose-invert prose-lg max-w-none prose-p:text-white/80 prose-p:leading-relaxed prose-p:font-light">
+          <div className="prose prose-invert prose-lg max-w-none prose-p:text-[#F6F1EA]/80 prose-p:leading-relaxed prose-p:font-light">
 
-            <p className="text-lg leading-relaxed mb-6 first-letter:text-6xl first-letter:font-serif first-letter:text-amber-400 first-letter:float-left first-letter:mr-3 first-letter:leading-none first-letter:mt-1">
+            <p className="text-lg leading-relaxed mb-6 first-letter:text-6xl first-letter:font-serif first-letter:text-[#D97742] first-letter:float-left first-letter:mr-3 first-letter:leading-none first-letter:mt-1">
               In the midst of the pain, the frustration, and the uncertainty of recovery, there was one thing that consistently lifted my spirits: gratitude. It's easy to say "be grateful" when things are going well, but it's a lot harder to practice when you're facing challenges that seem insurmountable. But I learned that gratitude, even in the darkest of times, can be a powerful source of strength and resilience.
             </p>
 
@@ -81,7 +81,7 @@ const Chapter13 = () => {
               It wasn't about ignoring the difficulties or pretending that everything was perfect. It was about consciously shifting my focus from what was wrong to what was right. From what I'd lost to what I still had. And what I had was a lot. A loving family, a supportive network of friends, and the simple fact that I was still alive, still breathing, still able to experience the world, even if it was through a different lens.
             </p>
 
-            <blockquote className="my-10 pl-6 border-l-2 border-amber-400/60 italic text-white/90 font-serif text-xl leading-relaxed">
+            <blockquote className="my-10 pl-6 border-l-2 border-[#D97742]/50 italic text-[#F6F1EA] font-serif text-xl leading-relaxed">
               A moment that stands out is when my eldest daughter, Bailey, received her report card. Straight A's. Every single subject. I was overwhelmed with pride and joy. It wasn't just about the grades themselves, but about what they represented: her hard work, her resilience, her ability to thrive despite the challenges our family had faced. It was a powerful reminder that even in the midst of adversity, there is always something to be grateful for.
             </blockquote>
 

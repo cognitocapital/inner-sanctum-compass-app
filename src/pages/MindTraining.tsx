@@ -6,7 +6,6 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/hooks/use-toast";
 import { motion, AnimatePresence } from "framer-motion";
-import EvidenceBadge from "@/components/clinical/EvidenceBadge";
 import { AnimatedNeuralBrain } from "@/components/mind/AnimatedNeuralBrain";
 import { ClinicalAssessments } from "@/components/mind/ClinicalAssessments";
 import { NBackGame } from "@/components/mind/NBackGame";
@@ -169,7 +168,7 @@ const MindTraining = () => {
     
     toast({
       title: "Game Complete! 🎯",
-      description: `Score: ${score} | Accuracy: ${accuracy.toFixed(0)}% | +${xpEarned} XP`,
+      description: `Score: ${score} | Accuracy: ${accuracy.toFixed(0)}%`,
     });
   };
 
@@ -219,7 +218,7 @@ const MindTraining = () => {
   // Fog Day simplified view
   if (fogDay) {
     return (
-      <div className="min-h-screen bg-[#0A0A0A] text-white flex flex-col">
+      <div className="min-h-screen bg-[#141210] text-[#F6F1EA] flex flex-col">
         {/* Fog Day: Simplified to breathing + soundscape only */}
         <header className="p-6 flex items-center justify-between">
           <Button asChild variant="ghost" size="lg" className="text-amber-400/80 hover:text-amber-300 min-h-[56px]">
@@ -255,7 +254,7 @@ const MindTraining = () => {
             <Button
               asChild
               size="lg"
-              className="w-full min-h-[72px] text-lg rounded-2xl bg-gradient-to-r from-amber-600/80 to-amber-500/80 hover:from-amber-500 hover:to-amber-400 text-white shadow-lg shadow-amber-500/20"
+              className="w-full min-h-[72px] text-lg rounded-2xl bg-gradient-to-r from-amber-600/80 to-amber-500/80 hover:from-amber-500 hover:to-amber-400 text-[#F6F1EA] shadow-lg shadow-amber-500/20"
             >
               <Link to="/breathing">
                 <Activity className="mr-3 h-6 w-6" />
@@ -265,7 +264,7 @@ const MindTraining = () => {
             <Button
               asChild
               size="lg"
-              className="w-full min-h-[72px] text-lg rounded-2xl academy-glass border-amber-500/20 text-amber-200 hover:bg-white/10"
+              className="w-full min-h-[72px] text-lg rounded-2xl academy-glass border-amber-500/20 text-amber-200 hover:bg-[#24201C]"
             >
               <Link to="/soundscapes">
                 <Music className="mr-3 h-6 w-6" />
@@ -275,7 +274,7 @@ const MindTraining = () => {
             <Button
               asChild
               size="lg"
-              className="w-full min-h-[72px] text-lg rounded-2xl academy-glass border-amber-500/20 text-amber-200 hover:bg-white/10"
+              className="w-full min-h-[72px] text-lg rounded-2xl academy-glass border-amber-500/20 text-amber-200 hover:bg-[#24201C]"
             >
               <Link to="/ai-companion">
                 <MessageCircle className="mr-3 h-6 w-6" />
@@ -289,12 +288,12 @@ const MindTraining = () => {
   }
 
   return (
-    <div className="min-h-screen bg-[#0A0A0A] text-white relative overflow-hidden">
+    <div className="min-h-screen bg-[#141210] text-[#F6F1EA] relative overflow-hidden">
       {/* ============ CINEMATIC HERO ============ */}
       <section className="relative min-h-[70svh] w-full overflow-hidden flex flex-col">
         <img
           src={mindAcademyHero}
-          alt="A constellation-brain glowing in deep cosmic space — Phoenix Mind Academy, clinical cognitive training grounded in INCOG 2.0 and 2025 NINDS protocols."
+          alt="A constellation-brain glowing in deep cosmic space — Phoenix Mind Academy, clinical cognitive training grounded in rehab practice and 2025 NINDS protocols."
           className="absolute inset-0 w-full h-full object-cover object-center animate-[fade-in_1.6s_ease-out]"
           loading="eager"
         />
@@ -317,7 +316,7 @@ const MindTraining = () => {
         <Link
           to="/today"
           replace
-          className="absolute top-5 left-5 z-20 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/15 flex items-center justify-center text-white transition-all duration-300 hover:scale-110"
+          className="absolute top-5 left-5 z-20 w-10 h-10 rounded-full bg-[#24201C] hover:bg-[#2C2722] backdrop-blur-sm border border-[#F6F1EA]/12 flex items-center justify-center text-[#F6F1EA] transition-all duration-300 hover:scale-110"
           title="Back to Phoenix Journey"
         >
           <ArrowLeft className="h-5 w-5" />
@@ -325,8 +324,7 @@ const MindTraining = () => {
 
         {/* Evidence badges — top right */}
         <div className="absolute top-5 right-5 z-20 flex items-center gap-2">
-          <EvidenceBadge level="A" domain="INCOG 2.0" pubmedId="37673101" />
-          <Badge className="bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 text-xs backdrop-blur-sm">2025 NINDS</Badge>
+          <Badge className="bg-[#D97742]/12 text-[#F6F1EA] border border-[#F6F1EA]/10 text-xs">Gentle practice</Badge>
         </div>
 
         {/* Editorial title block */}
@@ -337,18 +335,18 @@ const MindTraining = () => {
               <span className="text-xs text-amber-200 tracking-[0.3em] uppercase font-light">Cognitive Arena</span>
             </div>
             <p className="text-amber-300/80 tracking-[0.4em] text-xs md:text-sm font-light uppercase mb-4">
-              Clinical self-tracking · INCOG 2.0 · 2025 NINDS
+              Quiet practice for focus, memory, and daily life
             </p>
-            <h1 className="font-serif font-bold text-white text-4xl md:text-6xl leading-[1.05] drop-shadow-[0_4px_24px_rgba(0,0,0,0.8)]">
+            <h1 className="font-serif font-bold text-[#F6F1EA] text-4xl md:text-6xl leading-[1.05] drop-shadow-[0_4px_24px_rgba(0,0,0,0.8)]">
               Phoenix Mind Academy
             </h1>
-            <p className="mt-6 text-white/75 text-base md:text-lg max-w-xl font-light italic leading-relaxed mx-auto">
+            <p className="mt-6 text-[#B8AFA6] text-base md:text-lg max-w-xl font-light italic leading-relaxed mx-auto">
               Validated assessments, adaptive training, and trend-tracking — built to be shared with your clinician.
             </p>
 
             {/* Practices + AI Companion quick bar */}
             <div className="flex items-center justify-center flex-wrap gap-3 mt-8">
-              <div className="flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/15 backdrop-blur-sm">
+              <div className="flex items-center gap-2 px-4 py-2 rounded-full bg-[#24201C] border border-[#F6F1EA]/12 backdrop-blur-sm">
                 <Flame className="h-4 w-4 text-amber-400" />
                 <span className="text-amber-200 text-sm font-medium">{sessionsLogged} practices logged</span>
               </div>
@@ -366,12 +364,12 @@ const MindTraining = () => {
                 onClick={() => setFogDay(true)}
                 size="sm"
                 variant="ghost"
-                className="rounded-full text-white/60 hover:text-amber-300 hover:bg-white/10 backdrop-blur-sm border border-white/10 min-h-[40px]"
+                className="rounded-full text-[#B8AFA6] hover:text-amber-300 hover:bg-[#24201C] backdrop-blur-sm border border-[#F6F1EA]/10 min-h-[40px]"
               >
                 <CloudFog className="h-4 w-4 mr-2" />
                 Fog Day
               </Button>
-              <ShareMomentButton toolId="mind" label="Share this practice" className="text-white/70" />
+              <ShareMomentButton toolId="mind" label="Share this practice" className="text-[#B8AFA6]" />
             </div>
           </div>
         </div>
@@ -419,7 +417,7 @@ const MindTraining = () => {
 
         {/* Main Tabs */}
         <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-          <TabsList className="w-full flex overflow-x-auto gap-1 bg-transparent border-b border-white/10 rounded-none pb-0 mb-8">
+          <TabsList className="w-full flex overflow-x-auto gap-1 bg-transparent border-b border-[#F6F1EA]/10 rounded-none pb-0 mb-8">
             {[
               { value: "overview", label: "Dashboard", icon: Sparkles },
               { value: "assess", label: "Assess", icon: Stethoscope },
@@ -431,7 +429,7 @@ const MindTraining = () => {
               <TabsTrigger
                 key={tab.value}
                 value={tab.value}
-                className="flex items-center gap-2 px-4 py-3 text-sm text-white/40 border-b-2 border-transparent rounded-none data-[state=active]:text-amber-300 data-[state=active]:border-amber-400 data-[state=active]:bg-transparent data-[state=active]:shadow-none transition-all min-h-[48px]"
+                className="flex items-center gap-2 px-4 py-3 text-sm text-[#877E75] border-b-2 border-transparent rounded-none data-[state=active]:text-amber-300 data-[state=active]:border-amber-400 data-[state=active]:bg-transparent data-[state=active]:shadow-none transition-all min-h-[48px]"
               >
                 <tab.icon className="h-4 w-4" />
                 <span className="hidden sm:inline">{tab.label}</span>
@@ -470,11 +468,11 @@ const MindTraining = () => {
                       className={`w-full flex items-center gap-4 p-4 rounded-xl transition-all min-h-[56px] text-left ${
                         item.variant === "primary"
                           ? "bg-gradient-to-r from-amber-500/20 to-amber-600/15 border border-amber-500/30 text-amber-200 hover:from-amber-500/30 hover:to-amber-600/25 hover:border-amber-400/50"
-                          : "academy-neomorphic text-white/70 hover:text-amber-200 hover:border-amber-500/20"
+                          : "academy-neomorphic text-[#B8AFA6] hover:text-amber-200 hover:border-amber-500/20"
                       }`}
                     >
-                      <div className={`p-2 rounded-lg ${item.variant === "primary" ? "bg-amber-500/20" : "bg-white/5"}`}>
-                        <item.icon className={`h-5 w-5 ${item.variant === "primary" ? "text-amber-400" : "text-white/50"}`} />
+                      <div className={`p-2 rounded-lg ${item.variant === "primary" ? "bg-amber-500/20" : "bg-[#1D1A17]"}`}>
+                        <item.icon className={`h-5 w-5 ${item.variant === "primary" ? "text-amber-400" : "text-[#877E75]"}`} />
                       </div>
                       <span className="font-medium">{item.label}</span>
                     </button>
@@ -504,7 +502,7 @@ const MindTraining = () => {
                       }`}>
                         {stat.value}
                       </div>
-                      <div className="text-xs text-white/40 mt-1">{stat.label}</div>
+                      <div className="text-xs text-[#877E75] mt-1">{stat.label}</div>
                     </div>
                   ))}
                 </div>
@@ -518,7 +516,7 @@ const MindTraining = () => {
                   </div>
                   <div>
                     <h3 className="text-base font-semibold text-amber-200 mb-2">Ch7: "Goldfish Capacity"</h3>
-                    <p className="text-white/45 italic leading-relaxed">
+                    <p className="text-[#877E75] italic leading-relaxed">
                       "The goldfish brain—that's what I called it. Seconds of memory, thoughts slipping away like water through fingers. But each assessment, each game, each tracked moment builds new pathways. The capacity grows."
                     </p>
                   </div>
@@ -542,7 +540,7 @@ const MindTraining = () => {
             <div className="space-y-6">
               <div className="text-center mb-4">
                 <h2 className="text-2xl font-serif text-amber-200 mb-1">Cognitive Arena</h2>
-                <p className="text-white/40">Train your neural pathways — each rep expands capacity</p>
+                <p className="text-[#877E75]">Train your neural pathways — each rep expands capacity</p>
               </div>
               <div className="grid md:grid-cols-2 gap-6">
                 <NBackGame onComplete={handleGameComplete} difficulty={1} />
@@ -595,12 +593,12 @@ const MindTraining = () => {
                     href={resource.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-4 p-4 rounded-xl academy-neomorphic text-white/70 hover:text-amber-200 hover:border-amber-500/20 transition-all min-h-[56px]"
+                    className="flex items-center gap-4 p-4 rounded-xl academy-neomorphic text-[#B8AFA6] hover:text-amber-200 hover:border-amber-500/20 transition-all min-h-[56px]"
                   >
                     <ExternalLink className="h-4 w-4 text-amber-400/60 shrink-0" />
                     <div>
                       <div className="font-medium">{resource.name}</div>
-                      <div className="text-xs text-white/35">{resource.desc}</div>
+                      <div className="text-xs text-[#F6F1EA]/35">{resource.desc}</div>
                     </div>
                   </a>
                 ))}

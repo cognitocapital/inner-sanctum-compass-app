@@ -162,9 +162,9 @@ export const LearningToFlyGame = ({ gameLevel, onComplete }: LearningToFlyGamePr
           ))}
           
           {/* Clouds for atmosphere */}
-          <div className="absolute top-4 left-8 text-white opacity-30">☁️</div>
-          <div className="absolute top-12 right-12 text-white opacity-20">☁️</div>
-          <div className="absolute bottom-8 left-1/3 text-white opacity-25">☁️</div>
+          <div className="absolute top-4 left-8 text-[#F6F1EA] opacity-30">☁️</div>
+          <div className="absolute top-12 right-12 text-[#F6F1EA] opacity-20">☁️</div>
+          <div className="absolute bottom-8 left-1/3 text-[#F6F1EA] opacity-25">☁️</div>
         </div>
         
         <div className="mt-4 space-y-4">

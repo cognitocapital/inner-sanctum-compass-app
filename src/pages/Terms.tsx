@@ -14,14 +14,14 @@ const Section = ({
   title: string;
   children: React.ReactNode;
 }) => (
-  <section className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 sm:p-7">
+  <section className="rounded-2xl border border-[#F6F1EA]/10 bg-[#1D1A17] p-6 sm:p-7">
     <div className="flex items-start gap-3 mb-4">
       <div className="w-9 h-9 rounded-full bg-orange-500/10 border border-orange-500/25 flex items-center justify-center shrink-0">
         <Icon className="w-4 h-4 text-orange-300" />
       </div>
-      <h2 className="font-serif text-xl sm:text-2xl text-white leading-snug pt-1">{title}</h2>
+      <h2 className="font-serif text-xl sm:text-2xl text-[#F6F1EA] leading-snug pt-1">{title}</h2>
     </div>
-    <div className="space-y-3 text-[14.5px] leading-relaxed text-white/70 [&_strong]:text-white/90 [&_a]:text-amber-200 [&_a]:underline">
+    <div className="space-y-3 text-[14.5px] leading-relaxed text-[#B8AFA6] [&_strong]:text-[#F6F1EA] [&_a]:text-amber-200 [&_a]:underline">
       {children}
     </div>
   </section>
@@ -29,23 +29,23 @@ const Section = ({
 
 const Terms = () => {
   return (
-    <div className="min-h-screen bg-[#0a0a0f] text-white">
+    <div className="min-h-screen bg-[#141210] text-[#F6F1EA]">
       <SEOHead
         title="Terms of Service — What a Journey"
         description="Terms of service for What a Journey, the Phoenix Journey TBI recovery platform."
         path="/terms"
       />
-      <header className="border-b border-white/10 px-4 py-4">
-        <Link to="/" className="inline-flex items-center gap-2 text-white/70 hover:text-white text-sm">
+      <header className="border-b border-[#F6F1EA]/10 px-4 py-4">
+        <Link to="/" className="inline-flex items-center gap-2 text-[#B8AFA6] hover:text-[#F6F1EA] text-sm">
           <ArrowLeft className="w-4 h-4" /> Back
         </Link>
       </header>
 
       <main className="max-w-3xl mx-auto px-4 sm:px-6 py-10 space-y-6">
         <div>
-          <h1 className="font-serif text-3xl sm:text-4xl text-white mb-2">Terms of Service</h1>
-          <p className="text-white/50 text-sm">Effective {EFFECTIVE}</p>
-          <p className="mt-4 text-white/70 leading-relaxed">
+          <h1 className="font-serif text-3xl sm:text-4xl text-[#F6F1EA] mb-2">Terms of Service</h1>
+          <p className="text-[#877E75] text-sm">Effective {EFFECTIVE}</p>
+          <p className="mt-4 text-[#B8AFA6] leading-relaxed">
             Welcome. These terms cover your use of <strong>What a Journey</strong> (the
             "Phoenix Journey" app) — a beta prototype supporting people recovering from
             traumatic brain injury. By using the app, you agree to what's below.
@@ -152,7 +152,7 @@ const Terms = () => {
             <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. See also our{" "}
             <Link to="/privacy">Privacy Policy</Link>.
           </p>
-          <p className="text-xs text-white/40 mt-4">
+          <p className="text-xs text-[#877E75] mt-4">
             This is general information, not legal advice.
           </p>
         </Section>

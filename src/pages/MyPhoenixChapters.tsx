@@ -99,7 +99,7 @@ const MyPhoenixChapters = () => {
   const sharedCount = entries.filter(e => e.is_shared).length;
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-gray-950 via-gray-900 to-orange-950/30 text-white relative overflow-hidden">
+    <div className="min-h-screen bg-[#141210] text-[#F6F1EA] relative overflow-hidden">
       <SEOHead
         title="My Phoenix Chapters — What a Journey"
         description="A private journal for survivors to write their own chapters of recovery alongside Michael Heron's manuscript."
@@ -119,7 +119,7 @@ const MyPhoenixChapters = () => {
 
         {/* Atmospheric overlays */}
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_transparent_0%,_rgba(0,0,0,0.55)_70%,_rgba(0,0,0,0.92)_100%)]" />
-        <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-b from-transparent via-gray-950/70 to-gray-950" />
+        <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-b from-transparent via-gray-950/70 to-[#141210]" />
         <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black/60 to-transparent" />
 
         {/* Drifting embers */}
@@ -151,7 +151,7 @@ const MyPhoenixChapters = () => {
         {/* Back button */}
         <button
           onClick={() => (window.history.length > 1 ? navigate(-1) : navigate("/phoenix-path"))}
-          className="absolute top-5 left-5 z-20 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/15 flex items-center justify-center text-white transition-all duration-300 hover:scale-110"
+          className="absolute top-5 left-5 z-20 w-10 h-10 rounded-full bg-[#24201C] hover:bg-[#2C2722] backdrop-blur-sm border border-[#F6F1EA]/12 flex items-center justify-center text-[#F6F1EA] transition-all duration-300 hover:scale-110"
           aria-label="Back"
         >
           <ArrowLeft className="h-5 w-5" />
@@ -164,10 +164,10 @@ const MyPhoenixChapters = () => {
               <BookHeart className="h-3.5 w-3.5" style={{ filter: "drop-shadow(0 0 6px rgba(251,146,60,0.8))" }} />
               Your private journal
             </p>
-            <h1 className="font-serif font-bold text-white text-5xl md:text-7xl leading-[1.02] tracking-tight drop-shadow-[0_4px_24px_rgba(0,0,0,0.8)]">
+            <h1 className="font-serif font-bold text-[#F6F1EA] text-5xl md:text-7xl leading-[1.02] tracking-tight drop-shadow-[0_4px_24px_rgba(0,0,0,0.8)]">
               My Phoenix Chapters
             </h1>
-            <p className="mt-6 text-white/80 text-base md:text-lg max-w-xl font-light italic leading-relaxed mx-auto md:mx-0">
+            <p className="mt-6 text-[#F6F1EA]/80 text-base md:text-lg max-w-xl font-light italic leading-relaxed mx-auto md:mx-0">
               Write your own chapters of recovery alongside Michael's. Every survivor's story matters — even the ones written in fog.
             </p>
           </div>
@@ -175,7 +175,7 @@ const MyPhoenixChapters = () => {
 
         {/* Scroll cue */}
         <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-10 animate-[float_2.5s_ease-in-out_infinite]">
-          <ChevronDown className="h-6 w-6 text-white/60" />
+          <ChevronDown className="h-6 w-6 text-[#B8AFA6]" />
         </div>
       </section>
       {/* ============ END HERO ============ */}
@@ -187,13 +187,13 @@ const MyPhoenixChapters = () => {
           animate={{ opacity: 1, y: 0 }}
           className="grid grid-cols-2 gap-4"
         >
-          <div className="rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-xl p-5 text-center">
+          <div className="rounded-2xl border border-[#F6F1EA]/10 bg-[#1D1A17] backdrop-blur-xl p-5 text-center">
             <p className="text-[10px] tracking-[0.35em] uppercase text-orange-300/70 mb-1">Chapters written</p>
-            <p className="font-serif text-3xl text-white">{entries.length}</p>
+            <p className="font-serif text-3xl text-[#F6F1EA]">{entries.length}</p>
           </div>
-          <div className="rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-xl p-5 text-center">
+          <div className="rounded-2xl border border-[#F6F1EA]/10 bg-[#1D1A17] backdrop-blur-xl p-5 text-center">
             <p className="text-[10px] tracking-[0.35em] uppercase text-orange-300/70 mb-1">Echoes shared</p>
-            <p className="font-serif text-3xl text-white">{sharedCount}</p>
+            <p className="font-serif text-3xl text-[#F6F1EA]">{sharedCount}</p>
           </div>
         </motion.div>
 
@@ -212,8 +212,8 @@ const MyPhoenixChapters = () => {
               </div>
               <div className="flex-1">
                 <p className="text-[10px] tracking-[0.35em] uppercase text-orange-300/80 font-medium">New chapter</p>
-                <h3 className="font-serif text-xl text-white mt-1">Write your story today</h3>
-                <p className="text-sm text-white/50 italic mt-1">Even a single sentence is a chapter.</p>
+                <h3 className="font-serif text-xl text-[#F6F1EA] mt-1">Write your story today</h3>
+                <p className="text-sm text-[#877E75] italic mt-1">Even a single sentence is a chapter.</p>
               </div>
             </div>
           </motion.button>
@@ -228,24 +228,24 @@ const MyPhoenixChapters = () => {
               exit={{ opacity: 0, y: -10, height: 0 }}
               className="overflow-hidden"
             >
-              <div className="rounded-2xl border border-orange-400/30 bg-gradient-to-br from-gray-900/80 to-gray-950/80 backdrop-blur-xl p-6 md:p-7 space-y-5 shadow-[0_30px_80px_-30px_rgba(249,115,22,0.35)]">
+              <div className="rounded-2xl border border-orange-400/30 bg-gradient-to-br from-[#1D1A17] to-[#141210]/80 backdrop-blur-xl p-6 md:p-7 space-y-5 shadow-[0_30px_80px_-30px_rgba(249,115,22,0.35)]">
                 <div>
                   <p className="text-[10px] tracking-[0.35em] uppercase text-orange-300/80 mb-3">A new chapter</p>
                   <input
                     value={title}
                     onChange={e => setTitle(e.target.value)}
                     placeholder="Chapter title..."
-                    className="w-full bg-transparent border-b border-white/15 pb-2 text-2xl font-serif text-white placeholder:text-white/30 focus:outline-none focus:border-orange-400/60 transition-colors"
+                    className="w-full bg-transparent border-b border-[#F6F1EA]/12 pb-2 text-2xl font-serif text-[#F6F1EA] placeholder:text-[#F6F1EA]/30 focus:outline-none focus:border-orange-400/60 transition-colors"
                   />
                 </div>
                 <Textarea
                   value={content}
                   onChange={e => setContent(e.target.value)}
                   placeholder="Tell your story... fog, wins, the moment everything changed, the small thing that helped today."
-                  className="min-h-[180px] bg-white/5 border-white/10 text-white placeholder:text-white/30 font-serif text-base leading-relaxed"
+                  className="min-h-[180px] bg-[#1D1A17] border-[#F6F1EA]/10 text-[#F6F1EA] placeholder:text-[#F6F1EA]/30 font-serif text-base leading-relaxed"
                 />
                 <div>
-                  <p className="text-[10px] tracking-[0.3em] uppercase text-white/40 mb-2">Mood</p>
+                  <p className="text-[10px] tracking-[0.3em] uppercase text-[#877E75] mb-2">Mood</p>
                   <div className="flex flex-wrap gap-2">
                     {MOOD_TAGS.map(tag => (
                       <button
@@ -254,7 +254,7 @@ const MyPhoenixChapters = () => {
                         className={`text-xs px-3 py-1.5 rounded-full border transition-all capitalize ${
                           moodTag === tag
                             ? 'bg-orange-500/25 border-orange-400/60 text-orange-200'
-                            : 'bg-white/5 border-white/10 text-white/50 hover:text-white/80 hover:border-white/20'
+                            : 'bg-[#1D1A17] border-[#F6F1EA]/10 text-[#877E75] hover:text-[#F6F1EA]/80 hover:border-white/20'
                         }`}
                       >
                         {tag}
@@ -266,11 +266,11 @@ const MyPhoenixChapters = () => {
                   <Button
                     onClick={handleSave}
                     disabled={saving || !title.trim()}
-                    className="flex-1 bg-gradient-to-r from-orange-500 to-rose-500 hover:from-orange-400 hover:to-rose-400 text-white font-medium shadow-lg shadow-orange-500/30"
+                    className="flex-1 bg-gradient-to-r from-orange-500 to-rose-500 hover:from-orange-400 hover:to-rose-400 text-[#F6F1EA] font-medium shadow-lg shadow-orange-500/30"
                   >
                     {saving ? "Saving..." : "Save Chapter"}
                   </Button>
-                  <Button variant="ghost" onClick={() => setShowNew(false)} className="text-white/50 hover:text-white">
+                  <Button variant="ghost" onClick={() => setShowNew(false)} className="text-[#877E75] hover:text-[#F6F1EA]">
                     Cancel
                   </Button>
                 </div>
@@ -290,20 +290,20 @@ const MyPhoenixChapters = () => {
             </motion.div>
           </div>
         ) : !user || isGuest ? (
-          <div className="text-center py-16 space-y-5 rounded-2xl border border-white/10 bg-white/[0.02] backdrop-blur-xl">
+          <div className="text-center py-16 space-y-5 rounded-2xl border border-[#F6F1EA]/10 bg-white/[0.02] backdrop-blur-xl">
             <Lock className="w-10 h-10 text-orange-400/50 mx-auto" />
-            <p className="text-white/60 max-w-sm mx-auto leading-relaxed">
+            <p className="text-[#B8AFA6] max-w-sm mx-auto leading-relaxed">
               Sign in to write and save your private Phoenix Chapters.
             </p>
-            <Button onClick={() => navigate("/auth")} className="bg-orange-500 hover:bg-orange-400 text-white">
+            <Button onClick={() => navigate("/auth")} className="bg-orange-500 hover:bg-orange-400 text-[#F6F1EA]">
               Sign in to begin
             </Button>
           </div>
         ) : entries.length === 0 ? (
-          <div className="text-center py-16 space-y-4 rounded-2xl border border-white/10 bg-white/[0.02] backdrop-blur-xl">
+          <div className="text-center py-16 space-y-4 rounded-2xl border border-[#F6F1EA]/10 bg-white/[0.02] backdrop-blur-xl">
             <Sparkles className="w-10 h-10 text-orange-400/40 mx-auto" />
-            <p className="font-serif italic text-white/60 text-lg">Your story awaits.</p>
-            <p className="text-sm text-white/40 max-w-sm mx-auto">Write the first chapter — it doesn't need to be polished. It just needs to be true.</p>
+            <p className="font-serif italic text-[#B8AFA6] text-lg">Your story awaits.</p>
+            <p className="text-sm text-[#877E75] max-w-sm mx-auto">Write the first chapter — it doesn't need to be polished. It just needs to be true.</p>
           </div>
         ) : (
           <div className="space-y-4">
@@ -314,14 +314,14 @@ const MyPhoenixChapters = () => {
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: idx * 0.05 }}
-                className="group relative rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-xl p-5 md:p-6 hover:border-orange-400/30 hover:bg-white/[0.05] transition-all duration-500"
+                className="group relative rounded-2xl border border-[#F6F1EA]/10 bg-[#1D1A17] backdrop-blur-xl p-5 md:p-6 hover:border-orange-400/30 hover:bg-white/[0.05] transition-all duration-500"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex-1 min-w-0">
-                    <p className="text-[10px] tracking-[0.3em] uppercase text-white/30">
+                    <p className="text-[10px] tracking-[0.3em] uppercase text-[#F6F1EA]/30">
                       {new Date(entry.created_at).toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" })}
                     </p>
-                    <h3 className="font-serif text-xl text-white mt-1 leading-tight">{entry.title}</h3>
+                    <h3 className="font-serif text-xl text-[#F6F1EA] mt-1 leading-tight">{entry.title}</h3>
                   </div>
                   <button
                     onClick={() => toggleShare(entry)}
@@ -329,7 +329,7 @@ const MyPhoenixChapters = () => {
                     className={`flex-shrink-0 p-2 rounded-full transition-all ${
                       entry.is_shared
                         ? 'text-orange-300 bg-orange-500/20 border border-orange-400/40'
-                        : 'text-white/30 hover:text-white/60 border border-transparent hover:border-white/10'
+                        : 'text-[#F6F1EA]/30 hover:text-[#B8AFA6] border border-transparent hover:border-[#F6F1EA]/10'
                     }`}
                   >
                     <Share2 className="w-4 h-4" />
@@ -341,7 +341,7 @@ const MyPhoenixChapters = () => {
                   </span>
                 )}
                 {entry.content && (
-                  <p className="text-sm text-white/65 mt-3 leading-relaxed font-serif italic line-clamp-4">{entry.content}</p>
+                  <p className="text-sm text-[#B8AFA6] mt-3 leading-relaxed font-serif italic line-clamp-4">{entry.content}</p>
                 )}
                 {entry.is_shared && (
                   <p className="mt-3 text-[10px] tracking-[0.3em] uppercase text-orange-300/60 inline-flex items-center gap-1.5">
@@ -357,7 +357,7 @@ const MyPhoenixChapters = () => {
         <section className="pb-12 pt-4">
           <figure className="relative max-w-2xl mx-auto rounded-2xl border border-orange-400/20 bg-gradient-to-br from-orange-500/10 via-amber-500/5 to-transparent backdrop-blur-xl p-7 md:p-9 text-center">
             <p className="text-[10px] tracking-[0.4em] uppercase text-orange-300/70 mb-3">A reminder</p>
-            <blockquote className="font-serif text-lg md:text-xl text-white/85 italic leading-relaxed">
+            <blockquote className="font-serif text-lg md:text-xl text-[#F6F1EA] italic leading-relaxed">
               Your chapters are private by default. Share an entry as an Echo only when you're ready — to help another survivor know they're not alone.
             </blockquote>
           </figure>

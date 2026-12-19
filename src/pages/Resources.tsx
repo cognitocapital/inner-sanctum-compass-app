@@ -37,12 +37,12 @@ const Resources = () => {
       impact: "Referenced in 'What a Journey' for teachings on presence and mindfulness",
     },
     {
-      name: "Wim Hof",
-      description: "Extreme athlete known for his breathing method and cold exposure techniques",
-      website: "https://www.wimhofmethod.com",
-      focus: "Breathing techniques, cold therapy, and mental resilience",
-      books: ["The Wim Hof Method"],
-      impact: "Referenced in 'What a Journey' for revolutionary breathing and resilience techniques",
+      name: "Gentle cool practice",
+      description: "A reminder that cool water can be approached slowly, never as a shock contest",
+      website: "https://whatajourney.app/cold-exposure",
+      focus: "Cool face splash, gradual comfort, and stopping when needed",
+      books: ["What a Journey"],
+      impact: "Referenced in 'What a Journey' as sitting with discomfort in a safe, structured way",
     },
     {
       name: "Steven Kotler",
@@ -95,7 +95,7 @@ const Resources = () => {
         <Icon className="h-3.5 w-3.5" />
         {eyebrow}
       </p>
-      <h2 className="font-serif text-3xl md:text-4xl text-white font-bold">{title}</h2>
+      <h2 className="font-serif text-3xl md:text-4xl text-[#F6F1EA] font-bold">{title}</h2>
       <div className="mt-4 mx-auto w-16 h-px bg-gradient-to-r from-transparent via-orange-400/60 to-transparent" />
     </div>
   );
@@ -106,12 +106,12 @@ const Resources = () => {
       href={website}
       target="_blank"
       rel="noopener noreferrer"
-      className="group relative block rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-xl p-6 hover:border-orange-400/40 hover:bg-white/[0.06] transition-all duration-500 hover:-translate-y-1"
+      className="group relative block rounded-2xl border border-[#F6F1EA]/10 bg-[#1D1A17] backdrop-blur-xl p-6 hover:border-orange-400/40 hover:bg-white/[0.06] transition-all duration-500 hover:-translate-y-1"
     >
       <div className="absolute -inset-px rounded-2xl bg-gradient-to-br from-orange-400/0 via-amber-300/0 to-orange-500/0 group-hover:from-orange-400/15 group-hover:via-amber-300/8 group-hover:to-orange-500/15 transition-all duration-500 pointer-events-none" />
       <div className="relative">
-        <h3 className="font-serif font-semibold text-white text-lg leading-tight">{name}</h3>
-        <p className="text-sm text-white/65 mt-2 leading-relaxed">{description}</p>
+        <h3 className="font-serif font-semibold text-[#F6F1EA] text-lg leading-tight">{name}</h3>
+        <p className="text-sm text-[#B8AFA6] mt-2 leading-relaxed">{description}</p>
         <p className="text-xs text-orange-300/80 font-medium mt-3 tracking-wide">{focus}</p>
         <div className="mt-4 inline-flex items-center gap-1.5 text-xs text-orange-300 group-hover:text-orange-200 transition-colors tracking-wider uppercase">
           {cta} <ExternalLink className="h-3 w-3" />
@@ -121,7 +121,7 @@ const Resources = () => {
   );
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-gray-900 to-orange-900 text-white relative overflow-hidden">
+    <div className="min-h-screen bg-[#141210] text-[#F6F1EA] relative overflow-hidden">
       <SEOHead
         title="Growth Resources - What a Journey"
         description="Resources for TBI recovery and personal growth, curated by Michael Heron."
@@ -144,7 +144,7 @@ const Resources = () => {
 
         {/* Atmospheric overlays */}
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_transparent_0%,_rgba(0,0,0,0.55)_70%,_rgba(0,0,0,0.9)_100%)]" />
-        <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-b from-transparent via-gray-900/70 to-gray-900" />
+        <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-b from-transparent via-[#141210]/70 to-[#141210]" />
         <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black/60 to-transparent" />
 
         {/* Drifting embers */}
@@ -161,7 +161,7 @@ const Resources = () => {
         <Link
           to="/"
           replace
-          className="absolute top-5 left-5 z-20 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/15 flex items-center justify-center text-white transition-all duration-300 hover:scale-110"
+          className="absolute top-5 left-5 z-20 w-10 h-10 rounded-full bg-[#24201C] hover:bg-[#2C2722] backdrop-blur-sm border border-[#F6F1EA]/12 flex items-center justify-center text-[#F6F1EA] transition-all duration-300 hover:scale-110"
           title="Back to Home"
         >
           <ArrowLeft className="h-5 w-5" />
@@ -173,10 +173,10 @@ const Resources = () => {
             <p className="text-orange-300/80 tracking-[0.4em] text-xs md:text-sm font-light uppercase mb-4">
               The Library · What a Journey
             </p>
-            <h1 className="font-serif font-bold text-white text-5xl md:text-7xl leading-none drop-shadow-[0_4px_24px_rgba(0,0,0,0.8)]">
+            <h1 className="font-serif font-bold text-[#F6F1EA] text-5xl md:text-7xl leading-none drop-shadow-[0_4px_24px_rgba(0,0,0,0.8)]">
               Growth Resources
             </h1>
-            <p className="mt-6 text-white/75 text-base md:text-lg max-w-xl font-light italic leading-relaxed mx-auto md:mx-0">
+            <p className="mt-6 text-[#B8AFA6] text-base md:text-lg max-w-xl font-light italic leading-relaxed mx-auto md:mx-0">
               The teachers, healers, scientists and survivors whose work shaped the journey — curated for the road ahead of yours.
             </p>
           </div>
@@ -184,7 +184,7 @@ const Resources = () => {
 
         {/* Scroll cue */}
         <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-10 animate-[float_2.5s_ease-in-out_infinite]">
-          <ChevronDown className="h-6 w-6 text-white/60" />
+          <ChevronDown className="h-6 w-6 text-[#B8AFA6]" />
         </div>
       </section>
       {/* ============ END HERO ============ */}
@@ -213,11 +213,11 @@ const Resources = () => {
                       Beta — Not medical advice
                     </span>
                   </div>
-                  <h2 className="font-serif text-3xl md:text-4xl text-white font-bold mb-2 tracking-tight">
+                  <h2 className="font-serif text-3xl md:text-4xl text-[#F6F1EA] font-bold mb-2 tracking-tight">
                     Phoenix Brain Compass
                   </h2>
                   <p className="text-amber-300/80 italic text-sm md:text-base mb-5">Clinical Edition</p>
-                  <p className="text-white/70 text-base leading-relaxed mb-6 max-w-2xl">
+                  <p className="text-[#B8AFA6] text-base leading-relaxed mb-6 max-w-2xl">
                     A 3D, evidence-informed atlas of the brain regions most affected by TBI — and exactly how those changes show up in daily life. Each region links back to a manuscript chapter and a recovery protocol you can practice today.
                   </p>
                   <Link
@@ -241,14 +241,14 @@ const Resources = () => {
               <div key={influencer.name} className="group relative rounded-2xl border border-orange-400/20 bg-gradient-to-br from-orange-500/8 via-white/[0.03] to-transparent backdrop-blur-xl p-7 md:p-8 hover:border-orange-400/40 transition-all duration-500">
                 <div className="flex flex-col md:flex-row md:justify-between md:items-start gap-6">
                   <div className="flex-1">
-                    <h3 className="font-serif text-2xl text-white font-semibold">{influencer.name}</h3>
-                    <p className="text-white/70 mt-2 leading-relaxed">{influencer.description}</p>
+                    <h3 className="font-serif text-2xl text-[#F6F1EA] font-semibold">{influencer.name}</h3>
+                    <p className="text-[#B8AFA6] mt-2 leading-relaxed">{influencer.description}</p>
                     <p className="text-sm text-orange-300/90 font-medium mt-3 tracking-wide">{influencer.focus}</p>
                     <div className="mt-4">
-                      <p className="text-xs text-white/50 uppercase tracking-[0.2em] mb-1">Key Works</p>
-                      <p className="text-sm text-white/75 italic">{influencer.books.join(" · ")}</p>
+                      <p className="text-xs text-[#877E75] uppercase tracking-[0.2em] mb-1">Key Works</p>
+                      <p className="text-sm text-[#B8AFA6] italic">{influencer.books.join(" · ")}</p>
                     </div>
-                    <blockquote className="mt-5 pl-4 border-l-2 border-orange-400/40 text-sm italic text-white/80 leading-relaxed">
+                    <blockquote className="mt-5 pl-4 border-l-2 border-orange-400/40 text-sm italic text-[#F6F1EA]/80 leading-relaxed">
                       {influencer.impact}
                     </blockquote>
                   </div>
@@ -257,7 +257,7 @@ const Resources = () => {
                       href={influencer.website}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-orange-500 hover:bg-orange-600 text-white font-semibold text-sm shadow-lg shadow-orange-500/30 transition-all hover:scale-105"
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-orange-500 hover:bg-orange-600 text-[#F6F1EA] font-semibold text-sm shadow-lg shadow-orange-500/30 transition-all hover:scale-105"
                     >
                       Explore Work <ExternalLink className="h-4 w-4" />
                     </a>
@@ -313,11 +313,11 @@ const Resources = () => {
           <SectionHeader eyebrow="The Shelf" title="Recommended Reading" icon={BookOpen} />
           <div className="grid md:grid-cols-2 gap-5">
             {books.map((book) => (
-              <div key={book.title} className="group relative rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-xl p-6 hover:border-orange-400/40 hover:bg-white/[0.06] transition-all duration-500 hover:-translate-y-1">
+              <div key={book.title} className="group relative rounded-2xl border border-[#F6F1EA]/10 bg-[#1D1A17] backdrop-blur-xl p-6 hover:border-orange-400/40 hover:bg-white/[0.06] transition-all duration-500 hover:-translate-y-1">
                 <BookOpen className="h-5 w-5 text-orange-300/70 mb-3" />
-                <h3 className="font-serif text-xl text-white font-semibold leading-tight">"{book.title}"</h3>
+                <h3 className="font-serif text-xl text-[#F6F1EA] font-semibold leading-tight">"{book.title}"</h3>
                 <p className="text-sm text-orange-300/80 italic mt-1">by {book.author}</p>
-                <p className="text-sm text-white/65 mt-3 leading-relaxed">{book.description}</p>
+                <p className="text-sm text-[#B8AFA6] mt-3 leading-relaxed">{book.description}</p>
                 <p className="text-xs text-orange-300/70 font-medium mt-3 tracking-wide uppercase">{book.focus}</p>
               </div>
             ))}
@@ -334,13 +334,13 @@ const Resources = () => {
               </div>
               <div className="flex-1">
                 <p className="text-orange-300/80 tracking-[0.3em] text-xs font-light uppercase mb-2">Healing Module</p>
-                <h3 className="font-serif text-2xl md:text-3xl text-white font-bold">Healing Soundscapes</h3>
-                <p className="text-white/70 text-sm md:text-base mt-2 max-w-2xl leading-relaxed">
+                <h3 className="font-serif text-2xl md:text-3xl text-[#F6F1EA] font-bold">Healing Soundscapes</h3>
+                <p className="text-[#B8AFA6] text-sm md:text-base mt-2 max-w-2xl leading-relaxed">
                   Human-recorded 432 Hz, 528 Hz, Solfeggio & Tibetan singing bowl tracks for deep healing and nervous system reset.
                 </p>
               </div>
               <div className="flex-shrink-0">
-                <span className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-orange-500 group-hover:bg-orange-400 text-white font-semibold shadow-lg shadow-orange-500/30 transition-all group-hover:scale-105">
+                <span className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-orange-500 group-hover:bg-orange-400 text-[#F6F1EA] font-semibold shadow-lg shadow-orange-500/30 transition-all group-hover:scale-105">
                   Explore <ExternalLink className="h-4 w-4" />
                 </span>
               </div>
@@ -369,14 +369,14 @@ const Resources = () => {
                   <span className="text-[10px] tracking-[0.35em] uppercase text-orange-200 font-medium">The Torch Circle</span>
                 </div>
 
-                <h2 id="community-heading" className="font-serif text-4xl md:text-5xl text-white font-bold leading-tight tracking-tight">
+                <h2 id="community-heading" className="font-serif text-4xl md:text-5xl text-[#F6F1EA] font-bold leading-tight tracking-tight">
                   No one rises alone.
                 </h2>
                 <div className="mx-auto mt-5 mb-6 h-px w-24 bg-gradient-to-r from-transparent via-orange-400/70 to-transparent" />
-                <p className="font-serif italic text-white/80 text-lg md:text-xl leading-relaxed">
+                <p className="font-serif italic text-[#F6F1EA]/80 text-lg md:text-xl leading-relaxed">
                   We're building a global community of TBI survivors, carers, clinicians and quiet allies — sharing wins, fog days, and the small protocols that actually work.
                 </p>
-                <p className="text-white/60 text-sm md:text-base mt-4 leading-relaxed">
+                <p className="text-[#B8AFA6] text-sm md:text-base mt-4 leading-relaxed">
                   Stand under the torch with us. Read someone's chapter today. Share yours when you're ready. Every voice keeps the flame burning brighter for the next survivor finding this page in the dark.
                 </p>
               </div>
@@ -392,12 +392,12 @@ const Resources = () => {
                 >
                   <div className="absolute -top-12 -right-12 w-32 h-32 bg-orange-500/20 rounded-full blur-2xl pointer-events-none group-hover:bg-orange-500/40 transition-colors duration-700" />
                   <div className="relative">
-                    <div className="w-11 h-11 rounded-xl bg-white/10 border border-orange-400/30 flex items-center justify-center mb-4">
+                    <div className="w-11 h-11 rounded-xl bg-[#24201C] border border-orange-400/30 flex items-center justify-center mb-4">
                       <XIcon className="w-5 h-5 text-orange-300" />
                     </div>
                     <p className="text-[10px] tracking-[0.3em] uppercase text-orange-300/80 font-semibold mb-1.5">Live community</p>
-                    <h3 className="font-serif text-xl text-white font-semibold mb-2">@WhatajourneyTBI on X</h3>
-                    <p className="text-sm text-white/65 leading-relaxed">
+                    <h3 className="font-serif text-xl text-[#F6F1EA] font-semibold mb-2">@WhatajourneyTBI on X</h3>
+                    <p className="text-sm text-[#B8AFA6] leading-relaxed">
                       Daily survivor stories, recovery wins, and the unfiltered reality of TBI — together.
                     </p>
                     <div className="mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-orange-200 group-hover:text-orange-100 tracking-wider uppercase">
@@ -413,12 +413,12 @@ const Resources = () => {
                 >
                   <div className="absolute -top-12 -right-12 w-32 h-32 bg-amber-500/20 rounded-full blur-2xl pointer-events-none group-hover:bg-amber-500/40 transition-colors duration-700" />
                   <div className="relative">
-                    <div className="w-11 h-11 rounded-xl bg-white/10 border border-amber-400/30 flex items-center justify-center mb-4">
+                    <div className="w-11 h-11 rounded-xl bg-[#24201C] border border-amber-400/30 flex items-center justify-center mb-4">
                       <BookOpen className="w-5 h-5 text-amber-300" />
                     </div>
                     <p className="text-[10px] tracking-[0.3em] uppercase text-amber-300/80 font-semibold mb-1.5">Your story</p>
-                    <h3 className="font-serif text-xl text-white font-semibold mb-2">My Phoenix Chapters</h3>
-                    <p className="text-sm text-white/65 leading-relaxed">
+                    <h3 className="font-serif text-xl text-[#F6F1EA] font-semibold mb-2">My Phoenix Chapters</h3>
+                    <p className="text-sm text-[#B8AFA6] leading-relaxed">
                       Write your own chapters of recovery. Read echoes from other survivors walking the same road.
                     </p>
                     <div className="mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-amber-200 group-hover:text-amber-100 tracking-wider uppercase">
@@ -434,12 +434,12 @@ const Resources = () => {
                 >
                   <div className="absolute -top-12 -right-12 w-32 h-32 bg-rose-500/20 rounded-full blur-2xl pointer-events-none group-hover:bg-rose-500/40 transition-colors duration-700" />
                   <div className="relative">
-                    <div className="w-11 h-11 rounded-xl bg-white/10 border border-rose-400/30 flex items-center justify-center mb-4">
+                    <div className="w-11 h-11 rounded-xl bg-[#24201C] border border-rose-400/30 flex items-center justify-center mb-4">
                       <Heart className="w-5 h-5 text-rose-300" />
                     </div>
                     <p className="text-[10px] tracking-[0.3em] uppercase text-rose-300/80 font-semibold mb-1.5">For the people who carry us</p>
-                    <h3 className="font-serif text-xl text-white font-semibold mb-2">The Carer Circle</h3>
-                    <p className="text-sm text-white/65 leading-relaxed">
+                    <h3 className="font-serif text-xl text-[#F6F1EA] font-semibold mb-2">The Carer Circle</h3>
+                    <p className="text-sm text-[#B8AFA6] leading-relaxed">
                       Family, partners and friends — find guidance, peer support, and ways to show up well.
                     </p>
                     <div className="mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-rose-200 group-hover:text-rose-100 tracking-wider uppercase">
@@ -451,7 +451,7 @@ const Resources = () => {
 
               {/* Manifesto strip */}
               <div className="mt-10 max-w-2xl mx-auto text-center">
-                <p className="font-serif italic text-white/55 text-sm leading-relaxed">
+                <p className="font-serif italic text-[#F6F1EA]/55 text-sm leading-relaxed">
                   "The torch was passed to me by survivors who came before. I'm passing it to you. Pass it on."
                 </p>
                 <p className="mt-2 text-[10px] tracking-[0.4em] uppercase text-orange-300/60">— Michael Heron</p>
@@ -464,7 +464,7 @@ const Resources = () => {
         <section className="pb-12">
           <figure className="relative max-w-3xl mx-auto rounded-2xl border border-orange-400/20 bg-gradient-to-br from-orange-500/10 via-amber-500/5 to-transparent backdrop-blur-xl p-8 md:p-12 text-center">
             <p className="text-orange-300/80 tracking-[0.4em] text-xs font-light uppercase mb-4">A Reminder</p>
-            <blockquote className="font-serif text-xl md:text-2xl text-white/90 italic leading-relaxed">
+            <blockquote className="font-serif text-xl md:text-2xl text-[#F6F1EA] italic leading-relaxed">
               Your journey is unique. While these resources offer valuable insight, every TBI recovery is different. What works for one may not work for another — always walk this road alongside your healthcare team.
             </blockquote>
             <figcaption className="mt-6 text-xs tracking-[0.3em] uppercase text-orange-300/70">

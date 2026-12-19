@@ -21,11 +21,11 @@ export const MobileStatsGrid = ({
 }: MobileStatsGridProps) => {
   const getCardClasses = () => {
     const accents: Record<string, string> = {
-      orange: "from-orange-900/50 to-gray-900/50 border-orange-500/30",
+      orange: "from-orange-900/50 to-[#141210]/50 border-orange-500/30",
       cyan: "from-cyan-900/50 to-slate-900/50 border-cyan-500/30",
-      blue: "from-blue-900/50 to-gray-900/50 border-blue-500/30",
-      green: "from-green-900/50 to-gray-900/50 border-green-500/30",
-      purple: "from-purple-900/50 to-gray-900/50 border-purple-500/30",
+      blue: "from-blue-900/50 to-[#141210]/50 border-blue-500/30",
+      green: "from-green-900/50 to-[#141210]/50 border-green-500/30",
+      purple: "from-purple-900/50 to-[#141210]/50 border-purple-500/30",
     };
     return accents[accentColor] || accents.orange;
   };
@@ -46,7 +46,7 @@ export const MobileStatsGrid = ({
           <div className={cn("mx-auto mb-1.5 md:mb-2", stat.iconColor)}>
             {stat.icon}
           </div>
-          <div className="text-xl md:text-2xl font-bold text-white">
+          <div className="text-xl md:text-2xl font-bold text-[#F6F1EA]">
             {stat.value}
           </div>
           <div className="text-[10px] md:text-xs text-gray-300 truncate">

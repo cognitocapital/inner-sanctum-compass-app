@@ -161,18 +161,18 @@ export const AssessmentRunner = ({ instrument, onComplete, onCancel }: Props) =>
 
   return (
     <>
-      <Card className="bg-slate-950 border-slate-700/40">
+      <Card className="bg-[#1D1A17] border-slate-700/40">
         <CardHeader className="space-y-3 pb-4">
           <div className="flex items-center justify-between">
             <Badge variant="outline" className="border-teal-400/40 text-teal-200">
               {instrument.shortName} · v{instrument.version}
             </Badge>
-            <span className="text-white/60 text-xs tabular-nums" aria-live="polite">
+            <span className="text-[#B8AFA6] text-xs tabular-nums" aria-live="polite">
               {index + 1} / {total}
             </span>
           </div>
-          <Progress value={progress} className="h-1.5 bg-white/5" aria-label={`${Math.round(progress)} percent complete`} />
-          <div className="flex items-center gap-2 text-[11px] text-white/50">
+          <Progress value={progress} className="h-1.5 bg-[#1D1A17]" aria-label={`${Math.round(progress)} percent complete`} />
+          <div className="flex items-center gap-2 text-[11px] text-[#877E75]">
             <ShieldCheck className="w-3 h-3" aria-hidden="true" />
             <span>Validated instrument · responses encrypted at rest · save & resume any time</span>
           </div>
@@ -187,9 +187,9 @@ export const AssessmentRunner = ({ instrument, onComplete, onCancel }: Props) =>
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.18 }}
             >
-              <h3 className="text-white text-lg leading-snug font-medium mb-1">{item.prompt}</h3>
+              <h3 className="text-[#F6F1EA] text-lg leading-snug font-medium mb-1">{item.prompt}</h3>
               {item.domain && (
-                <p className="text-white/40 text-xs uppercase tracking-wide mb-4">{item.domain}</p>
+                <p className="text-[#877E75] text-xs uppercase tracking-wide mb-4">{item.domain}</p>
               )}
               <RadioGroup
                 value={responses[index]?.toString() ?? ""}
@@ -206,14 +206,14 @@ export const AssessmentRunner = ({ instrument, onComplete, onCancel }: Props) =>
                       className={`flex items-start gap-3 p-3 min-h-[56px] rounded-lg border cursor-pointer transition-all ${
                         selected
                           ? "bg-teal-500/15 border-teal-400/60 ring-1 ring-teal-400/30"
-                          : "bg-white/[0.03] border-white/10 hover:bg-white/[0.06]"
+                          : "bg-[#1D1A17] border-[#F6F1EA]/10 hover:bg-white/[0.06]"
                       }`}
                     >
                       <RadioGroupItem value={opt.value.toString()} id={id} className="mt-0.5" />
                       <div className="flex-1">
-                        <div className="text-white/90 text-sm leading-snug">{opt.label}</div>
+                        <div className="text-[#F6F1EA] text-sm leading-snug">{opt.label}</div>
                         {opt.description && (
-                          <div className="text-white/45 text-xs mt-0.5">{opt.description}</div>
+                          <div className="text-[#877E75] text-xs mt-0.5">{opt.description}</div>
                         )}
                       </div>
                     </Label>
@@ -227,7 +227,7 @@ export const AssessmentRunner = ({ instrument, onComplete, onCancel }: Props) =>
             <Button
               variant="ghost"
               onClick={() => (index === 0 ? onCancel() : setIndex((i) => i - 1))}
-              className="text-white/60 hover:text-white"
+              className="text-[#B8AFA6] hover:text-[#F6F1EA]"
             >
               <ArrowLeft className="mr-2 h-4 w-4" />
               {index === 0 ? "Cancel" : "Back"}
@@ -264,14 +264,14 @@ export const AssessmentRunner = ({ instrument, onComplete, onCancel }: Props) =>
 const Dialog = ({ open, onClose }: { open: boolean; onClose: () => void }) => {
   if (!open) return null;
   return (
-    <div className="fixed inset-0 z-[80] grid place-items-center bg-slate-950/80 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-label="Brain break">
-      <Card className="bg-slate-900 border-amber-500/30 max-w-md text-center">
+    <div className="fixed inset-0 z-[80] grid place-items-center bg-[#1D1A17]/80 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-label="Brain break">
+      <Card className="bg-[#1D1A17] border-amber-500/30 max-w-md text-center">
         <CardContent className="p-6 space-y-3">
           <div className="mx-auto w-12 h-12 rounded-full bg-amber-500/15 flex items-center justify-center">
             <Coffee className="w-6 h-6 text-amber-300" aria-hidden="true" />
           </div>
-          <h4 className="text-white text-lg font-medium">Brain break</h4>
-          <p className="text-white/65 text-sm">
+          <h4 className="text-[#F6F1EA] text-lg font-medium">Brain break</h4>
+          <p className="text-[#B8AFA6] text-sm">
             You're doing well. Pause for a moment — close your eyes, breathe slowly, then continue when ready.
           </p>
           <Button onClick={onClose} className="w-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold">

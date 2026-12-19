@@ -26,12 +26,12 @@ export const FlameStrength = ({ value, phase, phaseName }: FlameStrengthProps) =
       </motion.div>
       <div className="flex-1 min-w-0">
         <div className="flex items-center justify-between mb-1">
-          <span className="text-xs text-white/60 truncate">
+          <span className="text-xs text-[#B8AFA6] truncate">
             Phase {phase}: {phaseName}
           </span>
           <span className="text-xs text-orange-300 font-medium">{clampedValue}%</span>
         </div>
-        <div className="h-2 rounded-full bg-white/10 overflow-hidden">
+        <div className="h-2 rounded-full bg-[#24201C] overflow-hidden">
           <motion.div
             className="h-full rounded-full"
             style={{

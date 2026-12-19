@@ -97,7 +97,7 @@ const NeuroArsenalGamification = ({ stats, onExportReport, className }: NeuroArs
             <Trophy className="w-4 h-4 text-amber-400" />
             Neuro Arsenal Progress
           </CardTitle>
-          <Badge className="bg-gradient-to-r from-amber-500 to-orange-500 text-white">
+          <Badge className="bg-gradient-to-r from-amber-500 to-orange-500 text-[#F6F1EA]">
             Level {levelData.level}
           </Badge>
         </div>
@@ -141,7 +141,7 @@ const NeuroArsenalGamification = ({ stats, onExportReport, className }: NeuroArs
               <div key={domain} className="p-2 rounded-lg bg-background/50 border border-border/50">
                 <div className="flex items-center gap-1.5 mb-1">
                   <div className={`p-1 rounded ${color}`}>
-                    <Icon className="w-3 h-3 text-white" />
+                    <Icon className="w-3 h-3 text-[#F6F1EA]" />
                   </div>
                   <span className="text-xs capitalize">{domain}</span>
                 </div>

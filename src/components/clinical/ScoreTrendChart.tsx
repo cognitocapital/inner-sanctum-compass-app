@@ -24,7 +24,7 @@ const TONE_FILL: Record<string, string> = {
 export const ScoreTrendChart = ({ instrument, trend, bands }: Props) => {
   if (trend.points.length === 0) {
     return (
-      <div className="text-white/50 text-sm py-8 text-center">
+      <div className="text-[#877E75] text-sm py-8 text-center">
         No history yet — take this assessment again to start a trend.
       </div>
     );

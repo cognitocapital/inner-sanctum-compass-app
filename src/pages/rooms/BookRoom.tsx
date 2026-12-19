@@ -48,13 +48,13 @@ const Row = ({ entry }: { entry: Entry }) => (
 
 const BookRoom = () => {
   return (
-    <div className="min-h-screen bg-canvas text-cream pb-36 px-4 pt-8">
+    <div className="min-h-screen bg-canvas text-cream">
       <SEOHead
         title="Book — What a Journey"
         description="Read or listen to the memoir: prologue, introduction, and chapters 1–21."
         path="/book"
       />
-      <div className="max-w-2xl mx-auto space-y-7">
+      <div className="max-w-3xl mx-auto px-6 lg:px-10 py-8 lg:py-10 space-y-7">
         <header className="space-y-3">
           <h1 className="text-3xl font-serif text-cream flex items-center gap-2">
             <BookOpen size={22} className="text-terracotta-soft" />

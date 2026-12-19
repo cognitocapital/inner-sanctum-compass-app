@@ -301,7 +301,7 @@ export const GlobalAudiobookPlayer = ({
       {/* Chapter List Modal */}
       {showChapterList && (
         <div className="fixed inset-0 z-[60] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-gray-900 rounded-2xl border border-orange-500/30 max-w-md w-full max-h-[70vh] overflow-hidden">
+          <div className="bg-[#141210] rounded-2xl border border-orange-500/30 max-w-md w-full max-h-[70vh] overflow-hidden">
             <div className="p-4 border-b border-orange-500/20 flex items-center justify-between">
               <h3 className="text-lg font-semibold text-orange-100">Chapters</h3>
               <Button
@@ -347,7 +347,7 @@ export const GlobalAudiobookPlayer = ({
 
       {/* Mini Player (Fixed at bottom) */}
       <div className={cn(
-        "fixed bottom-0 left-0 right-0 z-50 bg-gradient-to-t from-gray-950 via-gray-900 to-gray-900/95 border-t border-orange-500/30 backdrop-blur-xl transition-all duration-300",
+        "fixed bottom-0 left-0 right-0 z-50 bg-gradient-to-t from-gray-950 via-[#1D1A17] to-[#141210]/95 border-t border-orange-500/30 backdrop-blur-xl transition-all duration-300",
         isExpanded ? "pb-4" : "pb-2"
       )}>
         {/* Expand Handle */}
@@ -412,7 +412,7 @@ export const GlobalAudiobookPlayer = ({
                 size="icon"
                 onClick={handlePlayPause}
                 disabled={!hasAudio()}
-                className="h-12 w-12 rounded-full bg-orange-500 hover:bg-orange-400 text-white disabled:opacity-30"
+                className="h-12 w-12 rounded-full bg-orange-500 hover:bg-orange-400 text-[#F6F1EA] disabled:opacity-30"
               >
                 {isPlaying ? (
                   <Pause className="h-5 w-5" />

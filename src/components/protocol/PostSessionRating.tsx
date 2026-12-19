@@ -59,17 +59,17 @@ export const PostSessionRating = ({ onComplete, moduleName = "protocol" }: PostS
       <AnimatePresence mode="wait">
         {step === "emoji" && (
           <motion.div key="emoji" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }}>
-            <p className="text-lg font-serif text-white mb-2">How do you feel?</p>
-            <p className="text-sm text-white/40 mb-6">One tap — no overthinking</p>
+            <p className="text-lg font-serif text-[#F6F1EA] mb-2">How do you feel?</p>
+            <p className="text-sm text-[#877E75] mb-6">One tap — no overthinking</p>
             <div className="flex justify-center gap-3">
               {EMOJI_OPTIONS.map((opt) => (
                 <button
                   key={opt.value}
                   onClick={() => handleEmojiSelect(opt.value)}
-                  className="flex flex-col items-center gap-1 p-3 rounded-xl hover:bg-white/10 transition-all duration-200 active:scale-95"
+                  className="flex flex-col items-center gap-1 p-3 rounded-xl hover:bg-[#24201C] transition-all duration-200 active:scale-95"
                 >
                   <span className="text-3xl">{opt.emoji}</span>
-                  <span className="text-[10px] text-white/30">{opt.label}</span>
+                  <span className="text-[10px] text-[#F6F1EA]/30">{opt.label}</span>
                 </button>
               ))}
             </div>
@@ -78,8 +78,8 @@ export const PostSessionRating = ({ onComplete, moduleName = "protocol" }: PostS
 
         {step === "clarity" && (
           <motion.div key="clarity" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }}>
-            <p className="text-lg font-serif text-white mb-2">How clear is your mind?</p>
-            <p className="text-sm text-white/40 mb-6">This helps calibrate tomorrow's session</p>
+            <p className="text-lg font-serif text-[#F6F1EA] mb-2">How clear is your mind?</p>
+            <p className="text-sm text-[#877E75] mb-6">This helps calibrate tomorrow's session</p>
             <div className="flex justify-center gap-2">
               {[1, 2, 3, 4, 5].map((v) => (
                 <button
@@ -95,15 +95,15 @@ export const PostSessionRating = ({ onComplete, moduleName = "protocol" }: PostS
                 </button>
               ))}
             </div>
-            <p className="text-[10px] text-white/20 mt-2">1 = total fog · 5 = crystal clear</p>
+            <p className="text-[10px] text-[#F6F1EA]/20 mt-2">1 = total fog · 5 = crystal clear</p>
           </motion.div>
         )}
 
         {step === "done" && (
           <motion.div key="done" initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }}>
             <span className="text-5xl block mb-3">🔥</span>
-            <p className="text-lg font-serif text-white">Protocol complete</p>
-            <p className="text-sm text-white/40">Your phoenix grows stronger</p>
+            <p className="text-lg font-serif text-[#F6F1EA]">Protocol complete</p>
+            <p className="text-sm text-[#877E75]">Your phoenix grows stronger</p>
           </motion.div>
         )}
       </AnimatePresence>

@@ -86,7 +86,7 @@ export const AudioPlayer = ({ text, apiKey, voiceId = "Aria" }: AudioPlayerProps
       <Button
         onClick={handlePlayPause}
         disabled={isLoading}
-        className="bg-orange-500 hover:bg-orange-600 text-white"
+        className="bg-orange-500 hover:bg-orange-600 text-[#F6F1EA]"
         size="sm"
       >
         {isLoading ? (
@@ -98,7 +98,7 @@ export const AudioPlayer = ({ text, apiKey, voiceId = "Aria" }: AudioPlayerProps
         )}
       </Button>
       
-      <span className="text-sm text-gray-600 flex-1">
+      <span className="text-sm text-[#B8AFA6] flex-1">
         {isLoading ? "Generating audio..." : "Listen to this chapter"}
       </span>
       

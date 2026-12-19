@@ -229,7 +229,7 @@ export const AnimatedNeuralBrain = ({
         <motion.div
           initial={{ opacity: 0, y: 5 }}
           animate={{ opacity: 1, y: 0 }}
-          className="absolute bottom-0 left-1/2 -translate-x-1/2 bg-gray-900/95 border border-orange-600/50 rounded-lg px-3 py-2 text-xs max-w-[200px] text-center"
+          className="absolute bottom-0 left-1/2 -translate-x-1/2 bg-[#141210]/95 border border-orange-600/50 rounded-lg px-3 py-2 text-xs max-w-[200px] text-center"
         >
           <div className="font-semibold text-orange-200">
             {brainRegions.find(r => r.id === hoveredRegion)?.name}

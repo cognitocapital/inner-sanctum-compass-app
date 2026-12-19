@@ -13,7 +13,7 @@ import ChapterEndNav from "@/components/book/ChapterEndNav";
 const Chapter1 = () => {
   useEffect(() => { window.scrollTo(0, 0); }, []);
   return (
-    <div className="min-h-screen bg-[#0a0a0f] text-white relative overflow-hidden">
+    <div className="min-h-screen bg-[#141210] text-[#F6F1EA] relative overflow-hidden">
       <PageAudioPlayer audioSrc={["/audio/chapter1.mp3"]} />
       <ChapterNavArrows currentPath="/chapter-1" />
       <SEOHead title="Chapter 1: Australia Day - What a Journey" description="The story begins on Australia Day in Michael Heron's TBI recovery memoir." path="/chapter-1" />
@@ -27,7 +27,7 @@ const Chapter1 = () => {
         quote={<>&ldquo;This is what life&rsquo;s all about.&rdquo; — A fleeting thought, before the blackness.</>}
       >
         <div className="absolute top-4 left-4 md:top-6 md:left-6 z-30">
-          <Button asChild variant="ghost" className="text-white/80 hover:text-white hover:bg-white/10 backdrop-blur-sm rounded-full">
+          <Button asChild variant="ghost" className="text-[#F6F1EA]/80 hover:text-[#F6F1EA] hover:bg-[#24201C] backdrop-blur-sm rounded-full">
             <Link to="/">
               <ArrowLeft className="mr-2 h-4 w-4" />
               Home
@@ -59,15 +59,15 @@ const Chapter1 = () => {
         <div className="absolute bottom-32 right-1/2 w-0.5 h-6 bg-gradient-to-t from-orange-500/50 to-transparent animate-[float_3s_ease-in-out_infinite_4.5s] opacity-25"></div>
       </div>
       
-      <div className="relative z-10 max-w-4xl mx-auto animate-fade-in px-4 py-12 md:py-20">
+      <div className="relative z-10 max-w-2xl mx-auto animate-fade-in px-4 py-12 md:py-20">
         {/* Glassmorphic editorial card */}
-        <article className="relative rounded-3xl border border-white/10 bg-white/[0.03] backdrop-blur-xl shadow-[0_0_60px_rgba(245,158,11,0.08)] p-8 md:p-14 overflow-hidden">
+        <article className="relative rounded-3xl border border-[#F6F1EA]/10 bg-[#1D1A17] backdrop-blur-xl shadow-[0_0_60px_rgba(245,158,11,0.08)] p-8 md:p-14 overflow-hidden">
           <div className="absolute -top-32 -left-32 w-96 h-96 rounded-full bg-amber-500/10 blur-3xl pointer-events-none" />
           <div className="absolute -bottom-32 -right-32 w-96 h-96 rounded-full bg-orange-600/10 blur-3xl pointer-events-none" />
 
           <div className="relative">
-            <p className="text-amber-300/70 text-xs tracking-[0.4em] uppercase mb-4 text-center">Chapter One</p>
-            <h2 className="text-3xl md:text-5xl font-serif font-bold text-center text-white mb-3">
+            <p className="text-[#D97742] text-xs tracking-[0.4em] uppercase mb-4 text-center">Chapter One</p>
+            <h2 className="text-3xl md:text-5xl font-serif font-bold text-center text-[#F6F1EA] mb-3">
               Australia Day
             </h2>
             <div className="flex items-center justify-center gap-3 mb-12">
@@ -76,8 +76,8 @@ const Chapter1 = () => {
               <div className="h-px w-8 bg-amber-400/40" />
             </div>
 
-            <div className="prose prose-invert prose-lg max-w-none prose-p:text-white/80 prose-p:leading-[1.85] prose-p:font-light">
-              <p className="first-letter:text-6xl first-letter:font-serif first-letter:font-bold first-letter:text-amber-400 first-letter:float-left first-letter:mr-3 first-letter:leading-[0.9] first-letter:mt-1">
+            <div className="prose prose-invert prose-lg max-w-none prose-p:text-[#F6F1EA]/80 prose-p:leading-[1.85] prose-p:font-light">
+              <p className="first-letter:text-6xl first-letter:font-serif first-letter:font-bold first-letter:text-[#D97742] first-letter:float-left first-letter:mr-3 first-letter:leading-[0.9] first-letter:mt-1">
               Australia Day dawned bright and clear; the sun was already warm on my skin. We were at a mate's country property in the Sunshine Coast Hinterland. It was shaping up to be a very memorable day, regardless of the events that were about to unfold. The weather was glorious, a gentle breeze rustling the leaves of the gum trees, good food, a carefree day where everyone could do what they wanted—whether it be swimming in the pool, swinging and jumping into the dam, or taking the kids down to feed the animals. They have chickens, turkeys, ducks, geese, pigeons, and cows—Betty is our favourite. Whenever we go up to their place, the kids absolutely love their time at the farm, as we all do.
             </p>
 
@@ -85,8 +85,8 @@ const Chapter1 = () => {
               A few of us were keen to try out the BMX jump into the dam—nothing serious, just a bit of fun. We were all just enjoying each other's company, soaking up the sunshine and the laid-back Aussie vibes. I remember thinking to myself, "This is what life's all about." A fleeting thought, perhaps, but one that, in hindsight, feels oddly significant. I had no idea that this would be my last moment of bliss before my world turned upside down.
             </p>
 
-            <blockquote className="not-prose my-10 border-l-2 border-amber-400/60 pl-6 py-2">
-              <p className="text-xl md:text-2xl font-serif italic text-amber-100/90 leading-relaxed">
+            <blockquote className="not-prose my-10 border-l-2 border-[#D97742]/50 pl-6 py-2">
+              <p className="text-xl md:text-2xl font-serif italic text-[#F6F1EA] leading-relaxed">
                 "And then… nothing but blackness and a void for possibly hours."
               </p>
             </blockquote>

@@ -174,12 +174,12 @@ export const ClinicalAssessments = ({ onComplete, className }: ClinicalAssessmen
             </div>
             <h3 className="font-semibold">{info.title}</h3>
           </div>
-          <Badge className="bg-white/5 text-white/50 border border-white/10">
+          <Badge className="bg-[#1D1A17] text-[#877E75] border border-[#F6F1EA]/10">
             {currentQuestion + 1} / {info.questions.length}
           </Badge>
         </div>
         
-        <Progress value={progress} className="h-1 bg-white/5" />
+        <Progress value={progress} className="h-1 bg-[#1D1A17]" />
 
         <AnimatePresence mode="wait">
           <motion.div
@@ -189,7 +189,7 @@ export const ClinicalAssessments = ({ onComplete, className }: ClinicalAssessmen
             exit={{ opacity: 0, x: -20 }}
             className="space-y-6"
           >
-            <p className="text-white/90 text-lg leading-relaxed">
+            <p className="text-[#F6F1EA] text-lg leading-relaxed">
               {info.questions[currentQuestion]}
             </p>
 
@@ -198,7 +198,7 @@ export const ClinicalAssessments = ({ onComplete, className }: ClinicalAssessmen
                 <button
                   key={idx}
                   onClick={() => handleAnswer(idx)}
-                  className="w-full flex items-center gap-4 p-4 rounded-xl academy-neomorphic text-left text-white/70 hover:text-amber-200 hover:border-amber-500/20 transition-all min-h-[56px]"
+                  className="w-full flex items-center gap-4 p-4 rounded-xl academy-neomorphic text-left text-[#B8AFA6] hover:text-amber-200 hover:border-amber-500/20 transition-all min-h-[56px]"
                 >
                   <span className="w-8 h-8 rounded-lg bg-amber-500/10 flex items-center justify-center text-sm text-amber-400 shrink-0">
                     {idx}
@@ -213,7 +213,7 @@ export const ClinicalAssessments = ({ onComplete, className }: ClinicalAssessmen
         <Button
           onClick={() => setCurrentAssessment(null)}
           variant="ghost"
-          className="text-white/30 hover:text-amber-300"
+          className="text-[#F6F1EA]/30 hover:text-amber-300"
         >
           <RotateCcw className="h-4 w-4 mr-2" />
           Return to Overview
@@ -232,7 +232,7 @@ export const ClinicalAssessments = ({ onComplete, className }: ClinicalAssessmen
           </div>
           <h3 className="font-semibold text-amber-200">Clinical Assessments</h3>
         </div>
-        <p className="text-white/35 text-sm ml-12">
+        <p className="text-[#F6F1EA]/35 text-sm ml-12">
           2025 validated screens: PHQ-9, GAD-7, MoCA 8.1, ABS. INCOG Level A.
         </p>
       </div>
@@ -263,8 +263,8 @@ export const ClinicalAssessments = ({ onComplete, className }: ClinicalAssessmen
                     <Icon className={cn("h-5 w-5", info.color)} />
                   </div>
                   <div>
-                    <div className="font-medium text-white/80">{info.title}</div>
-                    <div className="text-xs text-white/30">{info.questions.length} questions</div>
+                    <div className="font-medium text-[#F6F1EA]/80">{info.title}</div>
+                    <div className="text-xs text-[#F6F1EA]/30">{info.questions.length} questions</div>
                   </div>
                 </div>
 
@@ -272,7 +272,7 @@ export const ClinicalAssessments = ({ onComplete, className }: ClinicalAssessmen
                   <div className="flex items-center gap-3">
                     <div className="text-right">
                       <div className={cn("font-bold", severity?.color)}>{score}</div>
-                      <div className="text-xs text-white/30">{severity?.label}</div>
+                      <div className="text-xs text-[#F6F1EA]/30">{severity?.label}</div>
                     </div>
                     <CheckCircle className="h-5 w-5 text-emerald-400" />
                   </div>
@@ -305,7 +305,7 @@ export const ClinicalAssessments = ({ onComplete, className }: ClinicalAssessmen
             <CheckCircle className="h-4 w-4 mr-2" />
             Complete Assessment Battery
           </Button>
-          <p className="text-center text-white/25 text-sm italic">
+          <p className="text-center text-[#F6F1EA]/25 text-sm italic">
             Ch6 "observer" — watching your patterns reveals the path
           </p>
         </motion.div>

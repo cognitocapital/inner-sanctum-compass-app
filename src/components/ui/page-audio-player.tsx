@@ -176,7 +176,7 @@ const PageAudioPlayer = ({ audioSrc, isVideo = false, autoAdvance = true }: Page
           <div className="relative w-full max-w-3xl mx-4" onClick={(e) => e.stopPropagation()}>
             <button
               onClick={closeVideo}
-              className="absolute -top-10 right-0 text-white/80 hover:text-white transition-colors"
+              className="absolute -top-10 right-0 text-[#F6F1EA]/80 hover:text-[#F6F1EA] transition-colors"
               aria-label="Close video"
             >
               <X className="w-6 h-6" />

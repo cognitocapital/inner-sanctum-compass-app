@@ -60,7 +60,7 @@ export const PersonalizedHeader = ({ userName }: PersonalizedHeaderProps) => {
     <header className="mb-12 animate-phoenix-rise">
       {/* Back navigation */}
       <div className="absolute top-8 left-8">
-        <Button asChild variant="ghost" className="text-white/70 hover:text-white hover:bg-white/10 transition-all">
+        <Button asChild variant="ghost" className="text-[#B8AFA6] hover:text-[#F6F1EA] hover:bg-[#24201C] transition-all">
           <Link to="/">
             <ArrowLeft className="mr-2 h-4 w-4" />
             Home
@@ -83,7 +83,7 @@ export const PersonalizedHeader = ({ userName }: PersonalizedHeaderProps) => {
               }}
             />
             {/* Level badge */}
-            <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-gradient-to-r from-orange-500 to-red-500 text-white text-xs font-bold shadow-lg">
+            <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-gradient-to-r from-orange-500 to-red-500 text-[#F6F1EA] text-xs font-bold shadow-lg">
               Lvl {level}
             </div>
           </div>
@@ -91,10 +91,10 @@ export const PersonalizedHeader = ({ userName }: PersonalizedHeaderProps) => {
 
         {/* Greeting & Stats */}
         <div className="flex-1 text-center lg:text-left">
-          <h1 className="text-3xl md:text-4xl font-serif font-bold text-white mb-1">
+          <h1 className="text-3xl md:text-4xl font-serif font-bold text-[#F6F1EA] mb-1">
             {getGreeting()}, <span className="text-flame-gradient">{displayName}</span>!
           </h1>
-          <p className="text-white/60 mb-4">
+          <p className="text-[#B8AFA6] mb-4">
             Day {getDayOnJourney()} on your Yellow Brick Road
           </p>
 
@@ -103,9 +103,9 @@ export const PersonalizedHeader = ({ userName }: PersonalizedHeaderProps) => {
             <div className="max-w-md mx-auto lg:mx-0 mb-4">
               <div className="flex items-center justify-between text-sm mb-1">
                 <span className="text-orange-400 font-medium">{levelName}</span>
-                <span className="text-white/50">{currentLevelXp} / {xpForNextLevel} XP</span>
+                <span className="text-[#877E75]">{currentLevelXp} / {xpForNextLevel} XP</span>
               </div>
-              <Progress value={xpProgress} className="h-2 bg-white/10" />
+              <Progress value={xpProgress} className="h-2 bg-[#24201C]" />
             </div>
           )}
 
@@ -116,8 +116,8 @@ export const PersonalizedHeader = ({ userName }: PersonalizedHeaderProps) => {
                 <Flame className="w-4 h-4 text-orange-400" />
               </div>
               <div>
-                <div className="text-lg font-bold text-white">{level}</div>
-                <div className="text-xs text-white/50">Level</div>
+                <div className="text-lg font-bold text-[#F6F1EA]">{level}</div>
+                <div className="text-xs text-[#877E75]">Level</div>
               </div>
             </div>
             
@@ -128,8 +128,8 @@ export const PersonalizedHeader = ({ userName }: PersonalizedHeaderProps) => {
                 <Zap className="w-4 h-4 text-purple-400" />
               </div>
               <div>
-                <div className="text-lg font-bold text-white">{totalXp}</div>
-                <div className="text-xs text-white/50">Total XP</div>
+                <div className="text-lg font-bold text-[#F6F1EA]">{totalXp}</div>
+                <div className="text-xs text-[#877E75]">Total XP</div>
               </div>
             </div>
             
@@ -140,8 +140,8 @@ export const PersonalizedHeader = ({ userName }: PersonalizedHeaderProps) => {
                 <Trophy className="w-4 h-4 text-emerald-400" />
               </div>
               <div>
-                <div className="text-lg font-bold text-white">{(progress?.achievements as string[])?.length || 0}</div>
-                <div className="text-xs text-white/50">Achievements</div>
+                <div className="text-lg font-bold text-[#F6F1EA]">{(progress?.achievements as string[])?.length || 0}</div>
+                <div className="text-xs text-[#877E75]">Achievements</div>
               </div>
             </div>
           </div>

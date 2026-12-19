@@ -52,10 +52,10 @@ export const WeekComplete = ({ currentWeek, totalWeeks, onAdvance }: WeekComplet
             transition={{ duration: 2, repeat: Infinity }}
             className="w-24 h-24 mx-auto mb-6 rounded-full bg-gradient-to-br from-orange-500 to-red-500 flex items-center justify-center shadow-2xl shadow-orange-500/50"
           >
-            <Star className="w-12 h-12 text-white" />
+            <Star className="w-12 h-12 text-[#F6F1EA]" />
           </motion.div>
 
-          <h2 className="text-3xl font-serif text-white mb-3">
+          <h2 className="text-3xl font-serif text-[#F6F1EA] mb-3">
             Protocol Complete
           </h2>
           <p className="text-orange-200/80 mb-6 max-w-md mx-auto">
@@ -64,7 +64,7 @@ export const WeekComplete = ({ currentWeek, totalWeeks, onAdvance }: WeekComplet
           </p>
 
           <Button
-            className="bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-400 hover:to-red-400 text-white px-8"
+            className="bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-400 hover:to-red-400 text-[#F6F1EA] px-8"
           >
             View Your Transformation
           </Button>
@@ -85,21 +85,21 @@ export const WeekComplete = ({ currentWeek, totalWeeks, onAdvance }: WeekComplet
       <div className="relative p-6 sm:p-8">
         <div className="flex items-start gap-4">
           <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-green-500 to-teal-500 flex items-center justify-center shadow-lg shadow-green-500/30">
-            <Flame className="w-7 h-7 text-white" />
+            <Flame className="w-7 h-7 text-[#F6F1EA]" />
           </div>
 
           <div className="flex-1">
-            <h3 className="text-xl font-semibold text-white mb-2">
+            <h3 className="text-xl font-semibold text-[#F6F1EA] mb-2">
               Week {currentWeek} Complete! 🎉
             </h3>
-            <p className="text-white/70 mb-4">
+            <p className="text-[#B8AFA6] mb-4">
               You've completed all practices for this week. Ready for the next chapter?
             </p>
 
             {nextWeekData && (
-              <div className="p-4 rounded-xl bg-white/5 border border-white/10 mb-4">
-                <p className="text-sm text-white/60 mb-1">Coming up next:</p>
-                <p className="text-lg font-medium text-white">
+              <div className="p-4 rounded-xl bg-[#1D1A17] border border-[#F6F1EA]/10 mb-4">
+                <p className="text-sm text-[#B8AFA6] mb-1">Coming up next:</p>
+                <p className="text-lg font-medium text-[#F6F1EA]">
                   Week {currentWeek + 1}: "{nextWeekData.chapter}"
                 </p>
                 <p className="text-sm text-orange-400">{nextWeekData.theme}</p>
@@ -108,7 +108,7 @@ export const WeekComplete = ({ currentWeek, totalWeeks, onAdvance }: WeekComplet
 
             <Button
               onClick={onAdvance}
-              className="bg-gradient-to-r from-green-500 to-teal-500 hover:from-green-400 hover:to-teal-400 text-white shadow-lg shadow-green-500/20"
+              className="bg-gradient-to-r from-green-500 to-teal-500 hover:from-green-400 hover:to-teal-400 text-[#F6F1EA] shadow-lg shadow-green-500/20"
             >
               <span>Unlock Week {currentWeek + 1}</span>
               <ArrowRight className="w-4 h-4 ml-2" />

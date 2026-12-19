@@ -7,7 +7,7 @@ export const DashboardHeader = () => {
     <header className="text-center mb-16 animate-phoenix-rise">
       {/* Back navigation */}
       <div className="absolute top-8 left-8">
-        <Button asChild variant="ghost" className="text-white/70 hover:text-white hover:bg-white/10 transition-all">
+        <Button asChild variant="ghost" className="text-[#B8AFA6] hover:text-[#F6F1EA] hover:bg-[#24201C] transition-all">
           <Link to="/">
             <ArrowLeft className="mr-2 h-4 w-4" />
             Home
@@ -48,17 +48,17 @@ export const DashboardHeader = () => {
       
       {/* Title with dramatic styling */}
       <div className="relative">
-        <h1 className="text-5xl md:text-7xl font-serif font-bold text-white mb-3 tracking-tight">
+        <h1 className="text-5xl md:text-7xl font-serif font-bold text-[#F6F1EA] mb-3 tracking-tight">
           <span className="text-flame-gradient">Yellow Brick Road</span>
         </h1>
-        <div className="flex items-center justify-center gap-3 text-white/60">
+        <div className="flex items-center justify-center gap-3 text-[#B8AFA6]">
           <div className="h-px w-12 bg-gradient-to-r from-transparent to-orange-500/50" />
           <Compass className="h-4 w-4 text-orange-400" />
           <div className="h-px w-12 bg-gradient-to-l from-transparent to-orange-500/50" />
         </div>
       </div>
       
-      <p className="text-lg md:text-xl text-white/70 mt-6 max-w-2xl mx-auto leading-relaxed font-light">
+      <p className="text-lg md:text-xl text-[#B8AFA6] mt-6 max-w-2xl mx-auto leading-relaxed font-light">
         Your personalized pathway to recovery — evidence-based rehabilitation tools 
         designed to help you <span className="text-orange-400 font-medium">rise from the ashes</span>
       </p>
@@ -67,17 +67,17 @@ export const DashboardHeader = () => {
       <div className="flex items-center justify-center gap-8 mt-8">
         <div className="text-center">
           <div className="text-2xl font-bold text-orange-400">7</div>
-          <div className="text-xs text-white/50 uppercase tracking-wider">Modules</div>
+          <div className="text-xs text-[#877E75] uppercase tracking-wider">Modules</div>
         </div>
         <div className="w-px h-8 bg-white/20" />
         <div className="text-center">
-          <div className="text-2xl font-bold text-emerald-400">INCOG 2.0</div>
-          <div className="text-xs text-white/50 uppercase tracking-wider">Aligned</div>
+          <div className="text-2xl font-bold text-emerald-400">rehab practice</div>
+          <div className="text-xs text-[#877E75] uppercase tracking-wider">Aligned</div>
         </div>
         <div className="w-px h-8 bg-white/20" />
         <div className="text-center">
           <div className="text-2xl font-bold text-cyan-400">∞</div>
-          <div className="text-xs text-white/50 uppercase tracking-wider">Possibilities</div>
+          <div className="text-xs text-[#877E75] uppercase tracking-wider">Possibilities</div>
         </div>
       </div>
     </header>

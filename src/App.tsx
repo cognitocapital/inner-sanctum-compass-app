@@ -9,7 +9,7 @@ import { AuthProvider } from "@/contexts/AuthContext";
 import { ProtectedRoute } from "@/components/auth/ProtectedRoute";
 import { SoundscapeProvider } from "@/contexts/SoundscapeContext";
 import { GlobalSoundscapePlayer } from "@/components/ui/global-soundscape-player";
-import { PrimaryNav } from "./components/navigation/PrimaryNav";
+import { AppShell } from "./components/layout/AppShell";
 
 const Index = lazy(() => import("./pages/Index"));
 const Auth = lazy(() => import("./pages/Auth"));
@@ -120,6 +120,7 @@ const AppContent = () => {
       <Toaster />
       <Sonner />
       <BrowserRouter>
+        <AppShell>
         <Suspense fallback={<RouteFallback />}>
           <Routes>
             {/* Public routes - accessible without auth */}
@@ -268,7 +269,7 @@ const AppContent = () => {
           </Routes>
         </Suspense>
         <GlobalSoundscapePlayer />
-        <PrimaryNav />
+        </AppShell>
       </BrowserRouter>
 
       {/* Global Audiobook Player — loaded only when opened */}

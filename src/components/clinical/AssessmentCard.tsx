@@ -35,32 +35,32 @@ export const AssessmentCard = ({ instrument, history, onStart, onView }: Props) 
       : "ok";
 
   const DirIcon = trend.direction === "improving" ? TrendingDown : trend.direction === "worsening" ? TrendingUp : Minus;
-  const dirColor = trend.direction === "improving" ? "text-emerald-300" : trend.direction === "worsening" ? "text-rose-300" : "text-white/45";
+  const dirColor = trend.direction === "improving" ? "text-emerald-300" : trend.direction === "worsening" ? "text-rose-300" : "text-[#877E75]";
 
   return (
-    <Card className="bg-slate-900/60 border-slate-700/40 hover:border-teal-400/40 transition-colors">
+    <Card className="bg-[#1D1A17] border-slate-700/40 hover:border-teal-400/40 transition-colors">
       <CardContent className="p-5 space-y-4">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
             <div className="flex items-center gap-2">
-              <h3 className="text-white font-semibold text-base">{instrument.shortName}</h3>
-              <Badge variant="outline" className="border-white/15 text-white/55 text-[10px] px-1.5 py-0">
+              <h3 className="text-[#F6F1EA] font-semibold text-base">{instrument.shortName}</h3>
+              <Badge variant="outline" className="border-[#F6F1EA]/12 text-[#F6F1EA]/55 text-[10px] px-1.5 py-0">
                 v{instrument.version}
               </Badge>
             </div>
-            <p className="text-white/55 text-xs mt-1 line-clamp-2">{instrument.name}</p>
+            <p className="text-[#F6F1EA]/55 text-xs mt-1 line-clamp-2">{instrument.name}</p>
           </div>
           {latest ? (
             <div className="text-right shrink-0">
-              <div className="text-2xl font-bold text-white tabular-nums">
-                {latest.score}<span className="text-white/40 text-sm">/{instrument.maxScore}</span>
+              <div className="text-2xl font-bold text-[#F6F1EA] tabular-nums">
+                {latest.score}<span className="text-[#877E75] text-sm">/{instrument.maxScore}</span>
               </div>
               <Badge variant="outline" className={`mt-1 text-[10px] ${TONE_BADGE[tone]}`}>
                 {latest.severity}
               </Badge>
             </div>
           ) : (
-            <Badge variant="outline" className="border-white/15 text-white/55 text-[10px]">No data</Badge>
+            <Badge variant="outline" className="border-[#F6F1EA]/12 text-[#F6F1EA]/55 text-[10px]">No data</Badge>
           )}
         </div>
 
@@ -75,17 +75,17 @@ export const AssessmentCard = ({ instrument, history, onStart, onView }: Props) 
                 MCID crossed
               </Badge>
             )}
-            <span className="text-white/35">· {history.length} assessments</span>
+            <span className="text-[#F6F1EA]/35">· {history.length} assessments</span>
           </div>
         )}
 
-        <div className="flex items-center justify-between gap-2 text-[11px] text-white/45">
+        <div className="flex items-center justify-between gap-2 text-[11px] text-[#877E75]">
           <span>~{instrument.estimatedMinutes} min · {instrument.items.length} items</span>
         </div>
 
         <div className="flex gap-2">
           {history.length > 0 && (
-            <Button variant="outline" onClick={onView} className="flex-1 border-white/15 text-white/75 hover:bg-white/5">
+            <Button variant="outline" onClick={onView} className="flex-1 border-[#F6F1EA]/12 text-[#B8AFA6] hover:bg-[#1D1A17]">
               History
             </Button>
           )}

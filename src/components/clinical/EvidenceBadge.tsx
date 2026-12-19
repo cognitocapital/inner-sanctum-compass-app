@@ -25,19 +25,19 @@ const evidenceConfig: Record<EvidenceLevel, {
   tooltip: string;
 }> = {
   A: {
-    label: 'INCOG 2.0 Level A',
+    label: 'Supported practice',
     color: 'border-green-500 text-green-500 bg-green-500/10',
     icon: CheckCircle2,
     tooltip: 'Strong evidence from RCTs and meta-analyses supporting efficacy in TBI rehabilitation',
   },
   B: {
-    label: 'INCOG 2.0 Level B',
+    label: 'Supported practice',
     color: 'border-yellow-500 text-yellow-500 bg-yellow-500/10',
     icon: Brain,
     tooltip: 'Moderate evidence from cohort studies and clinical consensus for TBI rehabilitation',
   },
   C: {
-    label: 'INCOG 2.0 Level C',
+    label: 'Supported practice',
     color: 'border-orange-500 text-orange-500 bg-orange-500/10',
     icon: Info,
     tooltip: 'Expert opinion and clinical practice recommendations for TBI rehabilitation',
@@ -46,7 +46,7 @@ const evidenceConfig: Record<EvidenceLevel, {
     label: 'Research-Backed',
     color: 'border-blue-500 text-blue-500 bg-blue-500/10',
     icon: Brain,
-    tooltip: 'Supported by peer-reviewed research, though not specifically validated in INCOG 2.0 TBI guidelines',
+    tooltip: 'Supported by peer-reviewed research, though not specifically validated in rehab practice TBI guidelines',
   },
   emerging: {
     label: 'Emerging Evidence',

@@ -1,561 +1,333 @@
-import { useState, useEffect, useRef, useCallback } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { motion, AnimatePresence } from "framer-motion";
+import { ArrowLeft, Pause, Play, RotateCcw, Settings, Volume2, VolumeX } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { ArrowLeft, Play, Pause, RotateCcw, Volume2, VolumeX, Flame, Trophy, Timer, TrendingUp, Wind, Heart, Sparkles, Zap, Settings } from "lucide-react";
+import { Card, CardContent } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
-import RetentionBreathing from "@/components/breathing/RetentionBreathing";
-import EvidenceBadge from "@/components/clinical/EvidenceBadge";
-import { MobileBottomNav, MobilePageContainer } from "@/components/ui/mobile-nav";
-import { MobileFullScreenModal } from "@/components/ui/mobile-modal";
-import { MobileStatsGrid } from "@/components/ui/mobile-stats-grid";
-import { BreathingSphere3D } from "@/components/ui/breathing-sphere-3d";
-import { HRVVisualizer } from "@/components/ui/hrv-visualizer";
-import { FatigueQuiz, QuizResults } from "@/components/breathing/FatigueQuiz";
-import { PhoenixLevelBadge, usePhoenixGamification } from "@/components/ui/phoenix-gamification";
-import { cn } from "@/lib/utils";
-import { Badge } from "@/components/ui/badge";
 import { ShareMomentButton } from "@/components/share/ShareMomentButton";
+import SEOHead from "@/components/seo/SEOHead";
+import { PageFrame } from "@/components/layout/PageFrame";
+import { cn } from "@/lib/utils";
 
-// 120 Manuscript Quanta - Extended Ch3 & Prologue integration
-const quantaPrompts = {
-  inhale: [
-    "Rising from the ashes, embrace new breath...",
-    "Each inhale brings transformation...",
-    "The phoenix knows: breathing is the first step to rising.",
-    "Ch3: 'Sitting with uncomfortable feelings...' — breathe through it.",
-    "Prologue: 'The roadmap to recovery begins here.'",
-    "Draw in the power of renewal...",
-  ],
-  hold: [
-    "In stillness, find your power...",
-    "Sitting with uncomfortable feelings builds strength.",
-    "The pause between breaths holds infinite potential.",
-    "Ch3: 'The emotional rollercoaster was relentless...' — hold steady.",
-    "In the pause, healing happens.",
-    "This moment of stillness rewires your brain.",
-  ],
-  exhale: [
-    "Release what no longer serves you...",
-    "Letting go creates space for growth...",
-    "With each exhale, the old self transforms.",
-    "Ch3: 'Tears of gratitude...' — release with grace.",
-    "Exhale the weight of yesterday.",
-    "The phoenix releases ash to rise again.",
-  ],
-  pause: [
-    "In the quiet, healing happens...",
-    "Rest is not weakness—it's preparation for flight.",
-    "The phoenix rests before rising again.",
-    "Prologue: 'Tools for the journey...' — you're building them now.",
-    "This pause is neuroplasticity in action.",
-    "Quiet moments rebuild neural pathways.",
-  ],
+type Phase = "inhale" | "hold" | "exhale" | "pause";
+
+type Pattern = {
+  name: string;
+  description: string;
+  cycles: number;
+  pattern: { inhale: number; hold: number; exhale: number; pause: number };
 };
 
-const defaultPatterns = [
-  { name: "Calm", cycles: 5, description: "2-3 min", pattern: { inhale: 4, hold: 4, exhale: 8, pause: 2 }, xp: 25, color: "cyan" },
-  { name: "Balance", cycles: 10, description: "5 min", pattern: { inhale: 4, hold: 4, exhale: 6, pause: 2 }, xp: 50, color: "orange" },
-  { name: "4-7-8", cycles: 8, description: "Focus", pattern: { inhale: 4, hold: 7, exhale: 8, pause: 0 }, xp: 75, color: "purple" },
-  { name: "Wim Hof", cycles: 3, description: "Power", pattern: { inhale: 2, hold: 0, exhale: 2, pause: 0 }, xp: 60, color: "red" },
+const PATTERNS: Pattern[] = [
+  { name: "Calm", description: "2–3 min gentle exhale", cycles: 6, pattern: { inhale: 4, hold: 0, exhale: 6, pause: 0 } },
+  { name: "Balance", description: "5 min coherent breathing", cycles: 10, pattern: { inhale: 5, hold: 0, exhale: 5, pause: 0 } },
+  { name: "4-7-8", description: "Settle and wind down", cycles: 4, pattern: { inhale: 4, hold: 7, exhale: 8, pause: 0 } },
+  { name: "Box", description: "4-4-4-4 steady focus", cycles: 6, pattern: { inhale: 4, hold: 4, exhale: 4, pause: 4 } },
 ];
 
-const BreathingExercise = () => {
-  const [activeTab, setActiveTab] = useState("basic");
-  const [isActive, setIsActive] = useState(false);
-  const [phase, setPhase] = useState<'inhale' | 'hold' | 'exhale' | 'pause'>('inhale');
-  const [cycleCount, setCycleCount] = useState(0);
-  const [timeLeft, setTimeLeft] = useState(4);
-  const [selectedPattern, setSelectedPattern] = useState(defaultPatterns[1]);
-  const [customPattern, setCustomPattern] = useState<typeof defaultPatterns[0] | null>(null);
-  const [voiceEnabled, setVoiceEnabled] = useState(false);
-  const [hapticEnabled, setHapticEnabled] = useState(true);
-  const [totalSessions, setTotalSessions] = useState(0);
-  const [personalBest, setPersonalBest] = useState(0);
-  const [showRetentionModal, setShowRetentionModal] = useState(false);
-  const [showQuiz, setShowQuiz] = useState(false);
-  const [currentQuanta, setCurrentQuanta] = useState("");
-  const [hrvLevel, setHrvLevel] = useState(40);
-  const [coherenceScore, setCoherenceScore] = useState(30);
-  const [breathsPerMinute, setBreathsPerMinute] = useState(6);
-  
-  const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
-  const { toast } = useToast();
-  const { state: gamification, addXp, unlockAchievement } = usePhoenixGamification();
+const PHASES: Phase[] = ["inhale", "hold", "exhale", "pause"];
 
-  // Load saved data
+const PHASE_COPY: Record<Phase, string> = {
+  inhale: "Breathe in",
+  hold: "Hold gently",
+  exhale: "Breathe out",
+  pause: "Rest",
+};
+
+const BreathingExercise = () => {
+  const { toast } = useToast();
+  const [selected, setSelected] = useState<Pattern>(PATTERNS[0]);
+  const [custom, setCustom] = useState<Pattern | null>(null);
+  const [showCustomise, setShowCustomise] = useState(false);
+  const [customInhale, setCustomInhale] = useState(4);
+  const [customExhale, setCustomExhale] = useState(6);
+  const [isActive, setIsActive] = useState(false);
+  const [phase, setPhase] = useState<Phase>("inhale");
+  const [cycleCount, setCycleCount] = useState(0);
+  const [timeLeft, setTimeLeft] = useState(PATTERNS[0].pattern.inhale);
+  const [voiceEnabled, setVoiceEnabled] = useState(false);
+  const [sessions, setSessions] = useState(0);
+  const [minutes, setMinutes] = useState(0);
+  const startedAt = useRef<number | null>(null);
+
+  const current = custom || selected;
+
   useEffect(() => {
-    const savedSessions = localStorage.getItem('breathingSessions');
-    const savedBest = localStorage.getItem('breathingBest');
-    
-    if (savedSessions) setTotalSessions(parseInt(savedSessions));
-    if (savedBest) setPersonalBest(parseInt(savedBest));
-    
-    setCurrentQuanta(quantaPrompts.inhale[Math.floor(Math.random() * quantaPrompts.inhale.length)]);
+    const savedSessions = localStorage.getItem("breathingSessions");
+    const savedMinutes = localStorage.getItem("breathingMinutes");
+    if (savedSessions) setSessions(parseInt(savedSessions, 10) || 0);
+    if (savedMinutes) setMinutes(parseInt(savedMinutes, 10) || 0);
   }, []);
 
-  // Update quanta when phase changes
-  useEffect(() => {
-    const prompts = quantaPrompts[phase];
-    setCurrentQuanta(prompts[Math.floor(Math.random() * prompts.length)]);
-    
-    // Trigger haptic feedback on phase change
-    if (hapticEnabled && 'vibrate' in navigator) {
-      navigator.vibrate(phase === 'inhale' || phase === 'exhale' ? 50 : 25);
-    }
-  }, [phase, hapticEnabled]);
-
   const speak = useCallback((text: string) => {
-    if (voiceEnabled && 'speechSynthesis' in window) {
+    if (voiceEnabled && "speechSynthesis" in window) {
       const utterance = new SpeechSynthesisUtterance(text);
-      utterance.rate = 0.8;
-      utterance.pitch = 0.9;
+      utterance.rate = 0.85;
       speechSynthesis.speak(utterance);
     }
   }, [voiceEnabled]);
 
-  // Main breathing timer
-  useEffect(() => {
-    const currentPattern = customPattern || selectedPattern;
-    
-    if (isActive && timeLeft > 0) {
-      intervalRef.current = setTimeout(() => setTimeLeft(timeLeft - 1), 1000);
-    } else if (isActive && timeLeft === 0) {
-      const phases: Array<'inhale' | 'hold' | 'exhale' | 'pause'> = ['inhale', 'hold', 'exhale', 'pause'];
-      const currentIndex = phases.indexOf(phase);
-      let nextPhase = phases[(currentIndex + 1) % phases.length];
-      
-      // Skip phases with 0 duration
-      while (currentPattern.pattern[nextPhase] === 0) {
-        nextPhase = phases[(phases.indexOf(nextPhase) + 1) % phases.length];
-      }
-      
-      if (nextPhase === 'inhale') {
-        setCycleCount(prev => prev + 1);
-        
-        // Improve HRV and coherence with each cycle
-        setHrvLevel(prev => Math.min(95, prev + 2 + Math.random() * 3));
-        setCoherenceScore(prev => Math.min(90, prev + 3 + Math.random() * 2));
-        
-        if (cycleCount + 1 >= currentPattern.cycles) {
-          completeSession();
-          return;
-        }
-      }
-      
-      speak(phase === 'inhale' ? 'Breathe in' : phase === 'exhale' ? 'Breathe out' : phase === 'hold' ? 'Hold' : 'Rest');
-      setPhase(nextPhase);
-      setTimeLeft(currentPattern.pattern[nextPhase]);
+  const nextPhase = useCallback((from: Phase, pattern: Pattern["pattern"]): Phase => {
+    let index = PHASES.indexOf(from);
+    for (let i = 0; i < PHASES.length; i += 1) {
+      index = (index + 1) % PHASES.length;
+      const candidate = PHASES[index];
+      if (pattern[candidate] > 0) return candidate;
     }
+    return "inhale";
+  }, []);
 
-    return () => {
-      if (intervalRef.current) clearTimeout(intervalRef.current);
-    };
-  }, [isActive, timeLeft, phase, cycleCount, selectedPattern, customPattern, speak]);
-
-  // Calculate breaths per minute
-  useEffect(() => {
-    const currentPattern = customPattern || selectedPattern;
-    const totalSeconds = 
-      currentPattern.pattern.inhale + 
-      currentPattern.pattern.hold + 
-      currentPattern.pattern.exhale + 
-      currentPattern.pattern.pause;
-    setBreathsPerMinute(Math.round(60 / totalSeconds));
-  }, [selectedPattern, customPattern]);
-
-  const completeSession = () => {
+  const completeSession = useCallback(() => {
     setIsActive(false);
-    const currentPattern = customPattern || selectedPattern;
-    const newSessions = totalSessions + 1;
-    
-    setTotalSessions(newSessions);
-    
-    // Add XP based on pattern
-    addXp(currentPattern.xp, `Completed ${currentPattern.name} breathing`);
-    
-    // Check achievements
-    if (newSessions === 1) {
-      unlockAchievement({
-        id: 'first_breath',
-        name: 'First Breath',
-        description: 'Complete your first breathing session',
-        icon: 'flame',
-        xpReward: 50,
-        category: 'breath',
-      });
-    }
-    
-    if (newSessions >= 7) {
-      unlockAchievement({
-        id: 'breath_streak_7',
-        name: 'Vagal Master',
-        description: 'Complete 7 breathing sessions',
-        icon: 'trophy',
-        xpReward: 200,
-        category: 'breath',
-      });
+    const elapsedMs = startedAt.current ? Date.now() - startedAt.current : 0;
+    const addedMinutes = Math.max(1, Math.round(elapsedMs / 60000));
+    const nextSessions = sessions + 1;
+    const nextMinutes = minutes + addedMinutes;
+    setSessions(nextSessions);
+    setMinutes(nextMinutes);
+    localStorage.setItem("breathingSessions", String(nextSessions));
+    localStorage.setItem("breathingMinutes", String(nextMinutes));
+    startedAt.current = null;
+    toast({ title: "Session complete", description: "A few quiet minutes. That is enough." });
+  }, [minutes, sessions, toast]);
+
+  useEffect(() => {
+    if (!isActive) return;
+    if (timeLeft > 0) {
+      const timer = setTimeout(() => setTimeLeft((value) => value - 1), 1000);
+      return () => clearTimeout(timer);
     }
 
-    if (hrvLevel >= 80) {
-      unlockAchievement({
-        id: 'hrv_master',
-        name: 'Heart Coherence',
-        description: 'Achieve 80%+ HRV during a session',
-        icon: 'heart',
-        xpReward: 150,
-        category: 'breath',
-      });
+    const upcoming = nextPhase(phase, current.pattern);
+    if (upcoming === "inhale") {
+      const nextCycle = cycleCount + 1;
+      setCycleCount(nextCycle);
+      if (nextCycle >= current.cycles) {
+        completeSession();
+        return;
+      }
     }
-    
-    if (currentPattern.cycles > personalBest) {
-      setPersonalBest(currentPattern.cycles);
-      localStorage.setItem('breathingBest', currentPattern.cycles.toString());
-      toast({ title: "New Phoenix Record! 🔥", description: `${currentPattern.cycles} cycles completed!` });
-    } else {
-      toast({ title: "Session Complete! 🔥", description: `HRV improved to ${Math.round(hrvLevel)}%` });
-    }
-    
-    localStorage.setItem('breathingSessions', newSessions.toString());
-  };
+    speak(PHASE_COPY[upcoming]);
+    setPhase(upcoming);
+    setTimeLeft(current.pattern[upcoming]);
+  }, [completeSession, current, cycleCount, isActive, nextPhase, phase, speak, timeLeft]);
 
-  const startPause = () => setIsActive(!isActive);
-  
   const reset = () => {
     setIsActive(false);
-    setPhase('inhale');
+    setPhase("inhale");
     setCycleCount(0);
-    const currentPattern = customPattern || selectedPattern;
-    setTimeLeft(currentPattern.pattern.inhale);
-    setHrvLevel(40);
-    setCoherenceScore(30);
+    setTimeLeft(current.pattern.inhale);
+    startedAt.current = null;
   };
 
-  const startSession = (pattern: typeof defaultPatterns[0]) => {
-    setSelectedPattern(pattern);
-    setCustomPattern(null);
-    reset();
+  const choosePattern = (pattern: Pattern) => {
+    setSelected(pattern);
+    setCustom(null);
+    setIsActive(false);
+    setPhase("inhale");
+    setCycleCount(0);
     setTimeLeft(pattern.pattern.inhale);
-    speak("Beginning your phoenix breathing session.");
+    startedAt.current = null;
   };
 
-  const handleQuizComplete = (results: QuizResults) => {
-    setShowQuiz(false);
-    
-    const adaptivePattern = {
-      name: results.recommendedPattern.name,
-      cycles: 10,
-      description: 'Personalized',
-      pattern: {
-        inhale: results.recommendedPattern.inhale,
-        hold: results.recommendedPattern.hold,
-        exhale: results.recommendedPattern.exhale,
-        pause: results.recommendedPattern.pause,
-      },
-      xp: 100, // Bonus XP for personalized
-      color: 'amber',
+  const applyCustomise = () => {
+    const inhale = Math.min(8, Math.max(3, customInhale));
+    const exhale = Math.min(10, Math.max(4, customExhale));
+    const pattern: Pattern = {
+      name: "Custom",
+      description: "Your gentle pace",
+      cycles: 6,
+      pattern: { inhale, hold: 0, exhale, pause: 0 },
     };
-    
-    setCustomPattern(adaptivePattern);
-    setTimeLeft(adaptivePattern.pattern.inhale);
-    
-    toast({
-      title: `${results.recommendedPattern.name} Ready`,
-      description: results.quantaMessage,
-    });
+    setCustom(pattern);
+    setShowCustomise(false);
+    setIsActive(false);
+    setPhase("inhale");
+    setCycleCount(0);
+    setTimeLeft(inhale);
   };
 
-  const navItems = [
-    { id: "basic", label: "Breathe", icon: <Wind className="h-5 w-5" /> },
-    { id: "retention", label: "Retention", icon: <Flame className="h-5 w-5" /> },
-  ];
+  const startPause = () => {
+    if (!isActive && !startedAt.current) startedAt.current = Date.now();
+    setIsActive((value) => !value);
+    if (!isActive) speak(PHASE_COPY[phase]);
+  };
 
-  const currentPattern = customPattern || selectedPattern;
+  const scale = useMemo(() => {
+    if (!isActive) return 1;
+    if (phase === "inhale") return 1.18;
+    if (phase === "exhale") return 0.86;
+    return 1.04;
+  }, [isActive, phase]);
 
   return (
-    <MobilePageContainer className="bg-gradient-to-b from-slate-900 via-slate-900 to-orange-950 text-white relative overflow-hidden">
-      {/* Animated background */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        <motion.div
-          className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[500px] h-[500px] rounded-full opacity-20"
-          style={{
-            background: 'radial-gradient(circle, rgba(249,115,22,0.3) 0%, transparent 70%)',
-          }}
-          animate={{
-            scale: isActive ? [1, 1.2, 1] : 1,
-          }}
-          transition={{
-            duration: currentPattern.pattern.inhale + currentPattern.pattern.exhale,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-        />
-      </div>
-
-      <div className="relative z-10">
-        {/* Header */}
-        <div className="px-4 pt-4 pb-2">
-          <div className="flex items-center justify-between mb-3">
-            <Link to="/today">
-              <Button variant="ghost" size="sm" className="text-orange-400 hover:text-orange-300 p-2">
-                <ArrowLeft className="w-5 h-5" />
-              </Button>
-            </Link>
-            <PhoenixLevelBadge 
-              level={gamification.level} 
-              xp={gamification.xp} 
-              xpToNextLevel={gamification.xpToNextLevel}
-              size="sm"
-            />
-          </div>
-          
-          <motion.div 
-            className="text-center mb-3"
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-          >
-            <div className="flex items-center justify-center gap-2 mb-1">
-              <Flame className="h-7 w-7 text-orange-500" />
-              <h1 className="text-2xl font-serif font-bold text-orange-100">Phoenix Breath</h1>
-            </div>
-            <p className="text-xs text-orange-300/70">Neuroplastic breathwork with HRV biofeedback</p>
-            <div className="mt-2 flex justify-center">
-              <ShareMomentButton toolId="breathing" label="Share this practice" />
-            </div>
-            <div className="mt-2">
-              <EvidenceBadge
-                level="A"
-                domain="INCOG 2.0 HRV"
-                description="Level A evidence for vagal tone and autonomic regulation"
-                pubmedId="37138494"
-              />
-            </div>
-          </motion.div>
-        </div>
-
-        {/* Stats */}
-        <div className="px-4 mb-3">
-          <MobileStatsGrid
-            accentColor="orange"
-            stats={[
-              { icon: <Flame className="h-5 w-5" />, value: totalSessions, label: "Sessions completed", iconColor: "text-red-400" },
-              { icon: <Timer className="h-5 w-5" />, value: personalBest, label: "Best", iconColor: "text-orange-400" },
-              { icon: <Heart className="h-5 w-5" />, value: `${Math.round(hrvLevel)}%`, label: "HRV", iconColor: "text-pink-400" },
-            ]}
-          />
-        </div>
-
-        {/* Main Content */}
-        <div className="px-4 pb-24">
-          <AnimatePresence mode="wait">
-            {showQuiz ? (
-              <motion.div
-                key="quiz"
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.95 }}
-              >
-                <FatigueQuiz onComplete={handleQuizComplete} />
-                <Button
-                  variant="ghost"
-                  className="w-full mt-3 text-orange-300"
-                  onClick={() => setShowQuiz(false)}
-                >
-                  Skip personalization
-                </Button>
-              </motion.div>
-            ) : activeTab === "basic" ? (
-              <motion.div
-                key="breathing"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                className="space-y-4"
-              >
-                {/* Pattern Selection */}
-                {!isActive && cycleCount === 0 && (
-                  <div className="space-y-3">
-                    <div className="flex items-center justify-between">
-                      <span className="text-sm text-orange-200">Select Pattern</span>
-                      <Button
-                        variant="outline"
-                        size="sm"
-                        className="border-orange-500/30 text-orange-300 text-xs"
-                        onClick={() => setShowQuiz(true)}
-                      >
-                        <Settings className="w-3 h-3 mr-1" />
-                        Personalize
-                      </Button>
-                    </div>
-                    
-                    <div className="grid grid-cols-2 gap-2">
-                      {defaultPatterns.map((pattern) => (
-                        <motion.div
-                          key={pattern.name}
-                          whileHover={{ scale: 1.02 }}
-                          whileTap={{ scale: 0.98 }}
-                        >
-                          <Card 
-                            className={cn(
-                              "cursor-pointer border-orange-500/20 bg-slate-900/80 transition-all",
-                              selectedPattern.name === pattern.name && !customPattern && "ring-2 ring-orange-500"
-                            )}
-                            onClick={() => startSession(pattern)}
-                          >
-                            <CardContent className="p-3 text-center">
-                              <div className="text-base font-semibold text-orange-100">{pattern.name}</div>
-                              <div className="text-xs text-orange-300/60">{pattern.description}</div>
-                              <Badge variant="secondary" className="mt-1.5 text-xs">
-                                +{pattern.xp} XP
-                              </Badge>
-                            </CardContent>
-                          </Card>
-                        </motion.div>
-                      ))}
-                    </div>
-                    
-                    {customPattern && (
-                      <Card className="border-amber-500/40 bg-amber-900/20">
-                        <CardContent className="p-3 flex items-center justify-between">
-                          <div className="flex items-center gap-2">
-                            <Sparkles className="w-4 h-4 text-amber-400" />
-                            <span className="text-sm text-amber-200">Personalized: {customPattern.name}</span>
-                          </div>
-                          <Badge className="bg-amber-500/20 text-amber-300">+100 XP</Badge>
-                        </CardContent>
-                      </Card>
-                    )}
-                  </div>
-                )}
-
-                {/* 3D Breathing Sphere */}
-                <Card className="bg-slate-900/60 border-orange-500/20 overflow-hidden">
-                  <CardHeader className="pb-2 flex flex-row items-center justify-between">
-                    <div>
-                      <CardTitle className="text-base text-orange-100">
-                        Cycle {cycleCount + 1} / {currentPattern.cycles}
-                      </CardTitle>
-                      <p className="text-xs text-orange-300/60">{currentPattern.name}</p>
-                    </div>
-                    <div className="flex gap-1">
-                      <Button 
-                        variant="ghost" 
-                        size="icon" 
-                        onClick={() => setVoiceEnabled(!voiceEnabled)} 
-                        className={cn("text-orange-300", voiceEnabled && "bg-orange-500/20")}
-                      >
-                        {voiceEnabled ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
-                      </Button>
-                    </div>
-                  </CardHeader>
-                  
-                  <CardContent className="space-y-4">
-                    {/* 3D Sphere */}
-                    <div className="flex items-center justify-center py-4">
-                      <div className="relative">
-                        <BreathingSphere3D 
-                          phase={phase} 
-                          isActive={isActive}
-                          hrvLevel={hrvLevel}
-                          showHrvRings
-                        />
-                        
-                        {/* Timer Overlay */}
-                        <div className="absolute inset-0 flex items-center justify-center">
-                          <motion.div 
-                            className="text-center"
-                            animate={{ scale: isActive ? [1, 1.05, 1] : 1 }}
-                            transition={{ duration: 1, repeat: Infinity }}
-                          >
-                            <div className="text-5xl font-bold text-white drop-shadow-lg">{timeLeft}</div>
-                            <div className="text-sm uppercase tracking-widest text-white/80">{phase}</div>
-                          </motion.div>
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Manuscript Quanta */}
-                    <motion.div 
-                      key={currentQuanta}
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      className="text-center py-2 px-4 bg-white/5 rounded-xl"
-                    >
-                      <Sparkles className="h-4 w-4 mx-auto mb-1 text-amber-400" />
-                      <p className="text-sm text-orange-200/90 italic">{currentQuanta}</p>
-                    </motion.div>
-
-                    {/* HRV Visualizer */}
-                    <HRVVisualizer
-                      hrvValue={hrvLevel}
-                      isActive={isActive}
-                      breathsPerMinute={breathsPerMinute}
-                      coherenceScore={coherenceScore}
-                      size="sm"
-                    />
-
-                    {/* Controls */}
-                    <div className="flex justify-center gap-3">
-                      <Button 
-                        onClick={startPause} 
-                        size="lg" 
-                        className="flex-1 max-w-[160px] bg-gradient-to-r from-orange-600 to-red-600 hover:from-orange-500 hover:to-red-500 shadow-lg shadow-orange-500/25"
-                      >
-                        {isActive ? <Pause className="mr-2 h-5 w-5" /> : <Play className="mr-2 h-5 w-5" />}
-                        {isActive ? 'Pause' : cycleCount === 0 ? 'Begin' : 'Resume'}
-                      </Button>
-                      <Button onClick={reset} variant="outline" size="lg" className="border-orange-500/50 text-orange-300">
-                        <RotateCcw className="h-5 w-5" />
-                      </Button>
-                    </div>
-                  </CardContent>
-                </Card>
-
-                {/* Pattern Info */}
-                <div className="text-center text-xs text-orange-300/50 space-y-1">
-                  <p>Pattern: {currentPattern.pattern.inhale}-{currentPattern.pattern.hold}-{currentPattern.pattern.exhale}-{currentPattern.pattern.pause}</p>
-                  <p>~{breathsPerMinute} breaths/min • Activates vagal tone • Supports neuroplasticity</p>
-                </div>
-              </motion.div>
-            ) : (
-              <motion.div
-                key="retention"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-              >
-                <RetentionBreathing />
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </div>
-      </div>
-
-      {/* Mobile Navigation */}
-      <MobileBottomNav
-        items={navItems}
-        activeId={activeTab}
-        onSelect={(id) => {
-          if (id === "retention") {
-            setShowRetentionModal(true);
-          } else {
-            setActiveTab(id);
-          }
-        }}
-        accentColor="orange"
+    <div className="min-h-screen bg-[#141210] text-[#F6F1EA]">
+      <SEOHead
+        title="Phoenix Breath — What a Journey"
+        description="Calm, TBI-safe breathing: gentle exhale, coherent breathing, 4-7-8, and box breathing."
+        path="/breathing"
       />
-
-      {/* Retention Modal */}
-      <MobileFullScreenModal
-        isOpen={showRetentionModal}
-        onClose={() => setShowRetentionModal(false)}
-        title="Retention Mastery"
-        accentColor="orange"
-      >
-        <div className="p-4">
-          <RetentionBreathing />
+      <PageFrame className="pb-8">
+        <div className="flex items-center justify-between mb-6">
+          <Button asChild variant="ghost" className="text-[#B8AFA6] hover:text-[#F6F1EA] hover:bg-[#24201C] px-2">
+            <Link to="/practice">
+              <ArrowLeft className="w-4 h-4 mr-2" />
+              Practice
+            </Link>
+          </Button>
+          <ShareMomentButton toolId="breathing" label="Share this practice" />
         </div>
-      </MobileFullScreenModal>
-    </MobilePageContainer>
+
+        <header className="space-y-2 mb-8">
+          <p className="text-xs tracking-[0.18em] uppercase text-[#D97742]">Practice</p>
+          <h1 className="font-serif text-4xl text-[#F6F1EA]">Phoenix Breath</h1>
+          <p className="text-[#B8AFA6] leading-relaxed">
+            Slow, gentle breathing. No breath-holding contests. Stop if you feel dizzy.
+          </p>
+        </header>
+
+        <div className="grid grid-cols-2 gap-3 mb-8">
+          <Card className="bg-[#1D1A17] border-[#F6F1EA]/10">
+            <CardContent className="p-4">
+              <p className="text-2xl font-serif text-[#F6F1EA]">{sessions}</p>
+              <p className="text-sm text-[#877E75]">Sessions completed</p>
+            </CardContent>
+          </Card>
+          <Card className="bg-[#1D1A17] border-[#F6F1EA]/10">
+            <CardContent className="p-4">
+              <p className="text-2xl font-serif text-[#F6F1EA]">{minutes}</p>
+              <p className="text-sm text-[#877E75]">Minutes practised</p>
+            </CardContent>
+          </Card>
+        </div>
+
+        {!isActive && cycleCount === 0 && (
+          <section className="space-y-3 mb-8">
+            <div className="flex items-center justify-between">
+              <h2 className="text-sm uppercase tracking-[0.16em] text-[#877E75]">Choose a pattern</h2>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => setShowCustomise((value) => !value)}
+                className="bg-[#24201C] border-[#F6F1EA]/12 text-[#F6F1EA] hover:bg-[#2C2722]"
+              >
+                <Settings className="w-3.5 h-3.5 mr-1.5" />
+                Customise
+              </Button>
+            </div>
+
+            {showCustomise && (
+              <Card className="bg-[#1D1A17] border-[#F6F1EA]/10">
+                <CardContent className="p-4 space-y-4">
+                  <p className="text-sm text-[#B8AFA6]">Set a gentle pace. Longer exhales are usually kinder.</p>
+                  <label className="block text-sm text-[#F6F1EA]">
+                    Inhale {customInhale}s
+                    <input
+                      type="range"
+                      min={3}
+                      max={8}
+                      value={customInhale}
+                      onChange={(event) => setCustomInhale(Number(event.target.value))}
+                      className="w-full mt-2 accent-[#D97742]"
+                    />
+                  </label>
+                  <label className="block text-sm text-[#F6F1EA]">
+                    Exhale {customExhale}s
+                    <input
+                      type="range"
+                      min={4}
+                      max={10}
+                      value={customExhale}
+                      onChange={(event) => setCustomExhale(Number(event.target.value))}
+                      className="w-full mt-2 accent-[#7FA88C]"
+                    />
+                  </label>
+                  <Button onClick={applyCustomise} className="bg-[#D97742] hover:bg-[#E48957] text-[#1A1410]">
+                    Use this pace
+                  </Button>
+                </CardContent>
+              </Card>
+            )}
+
+            <div className="grid sm:grid-cols-2 gap-3">
+              {PATTERNS.map((pattern) => (
+                <button
+                  key={pattern.name}
+                  type="button"
+                  onClick={() => choosePattern(pattern)}
+                  className={cn(
+                    "text-left rounded-2xl border p-4 min-h-[88px] transition-colors",
+                    selected.name === pattern.name && !custom
+                      ? "bg-[#D97742]/12 border-[#D97742]/40"
+                      : "bg-[#1D1A17] border-[#F6F1EA]/10 hover:bg-[#24201C]",
+                  )}
+                >
+                  <div className="font-serif text-xl text-[#F6F1EA]">{pattern.name}</div>
+                  <div className="text-sm text-[#B8AFA6] mt-1">{pattern.description}</div>
+                </button>
+              ))}
+            </div>
+          </section>
+        )}
+
+        <Card className="bg-[#1D1A17] border-[#F6F1EA]/10">
+          <CardContent className="p-6 space-y-6">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="font-serif text-xl text-[#F6F1EA]">{current.name}</p>
+                <p className="text-sm text-[#877E75]">
+                  Cycle {Math.min(cycleCount + 1, current.cycles)} of {current.cycles}
+                </p>
+              </div>
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={() => setVoiceEnabled((value) => !value)}
+                className="text-[#B8AFA6] hover:text-[#F6F1EA] hover:bg-[#24201C]"
+                aria-label={voiceEnabled ? "Turn voice off" : "Turn voice on"}
+              >
+                {voiceEnabled ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
+              </Button>
+            </div>
+
+            <div className="flex items-center justify-center py-6">
+              <div
+                className="relative flex h-56 w-56 items-center justify-center rounded-full border border-[#F6F1EA]/10"
+                style={{
+                  background: "radial-gradient(circle at 50% 38%, rgba(217,119,66,0.22), rgba(127,168,140,0.10) 55%, rgba(29,26,23,0.2) 75%)",
+                  transform: `scale(${scale})`,
+                  transition: "transform 1.2s ease-in-out",
+                }}
+              >
+                <div className="text-center">
+                  <div className="font-serif text-5xl text-[#F6F1EA]">{timeLeft}</div>
+                  <div className="mt-2 text-sm tracking-[0.16em] uppercase text-[#B8AFA6]">{PHASE_COPY[phase]}</div>
+                </div>
+              </div>
+            </div>
+
+            <div className="flex justify-center gap-3">
+              <Button
+                onClick={startPause}
+                size="lg"
+                className="flex-1 max-w-[180px] bg-[#D97742] hover:bg-[#E48957] text-[#1A1410] font-semibold"
+              >
+                {isActive ? <Pause className="mr-2 h-5 w-5" /> : <Play className="mr-2 h-5 w-5" />}
+                {isActive ? "Pause" : cycleCount === 0 ? "Begin" : "Resume"}
+              </Button>
+              <Button
+                onClick={reset}
+                variant="outline"
+                size="lg"
+                className="bg-[#24201C] border-[#F6F1EA]/12 text-[#F6F1EA] hover:bg-[#2C2722]"
+              >
+                <RotateCcw className="h-5 w-5" />
+              </Button>
+            </div>
+          </CardContent>
+        </Card>
+      </PageFrame>
+    </div>
   );
 };
 

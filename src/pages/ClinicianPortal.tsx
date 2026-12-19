@@ -117,7 +117,7 @@ export default function ClinicianPortal() {
   const verified = verification?.status === "verified" && isClinician;
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-background to-background/80">
+    <div className="min-h-screen bg-[#141210]">
       <Helmet>
         <title>Clinician Portal | What a Journey</title>
         <meta name="description" content="Clinician portal for What a Journey: linked patients, alerts, and assessment trends." />

@@ -72,10 +72,10 @@ export function RemindersPanel({
     <div className="space-y-3">
       {dueCard && !hideBanner && (
         <div
-          className="rounded-2xl border border-orange-400/25 bg-gray-900 p-4 space-y-3"
+          className="rounded-2xl border border-orange-400/25 bg-[#141210] p-4 space-y-3"
           data-testid="due-reminder-banner"
         >
-          <p className="text-[15px] leading-relaxed text-white/90">{dueCard.copy}</p>
+          <p className="text-[15px] leading-relaxed text-[#F6F1EA]">{dueCard.copy}</p>
           <div className="grid gap-2">
             {followUp ? (
               <button
@@ -98,14 +98,14 @@ export function RemindersPanel({
               <button
                 onClick={onNotToday}
                 disabled={busy}
-                className="min-h-[56px] rounded-xl border border-white/10 bg-white/[0.05] text-base"
+                className="min-h-[56px] rounded-xl border border-[#F6F1EA]/10 bg-white/[0.05] text-base"
               >
                 Not today
               </button>
               <button
                 onClick={onTurnOffAll}
                 disabled={busy}
-                className="min-h-[56px] rounded-xl border border-white/10 bg-white/[0.05] text-base"
+                className="min-h-[56px] rounded-xl border border-[#F6F1EA]/10 bg-white/[0.05] text-base"
               >
                 Turn off
               </button>
@@ -114,7 +114,7 @@ export function RemindersPanel({
               <button
                 onClick={onDropFollowUp}
                 disabled={busy}
-                className="min-h-[52px] rounded-xl border border-white/10 bg-white/[0.05] text-sm"
+                className="min-h-[52px] rounded-xl border border-[#F6F1EA]/10 bg-white/[0.05] text-sm"
               >
                 Drop it
               </button>
@@ -126,7 +126,7 @@ export function RemindersPanel({
       {!open && (
         <button
           onClick={onOpen}
-          className="w-full min-h-[56px] rounded-xl border border-white/10 bg-white/[0.05] text-base text-white/80"
+          className="w-full min-h-[56px] rounded-xl border border-[#F6F1EA]/10 bg-white/[0.05] text-base text-[#F6F1EA]/80"
           data-testid="open-reminders"
         >
           Reminders
@@ -134,21 +134,21 @@ export function RemindersPanel({
       )}
 
       {open && typeof document !== "undefined" && createPortal(
-        <div className="fixed inset-0 z-50 bg-gray-950 text-white px-4 py-6 overflow-y-auto">
+        <div className="fixed inset-0 z-50 bg-[#141210] text-[#F6F1EA] px-4 py-6 overflow-y-auto">
         <div
-          className="max-w-lg mx-auto rounded-2xl border border-white/10 bg-gray-950 p-4 space-y-4"
+          className="max-w-lg mx-auto rounded-2xl border border-[#F6F1EA]/10 bg-[#141210] p-4 space-y-4"
           data-testid="reminders-panel"
         >
           <div className="flex items-center justify-between gap-2">
             <h3 className="text-lg font-serif">Reminders</h3>
             <button
               onClick={onClose}
-              className="min-h-[52px] min-w-[72px] rounded-xl border border-white/10 bg-white/[0.05] px-3 text-sm"
+              className="min-h-[52px] min-w-[72px] rounded-xl border border-[#F6F1EA]/10 bg-white/[0.05] px-3 text-sm"
             >
               Close
             </button>
           </div>
-          <p className="text-sm text-white/55">Off until you turn them on. No streaks. Skip any day.</p>
+          <p className="text-sm text-[#F6F1EA]/55">Off until you turn them on. No streaks. Skip any day.</p>
 
           <ToggleRow
             label="Daily check-in"
@@ -169,7 +169,7 @@ export function RemindersPanel({
                   className={`min-h-[52px] rounded-xl border px-4 text-left text-sm ${
                     sessionType === item.id
                       ? "border-orange-400/40 bg-orange-500/15"
-                      : "border-white/10 bg-white/[0.05]"
+                      : "border-[#F6F1EA]/10 bg-white/[0.05]"
                   }`}
                 >
                   {item.title}
@@ -184,7 +184,7 @@ export function RemindersPanel({
           />
 
           <div className="space-y-2">
-            <p className="text-sm text-white/70">Time</p>
+            <p className="text-sm text-[#B8AFA6]">Time</p>
             <div className="grid grid-cols-3 gap-2">
               {PRESET_TIMES.map((preset) => (
                 <button
@@ -193,34 +193,34 @@ export function RemindersPanel({
                   className={`min-h-[56px] rounded-xl border text-sm ${
                     time === preset.time
                       ? "border-orange-400/40 bg-orange-500/15"
-                      : "border-white/10 bg-white/[0.05]"
+                      : "border-[#F6F1EA]/10 bg-white/[0.05]"
                   }`}
                 >
                   <div>{preset.label}</div>
-                  <div className="text-xs text-white/50">{preset.time}</div>
+                  <div className="text-xs text-[#877E75]">{preset.time}</div>
                 </button>
               ))}
             </div>
-            <label className="block text-sm text-white/60">
+            <label className="block text-sm text-[#B8AFA6]">
               Other time
               <input
                 type="time"
                 value={time}
                 onChange={(event) => onCustomTime(event.target.value)}
-                className="mt-1 w-full min-h-[52px] bg-white/[0.04] border border-white/10 rounded-xl px-3 py-3 text-base"
+                className="mt-1 w-full min-h-[52px] bg-[#24201C] border border-[#F6F1EA]/10 rounded-xl px-3 py-3 text-base"
               />
             </label>
           </div>
 
           <div className="space-y-2">
-            <p className="text-sm text-white/70">Where to nudge</p>
+            <p className="text-sm text-[#B8AFA6]">Where to nudge</p>
             <div className="grid grid-cols-2 gap-2">
               <button
                 onClick={() => onChannel("in_app")}
                 className={`min-h-[52px] rounded-xl border text-sm ${
                   channel === "in_app"
                     ? "border-orange-400/40 bg-orange-500/15"
-                    : "border-white/10 bg-white/[0.05]"
+                    : "border-[#F6F1EA]/10 bg-white/[0.05]"
                 }`}
               >
                 In the app
@@ -230,7 +230,7 @@ export function RemindersPanel({
                 className={`min-h-[52px] rounded-xl border text-sm ${
                   channel === "email"
                     ? "border-orange-400/40 bg-orange-500/15"
-                    : "border-white/10 bg-white/[0.05]"
+                    : "border-[#F6F1EA]/10 bg-white/[0.05]"
                 }`}
               >
                 Email
@@ -266,11 +266,11 @@ function ToggleRow({
   return (
     <button
       onClick={() => onToggle(!on)}
-      className="w-full min-h-[56px] rounded-xl border border-white/10 bg-white/[0.05] px-4 flex items-center justify-between text-left"
+      className="w-full min-h-[56px] rounded-xl border border-[#F6F1EA]/10 bg-white/[0.05] px-4 flex items-center justify-between text-left"
       aria-pressed={on}
     >
       <span className="text-base">{label}</span>
-      <span className={`text-sm ${on ? "text-orange-200" : "text-white/40"}`}>{on ? "On" : "Off"}</span>
+      <span className={`text-sm ${on ? "text-orange-200" : "text-[#877E75]"}`}>{on ? "On" : "Off"}</span>
     </button>
   );
 }

@@ -72,7 +72,7 @@ export const OnboardingFlow = ({ onComplete }: OnboardingFlowProps) => {
     <div
       data-testid="onboarding-flow"
       data-steps={ONBOARDING_MAX_STEPS}
-      className="fixed inset-0 z-50 bg-gradient-to-b from-gray-950 via-gray-900 to-gray-950 overflow-y-auto"
+      className="fixed inset-0 z-50 bg-[#141210] overflow-y-auto"
     >
       <div className="min-h-screen flex flex-col items-center justify-center p-4 py-10">
         <div className="w-full max-w-md mb-6 flex items-center justify-between">
@@ -85,7 +85,7 @@ export const OnboardingFlow = ({ onComplete }: OnboardingFlowProps) => {
             data-testid="onboarding-skip"
             onClick={handleSkip}
             disabled={isSubmitting}
-            className="min-h-[48px] text-white/70 hover:text-white hover:bg-white/10"
+            className="min-h-[48px] text-[#B8AFA6] hover:text-[#F6F1EA] hover:bg-[#24201C]"
           >
             Skip
           </Button>
@@ -93,10 +93,10 @@ export const OnboardingFlow = ({ onComplete }: OnboardingFlowProps) => {
 
         <div className="w-full max-w-md" data-testid={`onboarding-step-${currentStep + 1}`}>
           {currentStep === 0 && (
-            <Card className="bg-white/10 backdrop-blur-md border-white/20">
+            <Card className="bg-[#24201C] backdrop-blur-md border-white/20">
               <CardHeader className="text-center pb-2">
-                <CardTitle className="text-2xl text-white">Welcome</CardTitle>
-                <CardDescription className="text-white/70 text-base leading-relaxed">
+                <CardTitle className="text-2xl text-[#F6F1EA]">Welcome</CardTitle>
+                <CardDescription className="text-[#B8AFA6] text-base leading-relaxed">
                   One gentle step at a time. You can skip this and go straight to Today.
                 </CardDescription>
               </CardHeader>
@@ -106,7 +106,7 @@ export const OnboardingFlow = ({ onComplete }: OnboardingFlowProps) => {
                     <ShieldCheck className="w-5 h-5 text-amber-300 mt-0.5 shrink-0" />
                     <div className="flex-1">
                       <h4 className="text-amber-100 font-medium text-sm">Your notes stay private</h4>
-                      <p className="text-white/65 text-[13px] mt-1 leading-relaxed">
+                      <p className="text-[#B8AFA6] text-[13px] mt-1 leading-relaxed">
                         Check-ins, journal, and Phoenix chats stay on your account.
                         You can export or delete them any time.
                       </p>
@@ -120,7 +120,7 @@ export const OnboardingFlow = ({ onComplete }: OnboardingFlowProps) => {
                           onCheckedChange={(v) => setPrivacyAcknowledged(v === true)}
                           className="mt-0.5 border-amber-300/50 data-[state=checked]:bg-amber-500 data-[state=checked]:border-amber-500"
                         />
-                        <span className="text-[13px] text-white/75 leading-snug">
+                        <span className="text-[13px] text-[#B8AFA6] leading-snug">
                           I've read the{" "}
                           <Link
                             to="/privacy"
@@ -142,15 +142,15 @@ export const OnboardingFlow = ({ onComplete }: OnboardingFlowProps) => {
           )}
 
           {currentStep === 1 && (
-            <Card className="bg-white/10 backdrop-blur-md border-white/20">
+            <Card className="bg-[#24201C] backdrop-blur-md border-white/20">
               <CardHeader className="text-center pb-2">
-                <CardTitle className="text-2xl text-white">You're ready</CardTitle>
-                <CardDescription className="text-white/70 text-base leading-relaxed">
+                <CardTitle className="text-2xl text-[#F6F1EA]">You're ready</CardTitle>
+                <CardDescription className="text-[#B8AFA6] text-base leading-relaxed">
                   Today will offer one small step. Goals and other preferences can wait until later.
                 </CardDescription>
               </CardHeader>
               <CardContent className="pt-4">
-                <p className="text-sm text-white/60 text-center leading-relaxed">
+                <p className="text-sm text-[#B8AFA6] text-center leading-relaxed">
                   Nothing here is a test. Come back whenever it suits you.
                 </p>
               </CardContent>
@@ -165,7 +165,7 @@ export const OnboardingFlow = ({ onComplete }: OnboardingFlowProps) => {
               data-testid="onboarding-continue"
               onClick={handleContinue}
               disabled={isSubmitting || !privacyAcknowledged}
-              className="w-full min-h-[56px] bg-orange-500 hover:bg-orange-400 text-white"
+              className="w-full min-h-[56px] bg-orange-500 hover:bg-orange-400 text-[#F6F1EA]"
             >
               Continue
               <ArrowRight className="ml-2 h-4 w-4" />
@@ -176,7 +176,7 @@ export const OnboardingFlow = ({ onComplete }: OnboardingFlowProps) => {
               data-testid="onboarding-finish"
               onClick={handleContinue}
               disabled={isSubmitting}
-              className="w-full min-h-[56px] bg-orange-500 hover:bg-orange-400 text-white"
+              className="w-full min-h-[56px] bg-orange-500 hover:bg-orange-400 text-[#F6F1EA]"
             >
               {isSubmitting ? "Saving…" : "Go to Today"}
               {!isSubmitting && <ArrowRight className="ml-2 h-4 w-4" />}

@@ -34,10 +34,10 @@ export const JourneyRoad = ({ currentWeek, completedWeeks }: JourneyRoadProps) =
                 <div
                   className={`relative w-10 h-10 rounded-full flex items-center justify-center transition-all duration-300 cursor-pointer
                     ${isCompleted 
-                      ? 'bg-gradient-to-br from-orange-500 to-red-500 text-white shadow-lg shadow-orange-500/30' 
+                      ? 'bg-gradient-to-br from-orange-500 to-red-500 text-[#F6F1EA] shadow-lg shadow-orange-500/30' 
                       : isCurrent 
                         ? 'bg-gradient-to-br from-orange-500/30 to-red-500/30 border-2 border-orange-400 text-orange-300'
-                        : 'bg-white/5 border border-white/20 text-white/30'
+                        : 'bg-[#1D1A17] border border-white/20 text-[#F6F1EA]/30'
                     }
                     ${!isLocked && 'hover:scale-110'}
                   `}
@@ -59,10 +59,10 @@ export const JourneyRoad = ({ currentWeek, completedWeeks }: JourneyRoadProps) =
                   px-3 py-2 rounded-lg text-center
                   opacity-0 group-hover:opacity-100 transition-opacity duration-200
                   pointer-events-none whitespace-nowrap z-10
-                  ${isLocked ? 'bg-white/10' : 'bg-gradient-to-br from-gray-900 to-gray-800 border border-white/10'}
+                  ${isLocked ? 'bg-[#24201C]' : 'bg-gradient-to-br from-[#1D1A17] to-[#24201C] border border-[#F6F1EA]/10'}
                 `}>
-                  <p className="text-xs text-white/60">Week {week.week}</p>
-                  <p className={`text-sm font-medium ${isLocked ? 'text-white/40' : 'text-white'}`}>
+                  <p className="text-xs text-[#B8AFA6]">Week {week.week}</p>
+                  <p className={`text-sm font-medium ${isLocked ? 'text-[#877E75]' : 'text-[#F6F1EA]'}`}>
                     {isLocked ? '🔒 Locked' : week.chapter}
                   </p>
                   {!isLocked && (
@@ -79,7 +79,7 @@ export const JourneyRoad = ({ currentWeek, completedWeeks }: JourneyRoadProps) =
                   className={`w-4 h-0.5 transition-all duration-300 ${
                     isCompleted 
                       ? 'bg-gradient-to-r from-orange-500 to-red-500' 
-                      : 'bg-white/10'
+                      : 'bg-[#24201C]'
                   }`}
                 />
               )}
@@ -91,12 +91,12 @@ export const JourneyRoad = ({ currentWeek, completedWeeks }: JourneyRoadProps) =
       {/* Progress indicator */}
       <div className="mt-4 px-4">
         <div className="flex items-center justify-between text-sm">
-          <span className="text-white/60">Week {currentWeek} of {PROTOCOL_WEEKS.length}</span>
+          <span className="text-[#B8AFA6]">Week {currentWeek} of {PROTOCOL_WEEKS.length}</span>
           <span className="text-orange-400 font-medium">
             {Math.round((currentWeek / PROTOCOL_WEEKS.length) * 100)}% Complete
           </span>
         </div>
-        <div className="mt-2 h-1 bg-white/10 rounded-full overflow-hidden">
+        <div className="mt-2 h-1 bg-[#24201C] rounded-full overflow-hidden">
           <motion.div
             initial={{ width: 0 }}
             animate={{ width: `${(currentWeek / PROTOCOL_WEEKS.length) * 100}%` }}

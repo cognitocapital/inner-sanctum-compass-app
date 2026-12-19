@@ -109,7 +109,7 @@ const DailyProtocol = () => {
   const maxCycles = isLowEnergy ? 3 : 5;
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-gray-950 via-gray-900 to-gray-950 text-white relative overflow-hidden">
+    <div className="min-h-screen bg-[#141210] text-[#F6F1EA] relative overflow-hidden">
       {/* ============ CINEMATIC HERO ============ */}
       <section className="relative min-h-[70svh] w-full overflow-hidden flex flex-col">
         <img
@@ -121,7 +121,7 @@ const DailyProtocol = () => {
 
         {/* Atmospheric overlays */}
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_transparent_0%,_rgba(0,0,0,0.55)_70%,_rgba(0,0,0,0.92)_100%)]" />
-        <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-b from-transparent via-gray-950/80 to-gray-950" />
+        <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-b from-transparent via-[#141210]/80 to-[#141210]" />
         <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black/70 to-transparent" />
 
         {/* Drifting embers */}
@@ -137,7 +137,7 @@ const DailyProtocol = () => {
         <Link
           to="/today"
           replace
-          className="absolute top-5 left-5 z-20 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/15 flex items-center justify-center text-white transition-all duration-300 hover:scale-110"
+          className="absolute top-5 left-5 z-20 w-10 h-10 rounded-full bg-[#24201C] hover:bg-[#2C2722] backdrop-blur-sm border border-[#F6F1EA]/12 flex items-center justify-center text-[#F6F1EA] transition-all duration-300 hover:scale-110"
           title="Back to Phoenix Journey"
         >
           <ArrowLeft className="h-5 w-5" />
@@ -153,10 +153,10 @@ const DailyProtocol = () => {
             <p className="text-orange-300/80 tracking-[0.4em] text-xs md:text-sm font-light uppercase mb-4">
               Four chapters · One quiet ascent
             </p>
-            <h1 className="font-serif font-bold text-white text-4xl md:text-6xl leading-[1.05] drop-shadow-[0_4px_24px_rgba(0,0,0,0.8)]">
+            <h1 className="font-serif font-bold text-[#F6F1EA] text-4xl md:text-6xl leading-[1.05] drop-shadow-[0_4px_24px_rgba(0,0,0,0.8)]">
               The Daily Phoenix Protocol
             </h1>
-            <p className="mt-6 text-white/75 text-base md:text-lg max-w-xl font-light italic leading-relaxed mx-auto">
+            <p className="mt-6 text-[#B8AFA6] text-base md:text-lg max-w-xl font-light italic leading-relaxed mx-auto">
               Breathe. Train. Ground. Resonate. A guided sequence shaped to your energy today.
             </p>
           </div>
@@ -164,7 +164,7 @@ const DailyProtocol = () => {
 
         {/* Scroll cue */}
         <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-10 animate-[float_2.5s_ease-in-out_infinite]">
-          <ChevronDown className="h-6 w-6 text-white/60" />
+          <ChevronDown className="h-6 w-6 text-[#B8AFA6]" />
         </div>
       </section>
       {/* ============ END HERO ============ */}
@@ -182,25 +182,25 @@ const DailyProtocol = () => {
                     ? `border-orange-400/60 bg-orange-500/20 ${s.color} shadow-[0_0_20px_-2px_rgba(251,146,60,0.5)]`
                     : i < stepIndex
                     ? "border-green-500/30 bg-green-500/10 text-green-400"
-                    : "border-white/10 bg-white/[0.03] text-white/30"
+                    : "border-[#F6F1EA]/10 bg-[#1D1A17] text-[#F6F1EA]/30"
                 }`}
               >
                 {s.icon}
               </button>
               {i < STEPS.length - 1 && (
-                <div className={`w-8 h-px ${i < stepIndex ? "bg-green-500/40" : "bg-white/10"}`} />
+                <div className={`w-8 h-px ${i < stepIndex ? "bg-green-500/40" : "bg-[#24201C]"}`} />
               )}
             </div>
           ))}
         </div>
-        <p className="text-center text-[10px] tracking-[0.4em] uppercase text-white/40 -mt-4 mb-2">
+        <p className="text-center text-[10px] tracking-[0.4em] uppercase text-[#877E75] -mt-4 mb-2">
           Chapter {stepIndex + 1} of {STEPS.length}
         </p>
       </div>
 
       <div className="container mx-auto px-4 pb-32 max-w-lg relative z-10">
         {/* Glassmorphic stage for the active chapter */}
-        <div className="relative rounded-3xl border border-white/10 bg-gradient-to-br from-gray-900/80 via-gray-900/60 to-gray-950/80 backdrop-blur-xl shadow-[0_30px_80px_-30px_rgba(249,115,22,0.35)] p-6 sm:p-10 overflow-hidden">
+        <div className="relative rounded-3xl border border-[#F6F1EA]/10 bg-gradient-to-br from-[#1D1A17] via-[#1D1A17] to-[#141210]/80 backdrop-blur-xl shadow-[0_30px_80px_-30px_rgba(249,115,22,0.35)] p-6 sm:p-10 overflow-hidden">
           <div className="absolute -top-20 -right-20 w-64 h-64 bg-orange-500/10 rounded-full blur-3xl pointer-events-none" />
           <div className="absolute -bottom-20 -left-20 w-64 h-64 bg-amber-500/5 rounded-full blur-3xl pointer-events-none" />
 
@@ -210,8 +210,8 @@ const DailyProtocol = () => {
           {currentStep === "breathe" && (
             <motion.div key="breathe" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }} className="text-center space-y-6">
               <p className="text-[10px] tracking-[0.4em] uppercase text-cyan-300/70">Chapter One</p>
-              <h2 className="text-3xl md:text-4xl font-serif text-white">Breathe</h2>
-              <p className="text-sm text-white/50 italic max-w-sm mx-auto leading-relaxed">
+              <h2 className="text-3xl md:text-4xl font-serif text-[#F6F1EA]">Breathe</h2>
+              <p className="text-sm text-[#877E75] italic max-w-sm mx-auto leading-relaxed">
                 {isLowEnergy ? "Gentle pattern — 4-4-6 for low-energy days" : "Box breathing — 4-7-8 pattern"}
               </p>
 
@@ -226,12 +226,12 @@ const DailyProtocol = () => {
                 >
                   <div className="text-center">
                     <p className="text-xl font-medium text-cyan-300 capitalize">{breathingPhase}</p>
-                    <p className="text-3xl font-bold text-white">{breathingTimer}</p>
+                    <p className="text-3xl font-bold text-[#F6F1EA]">{breathingTimer}</p>
                   </div>
                 </motion.div>
               </div>
 
-              <p className="text-xs text-white/30">{breathingCycles}/{maxCycles} cycles</p>
+              <p className="text-xs text-[#F6F1EA]/30">{breathingCycles}/{maxCycles} cycles</p>
 
               {!breathingActive && !breathingCompleted && (
                 <Button onClick={() => setBreathingActive(true)} className="rounded-full bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 border border-cyan-500/20 min-h-[56px] px-8">
@@ -240,7 +240,7 @@ const DailyProtocol = () => {
               )}
 
               {breathingCompleted && (
-                <Button onClick={() => goToStep("cognitive")} className="rounded-full bg-gradient-to-r from-orange-500 to-amber-500 text-white min-h-[56px] px-8">
+                <Button onClick={() => goToStep("cognitive")} className="rounded-full bg-gradient-to-r from-orange-500 to-amber-500 text-[#F6F1EA] min-h-[56px] px-8">
                   Next: Train Your Brain →
                 </Button>
               )}
@@ -251,8 +251,8 @@ const DailyProtocol = () => {
           {currentStep === "cognitive" && (
             <motion.div key="cognitive" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }} className="text-center space-y-6">
               <p className="text-[10px] tracking-[0.4em] uppercase text-purple-300/70">Chapter Two</p>
-              <h2 className="text-3xl md:text-4xl font-serif text-white">Train</h2>
-              <p className="text-sm text-white/50 italic max-w-sm mx-auto leading-relaxed">
+              <h2 className="text-3xl md:text-4xl font-serif text-[#F6F1EA]">Train</h2>
+              <p className="text-sm text-[#877E75] italic max-w-sm mx-auto leading-relaxed">
                 {isLowEnergy ? "Light mode — simple pattern matching" : "5-minute adaptive N-Back challenge"}
               </p>
 
@@ -260,7 +260,7 @@ const DailyProtocol = () => {
                 <Brain className="w-10 h-10 text-purple-400" />
               </div>
 
-              <p className="text-xs text-white/30 max-w-xs mx-auto">
+              <p className="text-xs text-[#F6F1EA]/30 max-w-xs mx-auto">
                 {isLowEnergy
                   ? "Low energy detected — keeping it gentle today. That's smart recovery."
                   : "Your brain is ready — let's push the edges a bit."}
@@ -275,7 +275,7 @@ const DailyProtocol = () => {
                 >
                   Start Brain Training
                 </Button>
-                <Button onClick={() => goToStep("mindset")} variant="ghost" className="text-white/30 hover:text-white/50 text-sm block mx-auto">
+                <Button onClick={() => goToStep("mindset")} variant="ghost" className="text-[#F6F1EA]/30 hover:text-[#877E75] text-sm block mx-auto">
                   Skip to grounding →
                 </Button>
               </div>
@@ -286,8 +286,8 @@ const DailyProtocol = () => {
           {currentStep === "mindset" && (
             <motion.div key="mindset" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }} className="text-center space-y-6">
               <p className="text-[10px] tracking-[0.4em] uppercase text-rose-300/70">Chapter Three</p>
-              <h2 className="text-3xl md:text-4xl font-serif text-white">Ground</h2>
-              <p className="text-sm text-white/50 italic max-w-sm mx-auto leading-relaxed">30 seconds of stillness — become the observer</p>
+              <h2 className="text-3xl md:text-4xl font-serif text-[#F6F1EA]">Ground</h2>
+              <p className="text-sm text-[#877E75] italic max-w-sm mx-auto leading-relaxed">30 seconds of stillness — become the observer</p>
 
               {!mindsetActive && mindsetTimer === 30 ? (
                 <>
@@ -300,7 +300,7 @@ const DailyProtocol = () => {
                         className="w-full h-full object-cover"
                         loading="lazy"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-gray-950/40" />
+                      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#141210]/40" />
                     </div>
                     {/* Soft pulse halo */}
                     <motion.div
@@ -311,7 +311,7 @@ const DailyProtocol = () => {
                     <div className="absolute inset-0 rounded-full ring-1 ring-inset ring-white/10 pointer-events-none" />
                   </div>
 
-                  <p className="text-base font-serif italic text-white/70 max-w-sm mx-auto leading-relaxed">
+                  <p className="text-base font-serif italic text-[#B8AFA6] max-w-sm mx-auto leading-relaxed">
                     "Close your eyes. Feel the chair beneath you. You are not your thoughts. You are the one watching them."
                   </p>
                   <Button
@@ -333,7 +333,7 @@ const DailyProtocol = () => {
                         className="w-full h-full object-cover"
                         loading="lazy"
                       />
-                      <div className="absolute inset-0 bg-gray-950/55 backdrop-blur-[2px]" />
+                      <div className="absolute inset-0 bg-[#141210]/55 backdrop-blur-[2px]" />
                     </div>
                     {/* Breathing rings */}
                     <motion.div
@@ -352,19 +352,19 @@ const DailyProtocol = () => {
                       <span className="text-[10px] tracking-[0.4em] uppercase text-rose-200/60 mt-2">seconds</span>
                     </div>
                   </div>
-                  <p className="text-sm font-serif italic text-white/60">Just breathe. Just be.</p>
+                  <p className="text-sm font-serif italic text-[#B8AFA6]">Just breathe. Just be.</p>
                 </div>
               ) : (
                 <>
                   <p className="text-[10px] tracking-[0.4em] uppercase text-rose-300/70">A small offering</p>
-                  <p className="text-xl md:text-2xl font-serif text-white">One thing you're grateful for</p>
+                  <p className="text-xl md:text-2xl font-serif text-[#F6F1EA]">One thing you're grateful for</p>
                   <textarea
                     value={gratitudeText}
                     onChange={(e) => setGratitudeText(e.target.value)}
                     placeholder="Today I'm grateful for..."
-                    className="w-full bg-white/[0.04] border border-white/10 rounded-2xl p-5 text-white placeholder:text-white/25 text-base font-serif italic resize-none h-28 focus:outline-none focus:border-rose-400/40 focus:bg-white/[0.06] transition-all"
+                    className="w-full bg-[#24201C] border border-[#F6F1EA]/10 rounded-2xl p-5 text-[#F6F1EA] placeholder:text-[#F6F1EA]/25 text-base font-serif italic resize-none h-28 focus:outline-none focus:border-rose-400/40 focus:bg-white/[0.06] transition-all"
                   />
-                  <Button onClick={() => goToStep("soundscape")} className="rounded-full bg-gradient-to-r from-orange-500 to-amber-500 text-white min-h-[56px] px-8">
+                  <Button onClick={() => goToStep("soundscape")} className="rounded-full bg-gradient-to-r from-orange-500 to-amber-500 text-[#F6F1EA] min-h-[56px] px-8">
                     Next: Healing Sound →
                   </Button>
                 </>
@@ -399,9 +399,9 @@ const DailyProtocol = () => {
                 <Flame className="w-16 h-16 text-orange-400 mx-auto" style={{ filter: 'drop-shadow(0 0 20px hsl(25, 90%, 55%))' }} />
               </motion.div>
               <p className="text-[10px] tracking-[0.4em] uppercase text-orange-300/80">Epilogue</p>
-              <h2 className="text-3xl md:text-4xl font-serif text-white">Protocol Complete</h2>
-              <p className="text-sm text-white/60 italic max-w-sm mx-auto">+25 XP — your phoenix grows stronger every day</p>
-              <Button asChild className="rounded-full bg-gradient-to-r from-orange-500 to-amber-500 text-white min-h-[56px] px-8">
+              <h2 className="text-3xl md:text-4xl font-serif text-[#F6F1EA]">Protocol Complete</h2>
+              <p className="text-sm text-[#B8AFA6] italic max-w-sm mx-auto">A quiet ritual. One step is enough.</p>
+              <Button asChild className="rounded-full bg-gradient-to-r from-orange-500 to-amber-500 text-[#F6F1EA] min-h-[56px] px-8">
                 <Link to="/today">Return to Path</Link>
               </Button>
               <AskAgentButton

@@ -244,7 +244,7 @@ const NINDSQuiz = ({ onComplete, onSkip }: NINDSQuizProps) => {
         <div className="flex items-center justify-between">
           <CardTitle className="text-lg flex items-center gap-2">
             <div className={`p-1.5 rounded-lg bg-gradient-to-br ${domainColors[currentQ.domain]}`}>
-              <Icon className="w-4 h-4 text-white" />
+              <Icon className="w-4 h-4 text-[#F6F1EA]" />
             </div>
             NINDS Assessment
           </CardTitle>

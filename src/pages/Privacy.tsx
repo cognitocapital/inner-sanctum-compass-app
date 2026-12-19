@@ -25,16 +25,16 @@ const Section = ({
   title: string;
   children: React.ReactNode;
 }) => (
-  <section className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 sm:p-7">
+  <section className="rounded-2xl border border-[#F6F1EA]/10 bg-[#1D1A17] p-6 sm:p-7">
     <div className="flex items-start gap-3 mb-4">
       <div className="w-9 h-9 rounded-full bg-orange-500/10 border border-orange-500/25 flex items-center justify-center shrink-0">
         <Icon className="w-4 h-4 text-orange-300" />
       </div>
-      <h2 className="font-serif text-xl sm:text-2xl text-white leading-snug pt-1">
+      <h2 className="font-serif text-xl sm:text-2xl text-[#F6F1EA] leading-snug pt-1">
         {title}
       </h2>
     </div>
-    <div className="space-y-3 text-[14.5px] leading-relaxed text-white/70 [&_strong]:text-white/90 [&_a]:text-amber-200 [&_a]:underline [&_a]:underline-offset-2">
+    <div className="space-y-3 text-[14.5px] leading-relaxed text-[#B8AFA6] [&_strong]:text-[#F6F1EA] [&_a]:text-amber-200 [&_a]:underline [&_a]:underline-offset-2">
       {children}
     </div>
   </section>
@@ -46,7 +46,7 @@ const Privacy = () => {
   }, []);
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-gray-950 via-gray-900 to-gray-950 text-white">
+    <div className="min-h-screen bg-[#141210] text-[#F6F1EA]">
       <SEOHead
         title="Your Privacy — What a Journey"
         description="Plain-English privacy notes for the What a Journey TBI recovery app: what we store, who can see it, how AI is used, and how to export or delete your data."
@@ -55,7 +55,7 @@ const Privacy = () => {
 
       <Link
         to="/today"
-        className="fixed top-5 left-5 z-30 w-10 h-10 rounded-full bg-white/10 backdrop-blur-md border border-white/15 flex items-center justify-center text-white/80 hover:bg-white/20 transition-colors"
+        className="fixed top-5 left-5 z-30 w-10 h-10 rounded-full bg-[#24201C] backdrop-blur-md border border-[#F6F1EA]/12 flex items-center justify-center text-[#F6F1EA]/80 hover:bg-[#2C2722] transition-colors"
         aria-label="Back"
       >
         <ArrowLeft className="h-5 w-5" />
@@ -70,7 +70,7 @@ const Privacy = () => {
           <h1 className="font-serif text-3xl sm:text-4xl leading-tight">
             Your story belongs to you
           </h1>
-          <p className="text-white/60 text-[15px] leading-relaxed">
+          <p className="text-[#B8AFA6] text-[15px] leading-relaxed">
             Recovery is personal. Below is a plain-English explanation of what
             we store, where it lives, who can see it, and how to take it back
             at any time. No jargon. No surprises.
@@ -102,7 +102,7 @@ const Privacy = () => {
             </li>
             <li>
               <strong>AI companion conversations</strong> — your messages and
-              Phoenix's replies (table: <code className="text-amber-200/90 text-[12.5px] bg-white/5 px-1.5 py-0.5 rounded">ai_companion_logs</code>),
+              Phoenix's replies (table: <code className="text-amber-200/90 text-[12.5px] bg-[#1D1A17] px-1.5 py-0.5 rounded">ai_companion_logs</code>),
               so the conversation can continue across sessions.
             </li>
             <li>
@@ -113,16 +113,16 @@ const Privacy = () => {
             <li>
               <strong>Companion reminders</strong> — if you opt in, the reminder
               time, channel, and a short delivery log (tables:{" "}
-              <code className="text-amber-200/90 text-[12.5px] bg-white/5 px-1.5 py-0.5 rounded">companion_reminders</code>
+              <code className="text-amber-200/90 text-[12.5px] bg-[#1D1A17] px-1.5 py-0.5 rounded">companion_reminders</code>
               {" "}and{" "}
-              <code className="text-amber-200/90 text-[12.5px] bg-white/5 px-1.5 py-0.5 rounded">companion_reminder_deliveries</code>
+              <code className="text-amber-200/90 text-[12.5px] bg-[#1D1A17] px-1.5 py-0.5 rounded">companion_reminder_deliveries</code>
               ). Reminders stay off until you turn them on. Email nudges never
               include chat or saved notes.
             </li>
             <li>
               <strong>Appointment notes</strong> — personal recovery notes you
               prepare for your own appointment (table:{" "}
-              <code className="text-amber-200/90 text-[12.5px] bg-white/5 px-1.5 py-0.5 rounded">companion_appointment_summaries</code>
+              <code className="text-amber-200/90 text-[12.5px] bg-[#1D1A17] px-1.5 py-0.5 rounded">companion_appointment_summaries</code>
               ). They stay private until you review them and choose to copy,
               download, or share with a verified linked clinician. You can
               revoke sharing in one tap. They are not a clinical diagnosis or
@@ -132,12 +132,12 @@ const Privacy = () => {
               <strong>Ice bath session records</strong> — if you use the Ice Bath
               companion, we keep the tier, time, and how the session ended
               (table:{" "}
-              <code className="text-amber-200/90 text-[12.5px] bg-white/5 px-1.5 py-0.5 rounded">companion_cold_sessions</code>
+              <code className="text-amber-200/90 text-[12.5px] bg-[#1D1A17] px-1.5 py-0.5 rounded">companion_cold_sessions</code>
               ). Cold exposure stays locked until the existing safety check is
               passed. This is not medical clearance.
             </li>
           </ul>
-          <p className="text-white/55 text-[13px]">
+          <p className="text-[#F6F1EA]/55 text-[13px]">
             Some progress data (audio position, last-read chapter, soundscape
             settings) is also kept locally on your device for offline use.
           </p>
@@ -172,7 +172,7 @@ const Privacy = () => {
             </li>
             <li>
               When they accept, a link is created in{" "}
-              <code className="text-amber-200/90 text-[12.5px] bg-white/5 px-1.5 py-0.5 rounded">patient_clinician_links</code>{" "}
+              <code className="text-amber-200/90 text-[12.5px] bg-[#1D1A17] px-1.5 py-0.5 rounded">patient_clinician_links</code>{" "}
               with the scope <em>you</em> chose.
             </li>
             <li>
@@ -257,7 +257,7 @@ const Privacy = () => {
             </li>
             <li>
               <strong>Delete your account</strong> — this runs the{" "}
-              <code className="text-amber-200/90 text-[12.5px] bg-white/5 px-1.5 py-0.5 rounded">delete-account</code>{" "}
+              <code className="text-amber-200/90 text-[12.5px] bg-[#1D1A17] px-1.5 py-0.5 rounded">delete-account</code>{" "}
               function and permanently erases your profile, check-ins,
               journal, quests, assessments, AI companion history, reminders,
               appointment notes, brain scans and progress. There is no recovery
@@ -274,7 +274,7 @@ const Privacy = () => {
             </Link>
             <Link
               to="/settings"
-              className="inline-flex items-center gap-2 rounded-full bg-white/[0.04] hover:bg-white/[0.08] border border-white/15 text-white/75 text-[13px] px-3 py-1.5 transition-colors"
+              className="inline-flex items-center gap-2 rounded-full bg-[#24201C] hover:bg-white/[0.08] border border-[#F6F1EA]/12 text-[#B8AFA6] text-[13px] px-3 py-1.5 transition-colors"
             >
               <Trash2 className="w-3.5 h-3.5" />
               Delete my account
@@ -312,7 +312,7 @@ const Privacy = () => {
           </p>
         </Section>
 
-        <p className="text-center text-white/40 text-[12px] pt-4 flex items-center justify-center gap-1.5">
+        <p className="text-center text-[#877E75] text-[12px] pt-4 flex items-center justify-center gap-1.5">
           <Heart className="w-3.5 h-3.5 text-orange-400/70" aria-hidden="true" />
           Written with care, in plain English. Last updated June 2026.
         </p>

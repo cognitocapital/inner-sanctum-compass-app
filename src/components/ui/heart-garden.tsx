@@ -114,7 +114,7 @@ export const HeartGarden = ({ entries, streakDays, className, maxPlants = 30 }: 
           />
           
           {entries > 0 && (
-            <div className="absolute -top-2 -right-2 bg-amber-500 text-white text-xs font-bold rounded-full w-6 h-6 flex items-center justify-center">
+            <div className="absolute -top-2 -right-2 bg-amber-500 text-[#F6F1EA] text-xs font-bold rounded-full w-6 h-6 flex items-center justify-center">
               {entries}
             </div>
           )}
@@ -146,7 +146,7 @@ export const HeartGarden = ({ entries, streakDays, className, maxPlants = 30 }: 
       ))}
 
       {/* Stats overlay */}
-      <div className="absolute bottom-4 left-4 right-4 flex justify-between text-white/80 text-sm">
+      <div className="absolute bottom-4 left-4 right-4 flex justify-between text-[#F6F1EA]/80 text-sm">
         <div className="flex items-center gap-1">
           <Heart className="w-4 h-4 text-pink-400" />
           <span>{entries} entries</span>

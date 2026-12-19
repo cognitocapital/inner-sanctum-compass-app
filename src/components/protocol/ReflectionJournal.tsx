@@ -60,7 +60,7 @@ export const ReflectionJournal = ({
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 0.2 }}
     >
-      <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-gray-900/90 to-gray-800/90 border border-white/10 backdrop-blur-xl">
+      <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#1D1A17] to-[#24201C] border border-[#F6F1EA]/10 backdrop-blur-xl">
         {/* Decorative ember */}
         <div className="absolute bottom-0 left-0 w-48 h-48 bg-orange-500/5 rounded-full blur-3xl translate-y-1/2 -translate-x-1/4" />
         
@@ -71,8 +71,8 @@ export const ReflectionJournal = ({
                 <Feather className="w-5 h-5 text-orange-400" />
               </div>
               <div>
-                <h3 className="text-lg font-semibold text-white">Reflect</h3>
-                <p className="text-sm text-white/60">Week {weekData.week}</p>
+                <h3 className="text-lg font-semibold text-[#F6F1EA]">Reflect</h3>
+                <p className="text-sm text-[#B8AFA6]">Week {weekData.week}</p>
               </div>
             </div>
             {isCompleted && (
@@ -86,7 +86,7 @@ export const ReflectionJournal = ({
           {/* Reflection Prompt */}
           <div className="mb-6 p-4 rounded-xl bg-gradient-to-br from-orange-500/10 to-red-500/10 border border-orange-500/20">
             <p className="text-sm text-orange-300/80 mb-1">This week's reflection:</p>
-            <p className="text-white italic">"{weekData.reflection}"</p>
+            <p className="text-[#F6F1EA] italic">"{weekData.reflection}"</p>
           </div>
           
           {/* Journal Input */}
@@ -95,19 +95,19 @@ export const ReflectionJournal = ({
               value={text}
               onChange={(e) => setText(e.target.value)}
               placeholder="The flames listen... Let your thoughts flow freely."
-              className="min-h-[200px] bg-white/5 border-white/10 text-white placeholder:text-white/30 resize-none focus:border-orange-500/50 focus:ring-orange-500/20"
+              className="min-h-[200px] bg-[#1D1A17] border-[#F6F1EA]/10 text-[#F6F1EA] placeholder:text-[#F6F1EA]/30 resize-none focus:border-orange-500/50 focus:ring-orange-500/20"
               disabled={isCompleted}
             />
             
             {/* Word count */}
-            <div className="absolute bottom-3 right-3 text-xs text-white/40">
+            <div className="absolute bottom-3 right-3 text-xs text-[#877E75]">
               {wordCount} words
             </div>
           </div>
           
           {/* Actions */}
           <div className="flex items-center justify-between">
-            <div className="text-sm text-white/40">
+            <div className="text-sm text-[#877E75]">
               {lastSaved && `Last saved: ${lastSaved.toLocaleTimeString()}`}
             </div>
             
@@ -115,7 +115,7 @@ export const ReflectionJournal = ({
               <Button
                 onClick={handleComplete}
                 disabled={!text.trim() || isSaving}
-                className="bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-400 hover:to-red-400 text-white shadow-lg shadow-orange-500/20 disabled:opacity-50"
+                className="bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-400 hover:to-red-400 text-[#F6F1EA] shadow-lg shadow-orange-500/20 disabled:opacity-50"
               >
                 {isSaving ? (
                   <>

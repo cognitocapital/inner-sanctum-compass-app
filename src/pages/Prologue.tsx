@@ -11,7 +11,7 @@ const Prologue = () => {
   useEffect(() => { window.scrollTo(0, 0); }, []);
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-gray-900 to-orange-900 text-white relative overflow-hidden">
+    <div className="min-h-screen bg-[#141210] text-[#F6F1EA] relative overflow-hidden">
       <PageAudioPlayer audioSrc={["/audio/prologue.mp3"]} />
       <ChapterNavArrows currentPath="/prologue" />
       <SEOHead title="Prologue - What a Journey" description="The prologue to What a Journey, Michael Heron's memoir of traumatic brain injury recovery and resilience." path="/prologue" />
@@ -28,7 +28,7 @@ const Prologue = () => {
 
         {/* Atmospheric overlays — vignette + bottom fade into page */}
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_transparent_0%,_rgba(0,0,0,0.55)_70%,_rgba(0,0,0,0.85)_100%)]" />
-        <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-b from-transparent via-gray-900/60 to-gray-900" />
+        <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-b from-transparent via-[#1D1A17] to-[#141210]" />
         <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black/60 to-transparent" />
 
         {/* Drifting embers tied to the artwork */}
@@ -42,7 +42,7 @@ const Prologue = () => {
 
         {/* Back link, top-left */}
         <div className="absolute top-4 left-4 md:top-6 md:left-6 z-20">
-          <Button asChild variant="ghost" className="text-white/80 hover:text-white hover:bg-white/10 backdrop-blur-sm rounded-full">
+          <Button asChild variant="ghost" className="text-[#F6F1EA]/80 hover:text-[#F6F1EA] hover:bg-[#24201C] backdrop-blur-sm rounded-full">
             <Link to="/">
               <ArrowLeft className="mr-2 h-4 w-4" />
               Home
@@ -52,14 +52,14 @@ const Prologue = () => {
 
         {/* Title block — bottom-left, editorial */}
         <div className="absolute inset-x-0 bottom-0 z-10 px-6 md:px-16 pb-20 md:pb-28 animate-[fade-in_2s_ease-out_0.4s_both]">
-          <div className="max-w-4xl mx-auto">
+          <div className="max-w-2xl mx-auto">
             <p className="text-orange-300/80 tracking-[0.4em] text-xs md:text-sm font-light uppercase mb-4">
               What a Journey · Michael Heron
             </p>
-            <h1 className="font-serif font-bold text-white text-6xl md:text-8xl leading-none drop-shadow-[0_4px_24px_rgba(0,0,0,0.8)]">
+            <h1 className="font-serif font-bold text-[#F6F1EA] text-6xl md:text-8xl leading-none drop-shadow-[0_4px_24px_rgba(0,0,0,0.8)]">
               Prologue
             </h1>
-            <p className="mt-6 text-white/70 text-base md:text-lg max-w-xl font-light italic leading-relaxed">
+            <p className="mt-6 text-[#B8AFA6] text-base md:text-lg max-w-xl font-light italic leading-relaxed">
               From the ashes of who I was, a roadmap for who I'm becoming.
             </p>
           </div>
@@ -91,7 +91,7 @@ const Prologue = () => {
         <div className="absolute bottom-32 right-1/2 w-0.5 h-6 bg-gradient-to-t from-orange-500/50 to-transparent animate-[float_3s_ease-in-out_infinite_4.5s] opacity-25"></div>
       </div>
       
-      <div className="relative z-10 max-w-4xl mx-auto animate-fade-in px-4 py-8">
+      <div className="relative z-10 max-w-2xl mx-auto animate-fade-in px-4 py-8">
         <div className="backdrop-blur-sm bg-white/90 border-orange-500/20 shadow-2xl rounded-lg p-8 md:p-12">
           <article className="prose prose-lg mx-auto text-gray-900 max-w-none">
             <p className="text-lg leading-relaxed mb-6">
@@ -114,9 +114,9 @@ const Prologue = () => {
                 aria-hidden="true"
                 className="w-full h-72 md:h-96 object-cover object-top"
               />
-              <div className="absolute inset-0 bg-gradient-to-r from-gray-900/90 via-gray-900/60 to-gray-900/90" />
+              <div className="absolute inset-0 bg-gradient-to-r from-[#1D1A17] via-[#1D1A17] to-[#141210]/90" />
               <blockquote className="absolute inset-0 flex items-center justify-center px-8 md:px-16">
-                <p className="text-xl md:text-3xl font-serif italic text-white text-center leading-snug max-w-2xl drop-shadow-[0_2px_12px_rgba(0,0,0,0.8)]">
+                <p className="text-xl md:text-3xl font-serif italic text-[#F6F1EA] text-center leading-snug max-w-2xl drop-shadow-[0_2px_12px_rgba(0,0,0,0.8)]">
                   &ldquo;It's been messy, it's been painful, and it's been profoundly humbling.
                   <span className="block mt-2 text-orange-300">But it's also been transformative.&rdquo;</span>
                 </p>
@@ -139,7 +139,7 @@ const Prologue = () => {
                 Ready to explore additional resources from leading experts in TBI recovery, brain resilience, and neuroplasticity? 
                 Discover tools and wisdom from influential voices who can support your path to personal growth.
               </p>
-              <Button asChild className="bg-orange-500 hover:bg-orange-600 text-white">
+              <Button asChild className="bg-orange-500 hover:bg-orange-600 text-[#F6F1EA]">
                 <Link to="/resources">
                   Explore Growth Resources
                 </Link>
@@ -153,7 +153,7 @@ const Prologue = () => {
                   Home
                 </Link>
               </Button>
-              <Button asChild className="bg-orange-500 hover:bg-orange-600 text-white font-semibold shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+              <Button asChild className="bg-orange-500 hover:bg-orange-600 text-[#F6F1EA] font-semibold shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
                 <Link to="/introduction">
                   Introduction
                   <ArrowRight className="ml-2 h-4 w-4" />

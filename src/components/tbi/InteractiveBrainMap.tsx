@@ -209,7 +209,7 @@ const InteractiveBrainMap = ({
             }}
             transition={{ duration: 0.3, delay: brainRegions.indexOf(region) * 0.1 }}
           >
-            <Icon className="w-3 h-3 text-white" />
+            <Icon className="w-3 h-3 text-[#F6F1EA]" />
             
             {/* Deficit indicator */}
             {deficitLevel > 0.5 && (
@@ -242,7 +242,7 @@ const InteractiveBrainMap = ({
                 <>
                   <div className="flex items-center gap-2 mb-1">
                     <div className={`p-1 rounded bg-gradient-to-br ${region.color}`}>
-                      <Icon className="w-3 h-3 text-white" />
+                      <Icon className="w-3 h-3 text-[#F6F1EA]" />
                     </div>
                     <span className="font-medium text-foreground text-sm">{region.name}</span>
                   </div>

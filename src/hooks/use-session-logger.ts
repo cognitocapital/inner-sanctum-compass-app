@@ -53,7 +53,7 @@ export const useSessionLogger = (): UseSessionLoggerReturn => {
 
       const minutes = Math.floor(data.durationSeconds / 60);
       toast.success("Session logged! 🔥", {
-        description: `${minutes} min session • +${data.xpEarned || 0} XP earned`
+        description: `${minutes} min session logged`
       });
 
     } catch (err) {
