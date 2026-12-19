@@ -1311,26 +1311,24 @@ const AICompanion = () => {
         : null;
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-gray-950 via-gray-900 to-gray-950 text-white flex flex-col">
+    <div className="min-h-screen bg-canvas text-cream flex flex-col">
       <SEOHead
         title="Phoenix AI Companion — TBI Recovery Chat"
         description="Talk with the Phoenix AI Companion: a supportive conversational guide for traumatic brain injury recovery, reflections, and daily encouragement."
         path="/ai-companion"
       />
-      <div className="fixed inset-0 pointer-events-none">
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[400px] h-[400px] bg-orange-500/[0.03] rounded-full blur-[120px]" />
-      </div>
 
-      <header className="sticky top-0 z-30 bg-gray-950/90 backdrop-blur-md border-b border-white/[0.04]">
-        <div className="container mx-auto px-4 py-3 flex items-center justify-between">
-          <Button asChild variant="ghost" size="sm" className="text-white/50 hover:text-white min-h-[44px] min-w-[44px]">
+      <header className="sticky top-0 z-30 bg-[#141210]/94 backdrop-blur-md border-b border-[rgba(246,241,234,0.10)]">
+        <div className="container mx-auto px-3 py-2 flex items-center justify-between gap-2">
+          <Button asChild variant="ghost" size="sm" className="text-cream-muted hover:text-cream min-h-[48px] px-2">
             <Link to="/today" aria-label="Back to Today" data-testid="companion-back-today">
               <ArrowLeft className="w-4 h-4" />
+              <span className="text-sm">Today</span>
             </Link>
           </Button>
           <div className="flex items-center gap-2">
-            <Flame className="w-4 h-4 text-orange-400" />
-            <span className="text-sm font-serif text-white/60">Phoenix Companion</span>
+            <Flame className="w-4 h-4 text-terracotta-soft" />
+            <span className="text-base font-serif text-cream">Phoenix</span>
           </div>
           <div className="flex items-center gap-1">
             <Button
@@ -1338,21 +1336,32 @@ const AICompanion = () => {
               size="sm"
               data-testid="companion-new-chat"
               onClick={startNewChat}
-              className="text-xs text-white/70 hover:text-white min-h-[44px] px-2"
+              aria-label="New chat"
+              className="text-sm text-cream-muted hover:text-cream min-h-[48px] px-2"
             >
-              New chat
+              New
             </Button>
             <Button
               variant="ghost"
               size="sm"
               onClick={() => { setAutoRead(!autoRead); if (autoRead) stopSpeaking(); }}
-              className={`text-xs gap-1 ${autoRead ? "text-orange-300" : "text-white/30"}`}
+              className={`min-h-[48px] min-w-[48px] ${autoRead ? "text-terracotta-soft" : "text-cream-muted"}`}
               aria-label={autoRead ? "Turn auto-read off" : "Turn auto-read on"}
             >
-              {autoRead ? <Volume2 className="w-3.5 h-3.5" /> : <VolumeOff className="w-3.5 h-3.5" />}
+              {autoRead ? <Volume2 className="w-4 h-4" /> : <VolumeOff className="w-4 h-4" />}
             </Button>
-            <Button asChild variant="ghost" size="sm" className="text-white/50 hover:text-white">
-              <Link to="/"><Home className="w-4 h-4" /></Link>
+            {audience !== "carer" && checkInDone && (
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => setMoreOpen(true)}
+                className="text-sm text-cream-muted hover:text-cream min-h-[48px] px-2"
+              >
+                More
+              </Button>
+            )}
+            <Button asChild variant="ghost" size="sm" className="text-cream-muted hover:text-cream min-h-[48px] min-w-[48px]">
+              <Link to="/" aria-label="Home"><Home className="w-4 h-4" /></Link>
             </Button>
           </div>
         </div>
@@ -1370,7 +1379,7 @@ const AICompanion = () => {
                 type="button"
                 data-testid="more-from-phoenix"
                 onClick={() => setMoreOpen(true)}
-                className="w-full min-h-[52px] rounded-xl border border-white/15 bg-white/[0.05] text-base text-white/85"
+                className="w-full min-h-[52px] rounded-2xl border border-[rgba(246,241,234,0.12)] bg-[#25211D] text-base text-cream"
               >
                 More from Phoenix
               </button>
@@ -1380,7 +1389,7 @@ const AICompanion = () => {
                 onClick={() => {
                   void openPastChats();
                 }}
-                className="w-full min-h-[44px] rounded-xl text-sm text-white/55 hover:text-white/80"
+                className="w-full min-h-[48px] rounded-2xl text-sm text-cream-muted hover:text-cream"
               >
                 Past chats
               </button>
@@ -1516,18 +1525,18 @@ const AICompanion = () => {
 
       {moreOpen && audience !== "carer" && (
         <div
-          className="fixed inset-0 z-40 bg-gray-950/80 px-4 py-6 overflow-y-auto"
+          className="fixed inset-0 z-40 bg-[#141210]/80 px-4 py-6 overflow-y-auto"
           data-testid="more-from-phoenix-menu"
           role="dialog"
           aria-label="More from Phoenix"
         >
-          <div className="max-w-lg mx-auto rounded-2xl border border-white/10 bg-gray-950 p-4 space-y-3">
+          <div className="max-w-lg mx-auto mt-[12vh] rounded-3xl border border-[rgba(246,241,234,0.10)] bg-[#1D1A17] p-5 space-y-3">
             <div className="flex items-center justify-between gap-2">
-              <h2 className="text-lg font-serif">More from Phoenix</h2>
+              <h2 className="text-xl font-serif text-cream">More from Phoenix</h2>
               <button
                 type="button"
                 onClick={closeCompanionTools}
-                className="min-h-[52px] min-w-[72px] rounded-xl border border-white/10 bg-white/[0.05] px-3 text-sm"
+                className="min-h-[52px] min-w-[72px] rounded-2xl border border-[rgba(246,241,234,0.10)] bg-[#25211D] px-3 text-sm text-cream"
               >
                 Close
               </button>
@@ -1536,7 +1545,7 @@ const AICompanion = () => {
               type="button"
               data-testid="more-tool-guided"
               onClick={() => openCompanionTool("guided")}
-              className="w-full min-h-[56px] rounded-xl border border-orange-400/30 bg-orange-500/15 text-base text-orange-100"
+              className="w-full min-h-[56px] rounded-2xl border border-terracotta/30 bg-terracotta/15 text-base text-cream"
             >
               Guided Sessions
             </button>
@@ -1544,7 +1553,7 @@ const AICompanion = () => {
               type="button"
               data-testid="more-tool-reminders"
               onClick={() => openCompanionTool("reminders")}
-              className="w-full min-h-[56px] rounded-xl border border-white/10 bg-white/[0.05] text-base text-white/85"
+              className="w-full min-h-[56px] rounded-2xl border border-[rgba(246,241,234,0.10)] bg-[#25211D] text-base text-cream"
             >
               Reminders
             </button>
@@ -1552,7 +1561,7 @@ const AICompanion = () => {
               type="button"
               data-testid="more-tool-ice"
               onClick={() => openCompanionTool("ice")}
-              className="w-full min-h-[56px] rounded-xl border border-cyan-300/40 bg-cyan-500/20 text-base text-cyan-50"
+              className="w-full min-h-[56px] rounded-2xl border border-sage/40 bg-sage/15 text-base text-cream"
             >
               Ice Bath
             </button>
@@ -1560,7 +1569,7 @@ const AICompanion = () => {
               type="button"
               data-testid="more-tool-appointment"
               onClick={() => openCompanionTool("appointment")}
-              className="w-full min-h-[56px] rounded-xl border border-white/10 bg-white/[0.05] text-base text-white/85"
+              className="w-full min-h-[56px] rounded-2xl border border-[rgba(246,241,234,0.10)] bg-[#25211D] text-base text-cream"
             >
               Appointment Summary
             </button>
@@ -1570,7 +1579,7 @@ const AICompanion = () => {
               onClick={() => {
                 void openPastChats();
               }}
-              className="w-full min-h-[56px] rounded-xl border border-white/10 bg-white/[0.05] text-base text-white/85"
+              className="w-full min-h-[56px] rounded-2xl border border-[rgba(246,241,234,0.10)] bg-[#25211D] text-base text-cream"
             >
               Past chats
             </button>
@@ -1580,31 +1589,31 @@ const AICompanion = () => {
 
       {pastChatsOpen && audience !== "carer" && (
         <div
-          className="fixed inset-0 z-40 bg-gray-950/80 px-4 py-6 overflow-y-auto"
+          className="fixed inset-0 z-40 bg-[#141210]/80 px-4 py-6 overflow-y-auto"
           data-testid="past-chats-panel"
           role="dialog"
           aria-label="Past chats"
         >
-          <div className="max-w-lg mx-auto rounded-2xl border border-white/10 bg-gray-950 p-4 space-y-3">
+          <div className="max-w-lg mx-auto mt-[12vh] rounded-3xl border border-[rgba(246,241,234,0.10)] bg-[#1D1A17] p-5 space-y-3">
             <div className="flex items-center justify-between gap-2">
-              <h2 className="text-lg font-serif">Past chats</h2>
+              <h2 className="text-xl font-serif text-cream">Past chats</h2>
               <button
                 type="button"
                 onClick={() => setPastChatsOpen(false)}
-                className="min-h-[52px] min-w-[72px] rounded-xl border border-white/10 bg-white/[0.05] px-3 text-sm"
+                className="min-h-[52px] min-w-[72px] rounded-2xl border border-[rgba(246,241,234,0.10)] bg-[#25211D] px-3 text-sm text-cream"
               >
                 Close
               </button>
             </div>
             {pastMessages.length === 0 ? (
-              <p className="text-sm text-white/55">No past chats saved yet.</p>
+              <p className="text-sm text-cream-muted">No past chats saved yet.</p>
             ) : (
               <>
                 <div className="max-h-[50vh] overflow-y-auto space-y-2">
                   {pastMessages.map((msg, i) => (
                     <div
                       key={`${msg.role}-${i}`}
-                      className={`rounded-xl px-3 py-2 text-sm ${msg.role === "user" ? "bg-orange-500/15 text-white/85" : "bg-white/[0.04] text-white/75"}`}
+                      className={`rounded-2xl px-3 py-2 text-sm ${msg.role === "user" ? "bg-terracotta/20 text-cream" : "bg-[#25211D] text-cream-muted"}`}
                     >
                       {msg.content}
                     </div>
@@ -1614,7 +1623,7 @@ const AICompanion = () => {
                   type="button"
                   data-testid="resume-past-chat"
                   onClick={resumePastChats}
-                  className="w-full min-h-[52px] rounded-xl border border-orange-400/30 bg-orange-500/15 text-base text-orange-100"
+                  className="w-full min-h-[52px] rounded-2xl border border-terracotta/30 bg-terracotta/15 text-base text-cream"
                 >
                   Resume this chat
                 </button>
@@ -1626,15 +1635,15 @@ const AICompanion = () => {
 
       {audience !== "carer" && !checkInDone && historyLoaded && !pickerOpen && !guidedStep && (
         <div className="px-4 pt-6 max-w-lg mx-auto w-full" ref={checkInRef} data-testid="companion-checkin">
-          <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-5 space-y-4">
-            <h2 className="text-2xl font-serif">How's the head today?</h2>
-            <p className="text-sm text-white/50">One tap is enough. You can skip this.</p>
+          <div className="rounded-3xl border border-[rgba(246,241,234,0.10)] bg-[#1D1A17] p-5 space-y-4">
+            <h2 className="text-2xl font-serif text-cream">How's the head today?</h2>
+            <p className="text-base text-cream-muted">One tap is enough. You can skip this.</p>
             <div className="grid grid-cols-2 gap-3">
               {FOG_OPTIONS.map((option) => (
                 <button
                   key={option.id}
                   onClick={() => saveCheckIn(option.id)}
-                  className="min-h-[56px] rounded-xl border border-white/10 bg-white/[0.05] text-lg hover:bg-orange-500/15"
+                  className="min-h-[56px] rounded-full border border-[rgba(246,241,234,0.12)] bg-[#25211D] text-lg text-cream hover:border-terracotta/40"
                 >
                   {option.label}
                 </button>
@@ -1644,9 +1653,9 @@ const AICompanion = () => {
               value={note}
               onChange={(e) => setNote(e.target.value)}
               placeholder="Optional one-line note"
-              className="w-full bg-white/[0.04] border border-white/10 rounded-xl px-3 py-3 text-sm"
+              className="w-full bg-[#25211D] border border-[rgba(246,241,234,0.10)] rounded-2xl px-4 py-3 text-base text-cream placeholder:text-cream-muted"
             />
-            <button onClick={() => saveCheckIn(null)} className="text-sm text-white/45 underline">
+            <button onClick={() => saveCheckIn(null)} className="text-sm text-cream-muted underline min-h-[48px]">
               Skip for now
             </button>
           </div>
@@ -1665,15 +1674,15 @@ const AICompanion = () => {
           />
         )}
         {audience !== "carer" && recap && checkInDone && (
-          <div className="rounded-xl border border-orange-500/20 bg-orange-500/10 px-4 py-3 text-sm text-orange-100">
+          <div className="rounded-2xl border border-terracotta/25 bg-terracotta/10 px-4 py-3 text-sm text-cream">
             {recap}
           </div>
         )}
 
         {audience !== "carer" && messages.length === 0 && historyLoaded && checkInDone && (
           <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="text-center py-10 space-y-4">
-            <h2 className="text-xl font-serif text-white">Hey, I'm Phoenix</h2>
-            <p className="text-sm text-white/40 max-w-xs mx-auto leading-relaxed">
+            <h2 className="text-xl font-serif text-cream">Hey, I'm Phoenix</h2>
+            <p className="text-base text-cream-muted max-w-xs mx-auto leading-relaxed">
               Built from Michael's lived experience. Rough days still count. Tell me one thing you need.
             </p>
           </motion.div>
@@ -1681,15 +1690,15 @@ const AICompanion = () => {
 
         {visibleMessages.map((msg, i) => (
           <motion.div key={i} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className={`flex ${msg.role === "user" ? "justify-end" : "justify-start"}`}>
-            <div className={`max-w-[85%] rounded-2xl px-4 py-3 text-[15px] leading-relaxed ${msg.role === "user" ? "bg-orange-500/20 text-white/90 rounded-br-md" : "bg-white/[0.04] text-white/80 border border-white/[0.06] rounded-bl-md"}`}>
+            <div className={`max-w-[85%] rounded-3xl px-4 py-3 text-base leading-relaxed ${msg.role === "user" ? "bg-terracotta/25 text-cream rounded-br-lg" : "bg-[#25211D] text-cream border border-[rgba(246,241,234,0.12)] rounded-bl-lg"}`}>
               {msg.role === "assistant" ? (
                 <>
-                  <div className="prose prose-sm prose-invert max-w-none [&_p]:mb-2 [&_p:last-child]:mb-0">
+                  <div className="max-w-none text-cream text-base leading-relaxed [&_p]:mb-2 [&_p]:text-cream [&_p:last-child]:mb-0 [&_li]:text-cream [&_strong]:text-cream">
                     <ReactMarkdown>{msg.content}</ReactMarkdown>
                   </div>
                   <button
                     onClick={() => speakingIdx === i ? stopSpeaking() : speakText(msg.content, i)}
-                    className={`mt-2 flex items-center gap-1.5 text-[11px] ${speakingIdx === i ? "text-orange-400" : "text-white/25"}`}
+                    className={`mt-2 flex items-center gap-1.5 text-xs min-h-[32px] ${speakingIdx === i ? "text-terracotta-soft" : "text-cream-muted"}`}
                   >
                     {speakingIdx === i ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
                     {speakingIdx === i ? "Stop" : "Listen"}
@@ -1720,15 +1729,15 @@ const AICompanion = () => {
         )}
 
         {chatError && (
-          <div className="rounded-xl border border-orange-400/30 bg-orange-500/10 px-4 py-3 text-sm text-orange-100">
+          <div className="rounded-2xl border border-terracotta/30 bg-terracotta/10 px-4 py-3 text-sm text-cream">
             {chatError}
           </div>
         )}
 
         {isLoading && visibleMessages[visibleMessages.length - 1]?.role !== "assistant" && (
           <div className="flex justify-start">
-            <div className="bg-white/[0.04] border border-white/[0.06] rounded-2xl rounded-bl-md px-4 py-3">
-              <Loader2 className="w-4 h-4 animate-spin text-orange-400" />
+            <div className="bg-[#25211D] border border-[rgba(246,241,234,0.12)] rounded-3xl rounded-bl-lg px-4 py-3">
+              <Loader2 className="w-4 h-4 animate-spin text-terracotta-soft" />
             </div>
           </div>
         )}
@@ -1736,9 +1745,10 @@ const AICompanion = () => {
       </div>
 
       <div
-        className="sticky bottom-0 z-30 bg-gray-950/95 backdrop-blur-md border-t border-white/[0.04] p-4 pb-[calc(5.75rem+env(safe-area-inset-bottom,0px))]"
+        className="sticky bottom-0 z-30 px-3 pt-2 pb-[calc(5.75rem+env(safe-area-inset-bottom,0px))]"
         data-testid="companion-composer"
       >
+        <div className="max-w-lg mx-auto rounded-3xl border border-[rgba(246,241,234,0.10)] bg-[#1D1A17]/96 backdrop-blur-md p-3">
         {audience !== "carer" && lowLoad && checkInDone && guidedStep?.status !== "active" && (
           <div className="max-w-lg mx-auto grid grid-cols-2 gap-2 mb-3">
             {FOGGY_QUICK_REPLIES.map((label) => (
@@ -1749,7 +1759,7 @@ const AICompanion = () => {
                     ? sendGuidedAction("where_was_i", { message: "Where was I?" })
                     : sendMessage(label === "Remember this" ? "Remember this: " : label)
                 }
-                className="min-h-[52px] rounded-xl border border-white/10 bg-white/[0.05] text-sm"
+                className="min-h-[52px] rounded-2xl border border-[rgba(246,241,234,0.10)] bg-[#25211D] text-sm text-cream"
               >
                 {label}
               </button>
@@ -1773,33 +1783,33 @@ const AICompanion = () => {
             data-testid="companion-chat-input"
             placeholder={isListening ? "Listening…" : audience === "carer" ? "Ask about caring for someone…" : "Talk to Phoenix…"}
             rows={audience === "carer" ? 2 : 1}
-            className={`flex-1 bg-white/[0.04] border rounded-xl px-4 py-3 text-white placeholder:text-white/55 text-[15px] resize-none focus:outline-none min-h-[48px] max-h-[120px] ${audience === "carer" ? "min-h-[64px]" : ""} ${isListening ? "border-orange-500/50 bg-orange-500/[0.06]" : "border-white/[0.08] focus:border-orange-500/30"}`}
+            className={`flex-1 bg-[#25211D] border rounded-2xl px-4 py-3 text-cream placeholder:text-cream-muted text-base resize-none focus:outline-none min-h-[48px] max-h-[120px] ${audience === "carer" ? "min-h-[64px]" : ""} ${isListening ? "border-terracotta/50 bg-terracotta/10" : "border-[rgba(246,241,234,0.10)] focus:border-terracotta/40"}`}
           />
-          <Button onClick={toggleListening} className={`rounded-xl min-h-[48px] min-w-[48px] px-3 ${isListening ? "bg-red-500/30 text-red-300 border border-red-500/30" : "bg-white/[0.04] text-white/40 border border-white/[0.08]"}`}>
+          <Button onClick={toggleListening} className={`rounded-2xl min-h-[48px] min-w-[48px] px-3 ${isListening ? "bg-red-500/30 text-red-200 border border-red-400/30" : "bg-[#25211D] text-cream-muted border border-[rgba(246,241,234,0.10)]"}`}>
             {isListening ? <MicOff className="w-4 h-4" /> : <Mic className="w-4 h-4" />}
           </Button>
-          <Button data-testid="companion-send" onClick={() => sendMessage()} disabled={!input.trim() || isLoading} className="rounded-xl bg-orange-500/20 hover:bg-orange-500/30 text-orange-300 border border-orange-500/20 min-h-[48px] px-4 disabled:opacity-30">
+          <Button data-testid="companion-send" onClick={() => sendMessage()} disabled={!input.trim() || isLoading} className="rounded-2xl bg-terracotta hover:bg-terracotta-soft text-[#1A1410] min-h-[48px] px-4 disabled:opacity-30">
             <Send className="w-4 h-4" />
           </Button>
         </div>
         <div className="max-w-lg mx-auto mt-2 flex items-center justify-between gap-2">
           {audience !== "carer" ? (
-            <button onClick={() => setShowMemory((v) => !v)} className="text-[11px] text-white/40 underline">Saved notes</button>
+            <button onClick={() => setShowMemory((v) => !v)} className="text-xs text-cream-muted underline min-h-[32px]">Saved notes</button>
           ) : (
-            <span className="text-[11px] text-white/40">Carer Support</span>
+            <span className="text-xs text-cream-muted">Carer Support</span>
           )}
-          <button onClick={() => setShowPrivacy((v) => !v)} className="text-[11px] text-white/40 underline">Privacy</button>
+          <button onClick={() => setShowPrivacy((v) => !v)} className="text-xs text-cream-muted underline min-h-[32px]">Privacy</button>
         </div>
         {audience !== "carer" && showMemory && (
-          <div className="max-w-lg mx-auto mt-2 rounded-xl border border-white/10 p-3 space-y-2">
+          <div className="max-w-lg mx-auto mt-2 rounded-2xl border border-[rgba(246,241,234,0.10)] p-3 space-y-2">
             {memory.length === 0 ? (
-              <p className="text-xs text-white/40">No saved notes yet.</p>
+              <p className="text-xs text-cream-muted">No saved notes yet.</p>
             ) : (
               memory.map((item) => (
-                <div key={item.id} className="flex items-start justify-between gap-2 text-xs text-white/70">
-                  <span><strong className="text-white/50">{item.kind}:</strong> {item.content}</span>
+                <div key={item.id} className="flex items-start justify-between gap-2 text-xs text-cream-muted">
+                  <span><strong className="text-cream">{item.kind}:</strong> {item.content}</span>
                   <button onClick={() => deleteMemory(item.id)} aria-label="Delete saved note">
-                    <Trash2 className="w-3.5 h-3.5 text-white/40" />
+                    <Trash2 className="w-3.5 h-3.5 text-cream-muted" />
                   </button>
                 </div>
               ))
@@ -1807,8 +1817,8 @@ const AICompanion = () => {
           </div>
         )}
         {showPrivacy && (
-          <div className="max-w-lg mx-auto mt-2 rounded-xl border border-white/10 p-3 space-y-2 text-[12px] text-white/60 leading-relaxed">
-            <p className="text-white/80 font-medium">{COMPANION_PRIVACY_NOTICE.title}</p>
+          <div className="max-w-lg mx-auto mt-2 rounded-2xl border border-[rgba(246,241,234,0.10)] p-3 space-y-2 text-[12px] text-cream-muted leading-relaxed">
+            <p className="text-cream font-medium">{COMPANION_PRIVACY_NOTICE.title}</p>
             <p>{COMPANION_PRIVACY_NOTICE.stored}</p>
             <p>{COMPANION_PRIVACY_NOTICE.retention}</p>
             <p>{COMPANION_PRIVACY_NOTICE.overseas}</p>
@@ -1819,9 +1829,10 @@ const AICompanion = () => {
             <p>{COMPANION_PRIVACY_NOTICE.carer}</p>
           </div>
         )}
-        <p className="text-[10px] text-white/20 text-center mt-2">
+        <p className="text-[11px] text-cream-muted/80 text-center mt-2">
           {MEDICAL_DISCLAIMER} Beta prototype.
         </p>
+        </div>
       </div>
     </div>
   );

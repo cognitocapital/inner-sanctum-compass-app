@@ -18,7 +18,27 @@ export default {
 			}
 		},
 		extend: {
+			fontFamily: {
+				sans: ['"Source Sans 3"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+				serif: ['Fraunces', '"Iowan Old Style"', 'Palatino', '"Palatino Linotype"', 'Georgia', 'serif'],
+			},
 			colors: {
+				canvas: '#141210',
+				surface: {
+					DEFAULT: '#1D1A17',
+					raised: '#25211D',
+				},
+				cream: {
+					DEFAULT: '#F6F1EA',
+					muted: '#B8AFA4',
+				},
+				terracotta: {
+					DEFAULT: '#D97742',
+					soft: '#E59560',
+				},
+				sage: '#8A9A84',
+				stone: '#9A9086',
+				hairline: 'rgba(246, 241, 234, 0.10)',
 				border: 'hsl(var(--border))',
 				input: 'hsl(var(--input))',
 				ring: 'hsl(var(--ring))',

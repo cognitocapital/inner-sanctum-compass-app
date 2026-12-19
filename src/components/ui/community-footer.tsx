@@ -16,10 +16,10 @@ export const CommunityFooter = () => {
 
   if (dismissed) {
     return (
-      <footer className="relative z-10 border-t border-white/[0.06] bg-black/20 backdrop-blur-sm">
+      <footer className="relative z-10 border-t border-[rgba(246,241,234,0.10)] bg-canvas">
         <div className="container mx-auto px-4 py-4 text-center">
-          <p className="text-xs text-white/30">
-            <Link to="/install" data-testid="footer-install-link" className="underline text-white/40 hover:text-white/70">
+          <p className="text-xs text-cream-muted">
+            <Link to="/install" data-testid="footer-install-link" className="underline text-cream-muted hover:text-cream">
               Add to home screen
             </Link>
             <span className="mx-2">·</span>
@@ -31,16 +31,16 @@ export const CommunityFooter = () => {
   }
 
   return (
-    <footer className="relative z-10 border-t border-white/[0.06] bg-black/20 backdrop-blur-sm">
+    <footer className="relative z-10 border-t border-[rgba(246,241,234,0.10)] bg-canvas">
       <div className="container mx-auto px-4 py-8 text-center max-w-2xl relative">
         <button
           onClick={() => { sessionStorage.setItem(STORAGE_KEY, "true"); setDismissed(true); }}
-          className="absolute top-3 right-3 text-white/30 hover:text-white/60 transition-colors p-1"
+          className="absolute top-3 right-3 text-cream-muted hover:text-cream min-h-[48px] min-w-[48px] flex items-center justify-center"
           aria-label="Dismiss"
         >
           <X className="w-4 h-4" />
         </button>
-        <p className="text-sm text-white/50 leading-relaxed mb-4">
+        <p className="text-sm text-cream-muted leading-relaxed mb-4">
           We're also building community on X where survivors share their journeys, wins, and quiet moments.
           <br className="hidden sm:block" />
           Come stand under the torch with us.
@@ -49,16 +49,16 @@ export const CommunityFooter = () => {
           href={X_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-white/[0.06] border border-orange-500/30 hover:border-orange-400/60 hover:bg-white/[0.1] transition-all duration-200 group"
+          className="inline-flex items-center gap-2.5 px-5 py-3 min-h-[48px] rounded-full bg-[#1D1A17] border border-[rgba(246,241,234,0.10)] hover:border-terracotta/40"
         >
-          <XIcon className="w-4 h-4 text-orange-400 group-hover:text-orange-300 transition-colors" />
-          <span className="text-sm font-medium text-orange-300 group-hover:text-orange-200 transition-colors">
+          <XIcon className="w-4 h-4 text-terracotta-soft" />
+          <span className="text-sm font-medium text-cream">
             @WhatajourneyTBI
           </span>
-          <ExternalLink className="w-3 h-3 text-white/30" />
+          <ExternalLink className="w-3 h-3 text-cream-muted" />
         </a>
-        <p className="text-xs text-white/30 mt-6">
-          <Link to="/install" data-testid="footer-install-link" className="underline text-white/40 hover:text-white/70">
+        <p className="text-xs text-cream-muted mt-6">
+          <Link to="/install" data-testid="footer-install-link" className="underline text-cream-muted hover:text-cream">
             Add to home screen
           </Link>
           <span className="mx-2">·</span>
@@ -74,11 +74,11 @@ export const XCommunityLink = ({ className }: { className?: string }) => (
     href={X_URL}
     target="_blank"
     rel="noopener noreferrer"
-    className={`group relative inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-white/[0.04] border border-white/[0.08] hover:border-orange-500/30 hover:bg-white/[0.08] transition-all duration-200 ${className || ""}`}
+    className={`group relative inline-flex items-center gap-2 px-3 py-2 min-h-[48px] rounded-2xl bg-[#1D1A17] border border-[rgba(246,241,234,0.10)] hover:border-terracotta/40 ${className || ""}`}
     title="Share your story, read others, and keep the torch lit together."
   >
-    <XIcon className="w-4 h-4 text-orange-400" />
-    <span className="text-xs text-white/60 group-hover:text-white/80 transition-colors">
+    <XIcon className="w-4 h-4 text-terracotta-soft" />
+    <span className="text-xs text-cream-muted group-hover:text-cream transition-colors">
       @WhatajourneyTBI
     </span>
   </a>

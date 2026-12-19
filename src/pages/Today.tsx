@@ -27,6 +27,14 @@ const MODULE_ROUTES: Record<string, string> = {
   incog: "/incog",
 };
 
+const greetingForHour = (hour: number) => {
+  if (hour < 5) return "Still here";
+  if (hour < 12) return "Good morning";
+  if (hour < 17) return "Good afternoon";
+  if (hour < 21) return "Good evening";
+  return "Good night";
+};
+
 const Today = () => {
   const navigate = useNavigate();
   const { user, isGuest } = useAuth();
@@ -74,8 +82,8 @@ const Today = () => {
   const weekData = getWeekData(safeWeek);
   const chapterTitle = weekData?.chapter; // may be undefined
   const flame = Math.max(0, Math.min(100, profile?.flame_strength ?? 0));
-  const flameScale = 0.85 + (flame / 100) * 0.5; // 0.85 → 1.35
-  const flameOpacity = 0.35 + (flame / 100) * 0.65; // 0.35 → 1.0
+  const flameOpacity = 0.45 + (flame / 100) * 0.45; // 0.45 → 0.90
+  const greeting = greetingForHour(new Date().getHours());
 
   const foggyDay = fogState === "foggy" || fogState === "wiped";
   const moduleRoute = foggyDay
@@ -92,50 +100,41 @@ const Today = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-gray-950 via-gray-900 to-gray-950 text-white">
+    <div className="min-h-screen bg-canvas text-cream">
       <SEOHead
         title="Today — Phoenix Journey"
         description="Your Phoenix Journey today: one gentle, suggested step for TBI recovery."
         path="/today"
       />
 
-      <div className="max-w-2xl mx-auto px-5 pt-10 pb-24 space-y-10">
-        {/* ── LAYER 1: ORIENTATION (ambient, non-tappable) ── */}
+      <div className="max-w-2xl mx-auto px-5 pt-8 pb-32 space-y-8">
         <section
           aria-label="Where you are"
-          className="flex flex-col items-center text-center select-none"
+          className="select-none"
         >
-          <div
-            aria-hidden="true"
-            className="mb-4"
-            style={{
-              transform: `scale(${flameScale})`,
-              opacity: flameOpacity,
-              transition: "transform 700ms ease, opacity 700ms ease",
-              filter: `drop-shadow(0 0 ${6 + flame * 0.18}px rgba(251,146,60,0.6))`,
-            }}
-          >
-            <Flame className="w-10 h-10 text-orange-300" />
+          <p className="font-serif text-3xl text-cream leading-tight">{greeting}</p>
+          <div className="mt-4 flex items-center gap-3 text-cream-muted">
+            <Flame
+              aria-hidden="true"
+              className="w-5 h-5 text-terracotta-soft"
+              style={{ opacity: flameOpacity }}
+            />
+            <p className="text-sm">
+              {chapterTitle ? `Chapter ${safeWeek} · ${chapterTitle}` : `Chapter ${safeWeek}`}
+            </p>
           </div>
-          <p className="text-[10px] tracking-[0.45em] uppercase text-orange-300/70 mb-2">
-            Inner flame
-          </p>
-          <p className="text-sm text-white/60 font-serif italic">
-            {chapterTitle ? `Chapter ${safeWeek} · ${chapterTitle}` : `Chapter ${safeWeek}`}
-          </p>
         </section>
 
-        {/* ── LAYER 2: THE ONE STEP (only primary action) ── */}
         <section aria-label="Your next step">
           {!checkInDone && (
             <div
               data-testid="today-fog-checkin"
-              className="rounded-2xl border border-orange-500/25 bg-gradient-to-br from-orange-500/10 via-orange-500/5 to-amber-500/5 backdrop-blur-xl p-6 sm:p-8"
+              className="rounded-3xl border border-[rgba(246,241,234,0.10)] bg-[#1D1A17] p-6 sm:p-8"
             >
-              <h2 className="text-2xl font-serif text-white leading-snug text-center">
+              <h2 className="text-2xl font-serif text-cream leading-snug text-center">
                 {TODAY_CHECKIN_PROMPT}
               </h2>
-              <p className="text-sm text-white/60 mt-3 text-center">
+              <p className="text-base text-cream-muted mt-3 text-center">
                 One tap is enough.
               </p>
               <div className="mt-6 grid grid-cols-2 gap-3">
@@ -145,7 +144,7 @@ const Today = () => {
                     type="button"
                     data-testid={`fog-option-${option.id}`}
                     onClick={() => handleFogCheckIn(option.id)}
-                    className="min-h-[56px] rounded-xl border border-white/15 bg-white/[0.06] text-lg text-white hover:bg-orange-500/15"
+                    className="min-h-[56px] rounded-full border border-[rgba(246,241,234,0.12)] bg-[#25211D] text-lg text-cream hover:bg-[#2C2722] hover:border-terracotta/40"
                   >
                     {option.label}
                   </button>
@@ -155,35 +154,35 @@ const Today = () => {
           )}
 
           {checkInDone && isLoading && (
-            <div className="rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-md p-8 text-center">
-              <div className="mx-auto mb-3 w-8 h-8 rounded-full border-2 border-orange-400/40 border-t-orange-300 animate-spin" />
-              <p className="text-sm text-white/60 font-serif italic">
+            <div className="rounded-3xl border border-[rgba(246,241,234,0.10)] bg-[#1D1A17] p-8 text-center">
+              <div className="mx-auto mb-3 w-8 h-8 rounded-full border-2 border-terracotta/30 border-t-terracotta-soft animate-spin" />
+              <p className="text-base text-cream-muted font-serif italic">
                 Phoenix is choosing your step…
               </p>
             </div>
           )}
 
           {checkInDone && !isLoading && (
-            <div className="rounded-2xl border border-orange-500/25 bg-gradient-to-br from-orange-500/10 via-orange-500/5 to-amber-500/5 backdrop-blur-xl shadow-[0_20px_60px_-25px_rgba(249,115,22,0.5)] p-6 sm:p-8">
-              <p className="text-[10px] tracking-[0.4em] uppercase text-orange-300/80 mb-3">
+            <div className="rounded-3xl border border-[rgba(246,241,234,0.10)] bg-[#1D1A17] p-6 sm:p-8">
+              <p className="text-xs tracking-[0.22em] uppercase text-terracotta-soft mb-3">
                 Your one step
               </p>
-              <h2 className="text-2xl font-serif text-white leading-snug">
+              <h2 className="text-[1.7rem] font-serif text-cream leading-snug">
                 {foggyDay ? "A single breath" : recommendation?.exercise || "A single breath"}
               </h2>
               {!foggyDay && recommendation && (
-                <p className="text-xs text-white/40 mt-2 tracking-wider uppercase">
+                <p className="text-sm text-cream-muted mt-2">
                   {recommendation.duration} min
                 </p>
               )}
-              <p className="text-sm text-white/70 font-serif italic mt-4 leading-relaxed">
+              <p className="text-base text-cream-muted mt-4 leading-relaxed">
                 {foggyNextStepCopy(fogState)}
               </p>
 
-              <div className="mt-6 flex flex-col sm:flex-row gap-3">
+              <div className="mt-7 flex flex-col sm:flex-row gap-3">
                 <Button
                   onClick={handleBegin}
-                  className="flex-1 h-12 bg-orange-500 hover:bg-orange-400 text-white font-medium shadow-[0_0_20px_rgba(251,146,60,0.35)]"
+                  className="flex-1 h-14 min-h-[56px] bg-terracotta hover:bg-terracotta-soft text-[#1A1410] font-semibold"
                 >
                   Begin
                   <ArrowRight className="w-4 h-4 ml-1" />
@@ -193,7 +192,7 @@ const Today = () => {
                     onClick={handleNotToday}
                     variant="ghost"
                     disabled={isLoading}
-                    className="flex-1 text-white/60 hover:text-white hover:bg-white/5"
+                    className="flex-1 min-h-[48px] text-cream-muted hover:text-cream hover:bg-[#25211D]"
                   >
                     <RefreshCw className={`w-4 h-4 mr-1 ${isLoading ? "animate-spin" : ""}`} />
                     Not today
@@ -204,16 +203,21 @@ const Today = () => {
           )}
         </section>
 
-        {/* ── Secondary affordance: Phoenix is one tap away, quieter than the one step ── */}
         {checkInDone && (
-          <section aria-label="Talk with Phoenix" className="pt-1">
+          <section aria-label="Talk with Phoenix">
             <Link
               to="/ai-companion"
               data-testid="today-talk-to-phoenix"
-              className="flex w-full min-h-[56px] items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/[0.06] px-4 text-base text-white/90 hover:bg-white/[0.1] hover:text-white transition-colors"
+              className="flex w-full min-h-[56px] items-center gap-3 rounded-3xl border border-[rgba(246,241,234,0.12)] bg-[#25211D] px-5 py-4 text-base text-cream hover:bg-[#2C2722] transition-colors"
             >
-              <MessageCircle className="w-5 h-5 text-orange-200" />
-              Talk to Phoenix
+              <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-terracotta/15 text-terracotta-soft">
+                <MessageCircle className="w-5 h-5" />
+              </span>
+              <span className="flex-1 text-left">
+                <span className="block font-medium">Talk to Phoenix</span>
+                <span className="block text-sm text-cream-muted">Whenever you need a quiet conversation.</span>
+              </span>
+              <ArrowRight className="w-4 h-4 text-cream-muted" />
             </Link>
           </section>
         )}

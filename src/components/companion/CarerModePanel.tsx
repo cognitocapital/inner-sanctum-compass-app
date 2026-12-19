@@ -24,10 +24,10 @@ export function AudienceToggle({
     <div className="grid grid-cols-2 gap-2" data-testid="audience-toggle">
       <button
         onClick={() => onAudience("survivor")}
-        className={`min-h-[56px] rounded-xl border text-base ${
+        className={`min-h-[56px] rounded-2xl border text-base text-cream ${
           audience === "survivor"
-            ? "border-orange-400/40 bg-orange-500/15"
-            : "border-white/10 bg-white/[0.05]"
+            ? "border-terracotta/40 bg-terracotta/15"
+            : "border-[rgba(246,241,234,0.10)] bg-[#25211D]"
         }`}
         data-testid="audience-survivor"
       >
@@ -35,10 +35,10 @@ export function AudienceToggle({
       </button>
       <button
         onClick={() => onAudience("carer")}
-        className={`min-h-[56px] rounded-xl border text-base ${
+        className={`min-h-[56px] rounded-2xl border text-base text-cream ${
           audience === "carer"
-            ? "border-orange-400/40 bg-orange-500/15"
-            : "border-white/10 bg-white/[0.05]"
+            ? "border-terracotta/40 bg-terracotta/15"
+            : "border-[rgba(246,241,234,0.10)] bg-[#25211D]"
         }`}
         data-testid="audience-carer"
       >
@@ -58,7 +58,7 @@ export function CarerModePanel({
       {audience === "carer" && (
         <>
           <div
-            className="sticky top-0 z-10 rounded-2xl border border-orange-400/25 bg-gray-950/95 px-4 py-3 text-sm text-orange-50 leading-relaxed"
+            className="sticky top-0 z-10 rounded-2xl border border-terracotta/25 bg-[#1D1A17]/95 px-4 py-3 text-sm text-cream leading-relaxed"
             data-testid="carer-privacy-banner"
           >
             {CARER_PRIVACY_BANNER}
@@ -68,7 +68,7 @@ export function CarerModePanel({
               <button
                 key={guide.id}
                 onClick={() => onGuide(guide)}
-                className="min-h-[56px] rounded-xl border border-white/10 bg-white/[0.05] px-4 text-left text-sm"
+                className="min-h-[56px] rounded-2xl border border-[rgba(246,241,234,0.10)] bg-[#25211D] px-4 text-left text-sm text-cream"
                 data-testid={`carer-guide-${guide.id}`}
               >
                 {guide.title}
@@ -80,7 +80,7 @@ export function CarerModePanel({
               <button
                 key={label}
                 onClick={() => onQuickReply(label)}
-                className="min-h-[52px] rounded-xl border border-white/10 bg-white/[0.05] text-sm"
+                className="min-h-[52px] rounded-2xl border border-[rgba(246,241,234,0.10)] bg-[#25211D] text-sm text-cream"
                 data-testid={`carer-quick-${label}`}
               >
                 {label}

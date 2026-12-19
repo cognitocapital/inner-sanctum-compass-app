@@ -14,10 +14,10 @@ export const ProtectedRoute = ({ children, requireAuth = true }: ProtectedRouteP
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-gradient-to-b from-gray-900 to-orange-900 flex items-center justify-center">
+      <div className="min-h-screen bg-canvas flex items-center justify-center">
         <div className="text-center space-y-4">
-          <Loader2 className="h-12 w-12 animate-spin text-orange-400 mx-auto" />
-          <p className="text-white/70">Loading your journey...</p>
+          <Loader2 className="h-12 w-12 animate-spin text-terracotta-soft mx-auto" />
+          <p className="text-cream-muted">Loading your journey...</p>
         </div>
       </div>
     );
