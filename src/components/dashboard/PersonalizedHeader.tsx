@@ -38,7 +38,6 @@ export const PersonalizedHeader = ({ userName }: PersonalizedHeaderProps) => {
   const xpForNextLevel = level * 100;
   const currentLevelXp = totalXp % xpForNextLevel;
   const xpProgress = (currentLevelXp / xpForNextLevel) * 100;
-  const streak = progress?.current_streak || 0;
   const levelName = getLevelName(level);
 
   const getGreeting = () => {
@@ -117,8 +116,8 @@ export const PersonalizedHeader = ({ userName }: PersonalizedHeaderProps) => {
                 <Flame className="w-4 h-4 text-orange-400" />
               </div>
               <div>
-                <div className="text-lg font-bold text-white">{streak}</div>
-                <div className="text-xs text-white/50">Day Streak</div>
+                <div className="text-lg font-bold text-white">{level}</div>
+                <div className="text-xs text-white/50">Level</div>
               </div>
             </div>
             

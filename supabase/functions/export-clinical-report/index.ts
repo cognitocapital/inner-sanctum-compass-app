@@ -378,8 +378,8 @@ function generateHTMLReport(report: ReportData): string {
         <div class="label">Total XP</div>
       </div>
       <div class="stat">
-        <div class="value">${report.progress.currentStreak}</div>
-        <div class="label">Day Streak</div>
+        <div class="value">${report.sessionSummary.totalSessions}</div>
+        <div class="label">Practices logged</div>
       </div>
       <div class="stat">
         <div class="value">${report.sessionSummary.totalSessions}</div>

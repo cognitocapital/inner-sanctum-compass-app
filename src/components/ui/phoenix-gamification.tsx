@@ -263,7 +263,7 @@ export const StreakDisplay = ({ days, accentColor = "orange" }: StreakDisplayPro
       </div>
       <div>
         <div className="text-2xl font-bold">{days}</div>
-        <div className="text-xs text-muted-foreground">Day Streak</div>
+        <div className="text-xs text-muted-foreground">Sessions completed</div>
       </div>
     </div>
   );

@@ -4,7 +4,6 @@ import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
-import { useUserProgress } from "@/hooks/use-user-progress";
 import { useOverallProgress } from "@/hooks/use-module-progress";
 import { 
   LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,
@@ -15,6 +14,7 @@ import {
   Activity, Target, Award, Flame
 } from "lucide-react";
 import { format, subDays, parseISO } from "date-fns";
+import { returningPracticeCopy } from "@/lib/calmProgress";
 
 interface CheckinData {
   check_date: string;
@@ -27,7 +27,6 @@ const COLORS = ['#f97316', '#8b5cf6', '#06b6d4', '#22c55e', '#f43f5e'];
 
 export const InsightsDashboard = () => {
   const { user } = useAuth();
-  const { progress } = useUserProgress();
   const { stats } = useOverallProgress();
   const [checkinData, setCheckinData] = useState<CheckinData[]>([]);
   const [moduleBreakdown, setModuleBreakdown] = useState<{name: string; value: number}[]>([]);
@@ -116,27 +115,27 @@ export const InsightsDashboard = () => {
           Recovery Insights
         </h2>
         <p className="text-white/60 mt-1">
-          Track your progress and understand your recovery patterns
+          {returningPracticeCopy()}
         </p>
       </div>
 
       {/* Quick Stats Grid */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <Card className="bg-gradient-to-br from-orange-500/10 to-red-500/10 border-orange-500/20">
+        <Card className="bg-gray-950/80 bg-gradient-to-br from-orange-500/10 to-red-500/10 border-orange-500/20">
           <CardContent className="p-4">
             <div className="flex items-center gap-3">
               <div className="p-2 rounded-lg bg-orange-500/20">
                 <Flame className="w-5 h-5 text-orange-400" />
               </div>
               <div>
-                <div className="text-2xl font-bold text-white">{progress?.current_streak || 0}</div>
-                <div className="text-xs text-white/50">Day Streak</div>
+                <div className="text-2xl font-bold text-white">{stats.totalSessions}</div>
+                <div className="text-xs text-white/50">Practices logged</div>
               </div>
             </div>
           </CardContent>
         </Card>
 
-        <Card className="bg-gradient-to-br from-purple-500/10 to-pink-500/10 border-purple-500/20">
+        <Card className="bg-gray-950/80 bg-gradient-to-br from-purple-500/10 to-pink-500/10 border-purple-500/20">
           <CardContent className="p-4">
             <div className="flex items-center gap-3">
               <div className="p-2 rounded-lg bg-purple-500/20">
@@ -150,7 +149,7 @@ export const InsightsDashboard = () => {
           </CardContent>
         </Card>
 
-        <Card className="bg-gradient-to-br from-cyan-500/10 to-blue-500/10 border-cyan-500/20">
+        <Card className="bg-gray-950/80 bg-gradient-to-br from-cyan-500/10 to-blue-500/10 border-cyan-500/20">
           <CardContent className="p-4">
             <div className="flex items-center gap-3">
               <div className="p-2 rounded-lg bg-cyan-500/20">
@@ -164,15 +163,15 @@ export const InsightsDashboard = () => {
           </CardContent>
         </Card>
 
-        <Card className="bg-gradient-to-br from-emerald-500/10 to-green-500/10 border-emerald-500/20">
+        <Card className="bg-gray-950/80 bg-gradient-to-br from-emerald-500/10 to-green-500/10 border-emerald-500/20">
           <CardContent className="p-4">
             <div className="flex items-center gap-3">
               <div className="p-2 rounded-lg bg-emerald-500/20">
                 <Target className="w-5 h-5 text-emerald-400" />
               </div>
               <div>
-                <div className="text-2xl font-bold text-white">{stats.totalSessions}</div>
-                <div className="text-xs text-white/50">Sessions</div>
+                <div className="text-2xl font-bold text-white">{checkinData.length}</div>
+                <div className="text-xs text-white/50">Check-ins</div>
               </div>
             </div>
           </CardContent>

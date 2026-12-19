@@ -8,6 +8,7 @@ import ChapterNavArrows from "@/components/ui/chapter-nav-arrows";
 import PageAudioPlayer from "@/components/ui/page-audio-player";
 import chapter5Hero from "@/assets/chapter5-hero.jpg";
 import chapter5Audio from "@/assets/chapter5.mp3.asset.json";
+import ChapterEndNav from "@/components/book/ChapterEndNav";
 
 const Chapter5 = () => {
   useEffect(() => { window.scrollTo(0, 0); }, []);
@@ -94,20 +95,7 @@ const Chapter5 = () => {
 
           </div>
 
-          <div className="flex flex-col sm:flex-row justify-between items-center gap-4 mt-12 pt-8 border-t border-white/10">
-            <Button asChild variant="outline" className="border-white/20 bg-white/5 text-white hover:bg-white/10 hover:border-amber-400/50 hover:text-amber-300 transition-all duration-300">
-                <Link to="/chapter-4">
-                  <ArrowLeft className="mr-2 h-4 w-4" />
-                  Previous Chapter
-                </Link>
-              </Button>
-            <Button asChild className="bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-black font-semibold shadow-[0_0_30px_rgba(245,158,11,0.4)] hover:shadow-[0_0_40px_rgba(245,158,11,0.6)] transition-all duration-300 hover:scale-105">
-                <Link to="/chapter-6">
-                  Next Chapter
-                  <ArrowRight className="ml-2 h-4 w-4" />
-                </Link>
-              </Button>
-          </div>
+          <ChapterEndNav chapterNumber={5} />
         </article>
       </div>
     </div>

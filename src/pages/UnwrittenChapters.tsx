@@ -12,7 +12,7 @@ import {
   Sparkles, MessageCircle, Calendar, Award, Flame
 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
-import { usePhoenixGamification, StreakDisplay, FeatherCount } from "@/components/ui/phoenix-gamification";
+import { usePhoenixGamification, FeatherCount } from "@/components/ui/phoenix-gamification";
 import EvidenceBadge from "@/components/clinical/EvidenceBadge";
 import NestVisualization from "@/components/circle/NestVisualization";
 import ProfileQuiz from "@/components/circle/ProfileQuiz";
@@ -125,7 +125,7 @@ const UnwrittenChapters = () => {
   const [selectedConnection, setSelectedConnection] = useState<string | null>(null);
   
   const { toast } = useToast();
-  const { state: gamification, addXp, incrementStreak } = usePhoenixGamification();
+  const { state: gamification, addXp } = usePhoenixGamification();
 
   // Load data from localStorage
   useEffect(() => {
@@ -197,7 +197,6 @@ const UnwrittenChapters = () => {
     setNewStory({ title: "", author: "", content: "", category: "recovery" });
     setIsWriting(false);
     addXp(30, "Shared story");
-    incrementStreak();
 
     toast({
       title: "Your chapter has been shared! 📖",
@@ -306,7 +305,6 @@ const UnwrittenChapters = () => {
             </Link>
           </Button>
           <div className="flex items-center gap-4">
-            <StreakDisplay days={gamification.streakDays} />
             <FeatherCount count={gamification.feathers} />
           </div>
         </div>

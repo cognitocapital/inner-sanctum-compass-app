@@ -8,7 +8,7 @@ import {
 import { cn } from "@/lib/utils";
 
 interface MindGamificationProps {
-  streak: number;
+  sessionsLogged: number;
   totalXP: number;
   level: number;
   achievements: Achievement[];
@@ -43,17 +43,17 @@ const levelThresholds = [0, 100, 300, 600, 1000, 1500, 2200, 3000, 4000, 5500, 7
 
 export const defaultAchievements: Achievement[] = [
   { id: 'first_assessment', name: 'First Steps', description: 'Complete your first assessment', icon: 'star', earned: false, category: 'milestone' },
-  { id: 'week_streak', name: 'Consistent Mind', description: '7-day assessment streak', icon: 'flame', earned: false, category: 'consistency' },
+  { id: 'week_streak', name: 'Consistent Mind', description: 'Complete 7 assessments', icon: 'flame', earned: false, category: 'consistency' },
   { id: 'phq9_improve', name: 'Mood Rising', description: 'PHQ-9 score improved by 3+ points', icon: 'trophy', earned: false, category: 'cognitive' },
   { id: 'moca_normal', name: 'Cognitive Champion', description: 'Achieve normal MoCA score (26+)', icon: 'brain', earned: false, category: 'ninds' },
   { id: 'game_master', name: 'N-Back Master', description: 'Score 90%+ on 3-Back game', icon: 'zap', earned: false, category: 'cognitive' },
-  { id: 'monthly_streak', name: 'Phoenix Rising', description: '30-day tracking streak', icon: 'crown', earned: false, category: 'consistency' },
+  { id: 'monthly_streak', name: 'Phoenix Rising', description: 'Log 30 practices', icon: 'crown', earned: false, category: 'consistency' },
   { id: 'all_assessments', name: 'Full Battery', description: 'Complete all 4 clinical assessments', icon: 'medal', earned: false, category: 'milestone' },
   { id: 'ninds_target', name: 'NINDS Aligned', description: 'Meet all 2025 NINDS normative targets', icon: 'target', earned: false, category: 'ninds' }
 ];
 
 export const MindGamification = ({
-  streak,
+  sessionsLogged,
   totalXP,
   level,
   achievements,
@@ -99,7 +99,7 @@ export const MindGamification = ({
       {/* Stats Row */}
       <div className="grid grid-cols-3 gap-3">
         {[
-          { icon: Flame, value: streak, label: "Day Streak", color: "text-amber-400" },
+          { icon: Flame, value: sessionsLogged, label: "Practices logged", color: "text-amber-400" },
           { icon: Target, value: `${weeklyGoal.current}/${weeklyGoal.target}`, label: "Weekly Goal", color: "text-cyan-400" },
           { icon: Award, value: `${earnedAchievements.length}/${achievements.length}`, label: "Badges", color: "text-purple-400" },
         ].map(stat => (

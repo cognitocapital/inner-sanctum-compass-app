@@ -38,8 +38,8 @@ const allAchievements: Achievement[] = [
   { id: "memory_master", name: "Memory Keeper", description: "Complete 10 memory exercises", icon: "🧠", xpReward: 100 },
   { id: "exec_master", name: "Strategic Mind", description: "Complete 10 executive exercises", icon: "🎲", xpReward: 100 },
   { id: "comm_master", name: "Social Star", description: "Complete 10 communication exercises", icon: "💬", xpReward: 100 },
-  { id: "streak_7", name: "Week Warrior", description: "7-day training streak", icon: "🔥", xpReward: 150 },
-  { id: "streak_30", name: "Monthly Champion", description: "30-day training streak", icon: "🏆", xpReward: 500 },
+  { id: "streak_7", name: "Week Warrior", description: "Complete 7 training sessions", icon: "🔥", xpReward: 150 },
+  { id: "streak_30", name: "Monthly Champion", description: "Complete 30 training sessions", icon: "🏆", xpReward: 500 },
   { id: "all_domains", name: "Complete Brain", description: "Train all 4 domains in one day", icon: "🌟", xpReward: 200 },
   { id: "nback_pro", name: "N-Back Pro", description: "Score 80+ on N-Back game", icon: "🎮", xpReward: 75 },
   { id: "incog_aligned", name: "Evidence Based", description: "Complete 5 Level A exercises", icon: "📊", xpReward: 150 }
@@ -121,24 +121,14 @@ const NeuroArsenalGamification = ({ stats, onExportReport, className }: NeuroArs
           </p>
         </div>
 
-        {/* Streak */}
+        {/* Practices logged — gaps are fine */}
         <div className="flex items-center justify-between p-2 rounded-lg bg-orange-500/10 border border-orange-500/20">
           <div className="flex items-center gap-2">
             <Flame className="w-5 h-5 text-orange-400" />
             <div>
-              <p className="text-sm font-medium">{stats.streak} Day Streak</p>
-              <p className="text-xs text-muted-foreground">Keep training daily!</p>
+              <p className="text-sm font-medium">Practice when it suits you</p>
+              <p className="text-xs text-muted-foreground">Gaps are fine. Come back whenever you're ready.</p>
             </div>
-          </div>
-          <div className="flex gap-1">
-            {[...Array(7)].map((_, i) => (
-              <div
-                key={i}
-                className={`w-2 h-2 rounded-full ${
-                  i < stats.streak % 7 ? 'bg-orange-400' : 'bg-muted'
-                }`}
-              />
-            ))}
           </div>
         </div>
 

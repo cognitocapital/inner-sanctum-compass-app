@@ -33,7 +33,7 @@ const MindTraining = () => {
   const { user, isGuest } = useAuth();
   const { logSession } = useSessionLogger();
   const { progress: moduleProgress, isLoading: moduleLoading, refetch: refetchModule } = useModuleProgress("mind");
-  const { progress: userProgress, addXp, incrementStreak } = useUserProgress();
+  const { progress: userProgress } = useUserProgress();
   
   const [activeTab, setActiveTab] = useState("overview");
   const [assessmentResults, setAssessmentResults] = useState<AssessmentResult[]>([]);
@@ -185,7 +185,7 @@ const MindTraining = () => {
       },
       userProgress: userProgress ? {
         level: userProgress.current_level,
-        streak: userProgress.current_streak,
+        sessions: moduleProgress.totalSessions,
         totalXP: userProgress.total_xp,
       } : null,
     };
@@ -202,7 +202,7 @@ const MindTraining = () => {
   };
 
   const level = userProgress?.current_level || Math.floor((moduleProgress.totalXp || 0) / 200) + 1;
-  const streak = userProgress?.current_streak || 0;
+  const sessionsLogged = moduleProgress.totalSessions || 0;
   const totalXP = userProgress?.total_xp || moduleProgress.totalXp || 0;
 
   const cognitiveData = assessmentResults.map(r => ({
@@ -345,11 +345,11 @@ const MindTraining = () => {
               Validated assessments, adaptive training, and trend-tracking — built to be shared with your clinician.
             </p>
 
-            {/* Streak + AI Companion quick bar */}
+            {/* Practices + AI Companion quick bar */}
             <div className="flex items-center justify-center flex-wrap gap-3 mt-8">
               <div className="flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/15 backdrop-blur-sm">
                 <Flame className="h-4 w-4 text-amber-400" />
-                <span className="text-amber-200 text-sm font-medium">{streak} day streak</span>
+                <span className="text-amber-200 text-sm font-medium">{sessionsLogged} practices logged</span>
               </div>
               <Button
                 asChild
@@ -442,7 +442,7 @@ const MindTraining = () => {
             <div className="grid md:grid-cols-2 gap-6">
               {/* Gamification card */}
               <MindGamification
-                streak={streak}
+                sessionsLogged={sessionsLogged}
                 totalXP={totalXP}
                 level={level}
                 achievements={defaultAchievements}

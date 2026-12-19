@@ -113,10 +113,9 @@ export const HeartGarden = ({ entries, streakDays, className, maxPlants = 30 }: 
             style={{ filter: 'drop-shadow(0 0 20px rgba(236, 72, 153, 0.6))' }}
           />
           
-          {/* Streak indicator */}
-          {streakDays > 0 && (
+          {entries > 0 && (
             <div className="absolute -top-2 -right-2 bg-amber-500 text-white text-xs font-bold rounded-full w-6 h-6 flex items-center justify-center">
-              {streakDays}
+              {entries}
             </div>
           )}
         </div>
@@ -154,7 +153,7 @@ export const HeartGarden = ({ entries, streakDays, className, maxPlants = 30 }: 
         </div>
         <div className="flex items-center gap-1">
           <Star className="w-4 h-4 text-amber-400" />
-          <span>{streakDays} day streak</span>
+          <span>{entries} entries logged</span>
         </div>
       </div>
     </div>
