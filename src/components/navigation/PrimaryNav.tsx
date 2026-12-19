@@ -18,7 +18,7 @@ const TABS: Tab[] = [
 ];
 
 // Hide the primary nav on public entry surfaces.
-const HIDE_ON = new Set<string>(["/", "/auth", "/ai-companion"]);
+const HIDE_ON = new Set<string>(["/", "/auth"]);
 
 export const PrimaryNav = () => {
   const { pathname } = useLocation();
@@ -27,6 +27,7 @@ export const PrimaryNav = () => {
   return (
     <nav
       aria-label="Primary"
+      data-testid="primary-nav"
       className="fixed bottom-0 left-0 right-0 z-50 bg-gray-900/95 backdrop-blur-lg border-t border-orange-500/30"
     >
       <div className="flex items-center justify-around py-2 px-1 safe-area-pb max-w-2xl mx-auto">

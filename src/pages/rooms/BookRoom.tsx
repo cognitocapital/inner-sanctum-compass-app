@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Headphones, BookOpen } from "lucide-react";
+import { Headphones, BookOpen, MessageCircle } from "lucide-react";
 import SEOHead from "@/components/seo/SEOHead";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -22,8 +22,9 @@ const CHAPTERS: Entry[] = Array.from({ length: 21 }, (_, i) => ({
 }));
 
 const openAudiobook = (chapterId?: string) => {
-  if (typeof window !== "undefined" && (window as any).openAudiobook) {
-    (window as any).openAudiobook(chapterId);
+  const opener = (window as Window & { openAudiobook?: (chapterId?: string) => void }).openAudiobook;
+  if (typeof window !== "undefined" && opener) {
+    opener(chapterId);
   }
 };
 
@@ -66,6 +67,18 @@ const BookRoom = () => {
             <Headphones size={16} className="mr-2" /> Listen to Audiobook
           </Button>
         </header>
+
+        <Card className="p-4 bg-gray-900/60 border-orange-500/25 space-y-3">
+          <p className="text-sm text-white/70 leading-relaxed">
+            Chapter 16 practices sit with Phoenix. One tap opens Guided Sessions.
+          </p>
+          <Button asChild className="w-full min-h-[56px] bg-orange-500 hover:bg-orange-400 text-white">
+            <Link to="/ai-companion?sessions=1" data-testid="book-guided-sessions">
+              <MessageCircle size={18} className="mr-2" />
+              Open Guided Sessions
+            </Link>
+          </Button>
+        </Card>
 
         <section className="space-y-3">
           <h2 className="text-sm uppercase tracking-wider text-orange-400/80 font-semibold">Front Matter</h2>

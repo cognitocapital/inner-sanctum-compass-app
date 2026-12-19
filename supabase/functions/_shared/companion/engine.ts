@@ -135,7 +135,7 @@ function guidedResult(
 ): CompanionTurnResult {
   const guarded = applyMedicalGuard(input.message, reply);
   const safeReply = sanitizeColdReply(guarded.reply, {
-    clearance: asClearance(input.coldClearance),
+    clearance: asClearance(input.coldClearance, input.now),
     isGuest: input.isGuest,
     fogState: input.fogState,
   });
@@ -433,7 +433,7 @@ export async function runCompanionTurn(
     return crisisResult(input, backupCrisis.matched, savedMemory, now);
   }
 
-  const clearance = asClearance(input.coldClearance);
+  const clearance = asClearance(input.coldClearance, input.now);
   const iceBathHandled = handleIceBathTurn(input, reply, usedDeterministicPath, clearance);
   reply = iceBathHandled.reply;
   usedDeterministicPath = iceBathHandled.usedDeterministicPath;
@@ -464,9 +464,9 @@ export async function runCompanionTurn(
   };
 }
 
-function asClearance(value: unknown): ColdClearanceRecord | null {
+function asClearance(value: unknown, now?: Date): ColdClearanceRecord | null {
   if (!value || typeof value !== "object") return null;
-  return normalizeColdClearance(value as ColdClearanceRecord);
+  return normalizeColdClearance(value as ColdClearanceRecord, now ?? new Date());
 }
 
 function handleIceBathTurn(
