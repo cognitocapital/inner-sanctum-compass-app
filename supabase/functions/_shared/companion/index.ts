@@ -15,3 +15,10 @@ export * from "./reminderStore.ts";
 export * from "./appointmentSummary.ts";
 export * from "./appointmentSummaryStore.ts";
 export * from "./carerMode.ts";
+export {
+  launchpadStarters,
+  chunkReplyForStream,
+  buildAgenticPayload,
+  COMPANION_BOOK_CHAPTERS,
+} from "./actions.ts";
+export type { CompanionLaunchpadStarter, AgenticPayload } from "./actions.ts";

@@ -15,3 +15,10 @@ export * from "./reminderStore";
 export * from "./appointmentSummary";
 export * from "./appointmentSummaryStore";
 export * from "./carerMode";
+export {
+  launchpadStarters,
+  chunkReplyForStream,
+  buildAgenticPayload,
+  COMPANION_BOOK_CHAPTERS,
+} from "./actions";
+export type { CompanionLaunchpadStarter, AgenticPayload } from "./actions";

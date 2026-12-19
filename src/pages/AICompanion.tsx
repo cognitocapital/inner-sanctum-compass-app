@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft, Home, Send, Flame, Loader2, Mic, MicOff, Volume2, VolumeX, VolumeOff, Trash2 } from "lucide-react";
+import { ArrowLeft, Home, Send, Flame, Volume2, VolumeX, VolumeOff, Trash2 } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
@@ -12,7 +12,10 @@ import { CrisisSupport } from "@/components/ui/crisis-support";
 import { COMPANION_PRIVACY_NOTICE, MEDICAL_DISCLAIMER } from "@/lib/companion/privacy";
 import { FOGGY_QUICK_REPLIES, isLowLoad } from "@/lib/companion/fog";
 import { openingReply } from "@/lib/companion/session";
-import type { CheckInRecord, ClinicianLink, CrisisContact, FogState, MemoryItem } from "@/lib/companion/types";
+import { chunkReplyForStream, launchpadStarters } from "@/lib/companion/actions";
+import type { CheckInRecord, ClinicianLink, CompanionActionCard, CrisisContact, FogState, MemoryItem } from "@/lib/companion/types";
+import { CompanionLaunchpad } from "@/components/companion/CompanionLaunchpad";
+import { CompanionActionCards, PhoenixThinking, SuggestedReplyChips } from "@/components/companion/CompanionActionCards";
 import { CRISIS_CONTACTS } from "@/lib/companion/types";
 import { GuidedSessionsPanel } from "@/components/companion/GuidedSessionsPanel";
 import { RemindersPanel } from "@/components/companion/RemindersPanel";
@@ -107,7 +110,14 @@ import {
   type ReminderStoreState,
 } from "@/lib/companion/reminderStore";
 
-type Msg = { role: "user" | "assistant"; content: string };
+type Msg = {
+  role: "user" | "assistant";
+  content: string;
+  suggestedReplies?: string[];
+  actionCards?: CompanionActionCard[];
+};
+
+const GUEST_MEMORY_KEY = "phoenix_companion_guest_memory";
 
 const COMPANION_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/phoenix-companion`;
 
@@ -138,6 +148,8 @@ const AICompanion = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [historyLoaded, setHistoryLoaded] = useState(false);
   const [isListening, setIsListening] = useState(false);
+  const [voicePreview, setVoicePreview] = useState("");
+  const [speechSupported, setSpeechSupported] = useState(true);
   const [speakingIdx, setSpeakingIdx] = useState<number | null>(null);
   const [autoRead, setAutoRead] = useState(false);
   const [pastMessages, setPastMessages] = useState<Msg[]>([]);
@@ -183,6 +195,7 @@ const AICompanion = () => {
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const recognitionRef = useRef<{ start: () => void; stop: () => void; abort: () => void } | null>(null);
   const lastReadIdxRef = useRef<number>(-1);
+  const pendingVoiceSendRef = useRef<string | null>(null);
 
   const stripMarkdown = (md: string) =>
     md.replace(/[#*_~`>[\]()!-]/g, "").replace(/\n+/g, ". ").trim();
@@ -216,7 +229,11 @@ const AICompanion = () => {
       webkitSpeechRecognition?: new () => SpeechRecognitionLike;
     };
     const SpeechRecognition = speechWindow.SpeechRecognition || speechWindow.webkitSpeechRecognition;
-    if (!SpeechRecognition) return;
+    if (!SpeechRecognition) {
+      setSpeechSupported(false);
+      return;
+    }
+    setSpeechSupported(true);
     const recognition = new SpeechRecognition();
     recognition.continuous = true;
     recognition.interimResults = true;
@@ -225,6 +242,7 @@ const AICompanion = () => {
       let transcript = "";
       for (let i = 0; i < event.results.length; i++) transcript += event.results[i][0].transcript;
       setInput(transcript);
+      setVoicePreview(transcript);
     };
     recognition.onerror = (event: { error: string }) => {
       setIsListening(false);
@@ -232,7 +250,14 @@ const AICompanion = () => {
         toast({ title: "Microphone blocked", description: "Please allow microphone access in your browser settings.", variant: "destructive" });
       }
     };
-    recognition.onend = () => setIsListening(false);
+    recognition.onend = () => {
+      setIsListening(false);
+      setVoicePreview((current) => {
+        const spoken = current.trim();
+        if (spoken) pendingVoiceSendRef.current = spoken;
+        return spoken;
+      });
+    };
     recognitionRef.current = recognition;
     return () => recognition.abort();
   }, [toast]);
@@ -241,6 +266,7 @@ const AICompanion = () => {
     if (!user) {
       restoreLocalCheckIn();
       setCheckInHistory(loadLocalCheckInHistory());
+      setMemory(loadGuestMemory());
       const local = parseSession(localStorage.getItem(GUIDED_SESSION_STORAGE_KEY));
       if (local) applySession(local);
       const localReminders = ensureReminderDefaults(
@@ -321,6 +347,16 @@ const AICompanion = () => {
   }, [user]);
 
   useEffect(() => {
+    if (isListening || isLoading) return;
+    const spoken = pendingVoiceSendRef.current;
+    if (!spoken) return;
+    pendingVoiceSendRef.current = null;
+    setVoicePreview("");
+    void sendMessage(spoken);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isListening, isLoading]);
+
+  useEffect(() => {
     if (!historyLoaded || !checkInDone) return;
     const ctx = searchParams.get("context");
     if (ctx && messages.length === 0) {
@@ -367,7 +403,7 @@ const AICompanion = () => {
   useEffect(() => {
     if (guidedStep) return;
     if (audience === "carer") return;
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+    chatScrollRef.current?.scrollTo({ top: chatScrollRef.current.scrollHeight, behavior: "smooth" });
   }, [messages, audience, crisisActive, guidedStep]);
 
   const restoreLocalCheckIn = () => {
@@ -648,16 +684,21 @@ const AICompanion = () => {
   };
 
   const deleteMemory = async (id: string) => {
+    setMemory((prev) => {
+      const next = prev.filter((item) => item.id !== id);
+      if (!user) localStorage.setItem(GUEST_MEMORY_KEY, JSON.stringify(next));
+      return next;
+    });
+    if (!user) return;
     await supabase
       .from("companion_memory")
       .update({ deleted_at: new Date().toISOString() })
       .eq("id", id);
-    setMemory((prev) => prev.filter((item) => item.id !== id));
   };
 
   const toggleListening = () => {
     if (!recognitionRef.current) {
-      toast({ title: "Not supported", description: "Voice input isn't available in this browser. Try Chrome or Safari.", variant: "destructive" });
+      toast({ title: "Voice isn't available here", description: "You can still type, or tap a card. Try Chrome or Safari for Tap to talk.", variant: "destructive" });
       return;
     }
     if (isListening) {
@@ -665,6 +706,7 @@ const AICompanion = () => {
       setIsListening(false);
     } else {
       setInput("");
+      setVoicePreview("");
       recognitionRef.current.start();
       setIsListening(true);
     }
@@ -691,27 +733,23 @@ const AICompanion = () => {
       const session = await supabase.auth.getSession();
       const token = session.data.session?.access_token;
       if (!token) {
-        if (audience === "carer") {
-          const local = await runCompanionTurn({
-            userId: "guest",
-            displayName: "Friend",
-            message: text,
-            history: carerMessages,
-            memory: [],
-            linkedClinicians: [],
-            carerMode: true,
-          });
-          if (local.crisis) {
-            setCrisisActive(true);
-            setCrisisContacts(local.crisisContacts.length ? local.crisisContacts : CRISIS_CONTACTS);
-          }
-          setCarerMessages((prev) => [...prev, { role: "assistant", content: local.reply }]);
-          setIsLoading(false);
-          return;
+        const local = await runCompanionTurn({
+          userId: "guest",
+          displayName: "Friend",
+          message: text,
+          history: audience === "carer" ? carerMessages : messages,
+          fogState: audience === "carer" ? null : fogState,
+          memory: audience === "carer" ? [] : memory,
+          linkedClinicians: [],
+          carerMode: audience === "carer",
+          isGuest: true,
+          coldClearance: audience === "carer" ? null : readColdClearance(localStorage),
+        });
+        if (local.crisis) {
+          setCrisisActive(true);
+          setCrisisContacts(local.crisisContacts.length ? local.crisisContacts : CRISIS_CONTACTS);
         }
-        const message = "Please sign in to chat with Phoenix. Guest mode can look around, but replies need an account.";
-        setChatError(message);
-        toast({ title: "Sign in required", description: message, variant: "destructive" });
+        await revealAssistantReply(local, audience === "carer" ? "carer" : "survivor");
         setIsLoading(false);
         return;
       }
@@ -720,7 +758,7 @@ const AICompanion = () => {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          Accept: "application/json",
+          Accept: "text/event-stream",
           Authorization: `Bearer ${token}`,
           apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
         },
@@ -729,7 +767,7 @@ const AICompanion = () => {
           fogState: audience === "carer" ? null : fogState,
           freshChat: audience !== "carer" && messages.every((msg) => msg.role === "assistant"),
           useSessionHistory: true,
-          responseFormat: "json",
+          responseFormat: "sse",
           guidedSession: audience === "carer" ? null : guidedSession,
           carerMode: audience === "carer",
           coldClearance: audience === "carer" ? null : readColdClearance(localStorage),
@@ -752,7 +790,14 @@ const AICompanion = () => {
         return;
       }
 
-      const payload = await resp.json();
+      const payload = await readCompanionResponse(resp, (partial) => {
+        const draft: Msg = { role: "assistant", content: partial };
+        if (audience === "carer") {
+          setCarerMessages((prev) => replaceTrailingAssistant(prev, draft));
+        } else {
+          setMessages((prev) => replaceTrailingAssistant(prev, draft));
+        }
+      });
       const reply = payload.reply || payload.choices?.[0]?.message?.content || "";
       if (payload.crisis) {
         setCrisisActive(true);
@@ -764,11 +809,20 @@ const AICompanion = () => {
       }
       if (payload.recap && audience !== "carer") setRecap(payload.recap);
       if (reply) {
+        const assistantMsg: Msg = {
+          role: "assistant",
+          content: reply,
+          suggestedReplies: payload.crisis ? [] : payload.suggestedReplies || [],
+          actionCards: payload.crisis ? [] : payload.actionCards || [],
+        };
         if (audience === "carer") {
-          setCarerMessages((prev) => [...prev, { role: "assistant", content: reply }]);
+          setCarerMessages((prev) => replaceTrailingAssistant(prev, assistantMsg));
         } else {
-          setMessages((prev) => [...prev, { role: "assistant", content: reply }]);
+          setMessages((prev) => replaceTrailingAssistant(prev, assistantMsg));
         }
+        window.setTimeout(() => {
+          chatScrollRef.current?.scrollTo({ top: chatScrollRef.current.scrollHeight, behavior: "smooth" });
+        }, 40);
       }
       if (audience !== "carer") await refreshMemory();
     } catch (e) {
@@ -777,6 +831,63 @@ const AICompanion = () => {
       toast({ title: "Connection error", description: "Couldn't reach Phoenix. Try again.", variant: "destructive" });
     } finally {
       setIsLoading(false);
+    }
+  };
+
+  const revealAssistantReply = async (
+    payload: {
+      reply: string;
+      crisis?: boolean;
+      suggestedReplies?: string[];
+      actionCards?: CompanionActionCard[];
+    },
+    target: "survivor" | "carer",
+  ) => {
+    const setter = target === "carer" ? setCarerMessages : setMessages;
+    setter((prev) => [...prev, { role: "assistant", content: "" }]);
+    let built = "";
+    for (const chunk of chunkReplyForStream(payload.reply)) {
+      built += chunk;
+      const snapshot = built;
+      setter((prev) => replaceTrailingAssistant(prev, { role: "assistant", content: snapshot }));
+      await wait(16);
+    }
+        setter((prev) =>
+      replaceTrailingAssistant(prev, {
+        role: "assistant",
+        content: payload.reply,
+        suggestedReplies: payload.crisis ? [] : payload.suggestedReplies || [],
+        actionCards: payload.crisis ? [] : payload.actionCards || [],
+      }),
+    );
+    window.setTimeout(() => {
+      chatScrollRef.current?.scrollTo({ top: chatScrollRef.current.scrollHeight, behavior: "smooth" });
+    }, 40);
+  };
+
+  const saveCompanionNote = async (content: string) => {
+    const item: MemoryItem = {
+      id: `mem_${Math.random().toString(36).slice(2, 10)}`,
+      kind: "remember",
+      content,
+      createdAt: new Date().toISOString(),
+    };
+    setMemory((prev) => {
+      const next = [...prev, item];
+      if (!user) localStorage.setItem(GUEST_MEMORY_KEY, JSON.stringify(next));
+      return next;
+    });
+    toast({ title: "Saved to your notes", description: "I'll hold that thought for you." });
+    if (!user) return;
+    try {
+      await supabase.from("companion_memory").insert({
+        user_id: user.id,
+        kind: "remember",
+        content,
+        source: "user",
+      });
+    } catch {
+      /* local memory already updated */
     }
   };
 
@@ -1235,7 +1346,7 @@ const AICompanion = () => {
 
   const handleCarerGuide = (guide: CarerGuide) => {
     setCarerMessages((prev) => [...prev, { role: "assistant", content: carerGuideReply(guide) }]);
-    setTimeout(() => messagesEndRef.current?.scrollIntoView({ behavior: "smooth" }), 50);
+    setTimeout(() => chatScrollRef.current?.scrollTo({ top: chatScrollRef.current.scrollHeight, behavior: "smooth" }), 50);
   };
 
   const closeCompanionTools = () => {
@@ -1302,6 +1413,12 @@ const AICompanion = () => {
   };
 
   const visibleMessages = audience === "carer" ? carerMessages : messages;
+  const showLaunchpad =
+    historyLoaded &&
+    !crisisActive &&
+    !isLoading &&
+    visibleMessages.every((msg) => msg.role === "assistant") &&
+    (audience === "carer" || checkInDone);
   const lowLoad = isLowLoad(fogState);
   const resumeOffer =
     guidedSession && ["paused", "active"].includes(guidedSession.status) && guidedStep?.status !== "active"
@@ -1311,7 +1428,7 @@ const AICompanion = () => {
         : null;
 
   return (
-    <div className="min-h-screen bg-canvas text-cream flex flex-col">
+    <div className="h-[100dvh] overflow-hidden bg-canvas text-cream flex flex-col">
       <SEOHead
         title="Phoenix AI Companion — TBI Recovery Chat"
         description="Talk with the Phoenix AI Companion: a supportive conversational guide for traumatic brain injury recovery, reflections, and daily encouragement."
@@ -1339,7 +1456,7 @@ const AICompanion = () => {
               aria-label="New chat"
               className="text-sm text-cream-muted hover:text-cream min-h-[48px] px-2"
             >
-              New
+              New chat
             </Button>
             <Button
               variant="ghost"
@@ -1354,48 +1471,28 @@ const AICompanion = () => {
               <Button
                 variant="ghost"
                 size="sm"
+                data-testid="more-from-phoenix"
                 onClick={() => setMoreOpen(true)}
                 className="text-sm text-cream-muted hover:text-cream min-h-[48px] px-2"
               >
                 More
               </Button>
             )}
-            <Button asChild variant="ghost" size="sm" className="text-cream-muted hover:text-cream min-h-[48px] min-w-[48px]">
+            <Button asChild variant="ghost" size="sm" className="text-cream-muted hover:text-cream min-h-[48px] min-w-[48px] hidden sm:inline-flex">
               <Link to="/" aria-label="Home"><Home className="w-4 h-4" /></Link>
             </Button>
           </div>
         </div>
       </header>
 
-      <div className="px-4 pt-3 max-w-lg mx-auto w-full">
-        <AudienceToggle audience={audience} onAudience={switchAudience} />
-      </div>
+      {(showLaunchpad || audience === "carer" || !checkInDone) && (
+        <div className="px-4 pt-3 max-w-lg mx-auto w-full">
+          <AudienceToggle audience={audience} onAudience={switchAudience} />
+        </div>
+      )}
 
       {audience !== "carer" && (checkInDone || pickerOpen || guidedStep) && (
         <div className="px-4 pt-3 pb-2 max-w-lg mx-auto w-full">
-          {checkInDone && !iceBathOpen && !remindersOpen && !appointmentOpen && !pickerOpen && !guidedStep && (
-            <div className="space-y-2">
-              <button
-                type="button"
-                data-testid="more-from-phoenix"
-                onClick={() => setMoreOpen(true)}
-                className="w-full min-h-[52px] rounded-2xl border border-[rgba(246,241,234,0.12)] bg-[#25211D] text-base text-cream"
-              >
-                More from Phoenix
-              </button>
-              <button
-                type="button"
-                data-testid="companion-past-chats-inline"
-                onClick={() => {
-                  void openPastChats();
-                }}
-                className="w-full min-h-[48px] rounded-2xl text-sm text-cream-muted hover:text-cream"
-              >
-                Past chats
-              </button>
-            </div>
-          )}
-
           {!iceBathOpen && (pickerOpen || guidedStep) && (
             <GuidedSessionsPanel
               pickerOpen={pickerOpen}
@@ -1583,6 +1680,27 @@ const AICompanion = () => {
             >
               Past chats
             </button>
+            <button
+              type="button"
+              data-testid="companion-saved-notes"
+              onClick={() => {
+                setMoreOpen(false);
+                setShowMemory(true);
+              }}
+              className="w-full min-h-[56px] rounded-2xl border border-[rgba(246,241,234,0.10)] bg-[#25211D] text-base text-cream"
+            >
+              Saved notes
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setMoreOpen(false);
+                setShowPrivacy(true);
+              }}
+              className="w-full min-h-[56px] rounded-2xl border border-[rgba(246,241,234,0.10)] bg-[#25211D] text-base text-cream"
+            >
+              Privacy
+            </button>
           </div>
         </div>
       )}
@@ -1662,14 +1780,15 @@ const AICompanion = () => {
         </div>
       )}
 
-      <div ref={chatScrollRef} className="flex-1 overflow-y-auto px-4 py-4 space-y-4 max-w-lg mx-auto w-full">
+      <div ref={chatScrollRef} className="flex-1 min-h-0 overflow-y-auto px-4 py-2 space-y-3 max-w-lg mx-auto w-full">
         {audience === "carer" && (
           <CarerModePanel
             audience={audience}
+            compact
             onGuide={handleCarerGuide}
             onQuickReply={(label) => {
               void sendMessage(label);
-              setTimeout(() => messagesEndRef.current?.scrollIntoView({ behavior: "smooth" }), 80);
+              setTimeout(() => chatScrollRef.current?.scrollTo({ top: chatScrollRef.current.scrollHeight, behavior: "smooth" }), 80);
             }}
           />
         )}
@@ -1679,28 +1798,64 @@ const AICompanion = () => {
           </div>
         )}
 
-        {audience !== "carer" && messages.length === 0 && historyLoaded && checkInDone && (
-          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="text-center py-10 space-y-4">
-            <h2 className="text-xl font-serif text-cream">Hey, I'm Phoenix</h2>
-            <p className="text-base text-cream-muted max-w-xs mx-auto leading-relaxed">
-              Built from Michael's lived experience. Rough days still count. Tell me one thing you need.
-            </p>
-          </motion.div>
+        {showLaunchpad && (
+          <CompanionLaunchpad
+            greeting={audience === "carer" ? carerOpeningReply() : openingReply(fogState, recap)}
+            starters={launchpadStarters(fogState, audience)}
+            onStarter={(starter) => {
+              void sendMessage(starter.prompt);
+            }}
+            testId={audience === "carer" ? "phoenix-carer-launchpad" : "phoenix-launchpad"}
+          />
         )}
 
-        {visibleMessages.map((msg, i) => (
+        {visibleMessages.map((msg, i) => {
+          if (showLaunchpad && msg.role === "assistant" && i === 0) return null;
+          const isLatestAssistant = msg.role === "assistant" && i === visibleMessages.length - 1;
+          return (
           <motion.div key={i} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className={`flex ${msg.role === "user" ? "justify-end" : "justify-start"}`}>
-            <div className={`max-w-[85%] rounded-3xl px-4 py-3 text-base leading-relaxed ${msg.role === "user" ? "bg-terracotta/25 text-cream rounded-br-lg" : "bg-[#25211D] text-cream border border-[rgba(246,241,234,0.12)] rounded-bl-lg"}`}>
+            <div className={`max-w-[92%] rounded-3xl px-4 py-3 text-base leading-relaxed ${msg.role === "user" ? "bg-terracotta/25 text-cream rounded-br-lg" : "bg-[#25211D] text-cream border border-[rgba(246,241,234,0.12)] rounded-bl-lg"}`}>
               {msg.role === "assistant" ? (
                 <>
                   <div className="max-w-none text-cream text-base leading-relaxed [&_p]:mb-2 [&_p]:text-cream [&_p:last-child]:mb-0 [&_li]:text-cream [&_strong]:text-cream">
                     <ReactMarkdown>{msg.content}</ReactMarkdown>
                   </div>
+                  {isLatestAssistant && !crisisActive && (
+                    <>
+                      <CompanionActionCards
+                        cards={msg.actionCards || []}
+                        onSaveNote={(note) => {
+                          void saveCompanionNote(note);
+                        }}
+                        onOpenAppointment={() => openCompanionTool("appointment")}
+                        onStartGuided={(sessionType) =>
+                          sendGuidedAction("start", {
+                            sessionType: (sessionType as GuidedSessionType) || "sit_with_uncomfortable",
+                            message: sessionType || "sit_with_uncomfortable",
+                          })
+                        }
+                      />
+                      <SuggestedReplyChips
+                        replies={msg.suggestedReplies || []}
+                        onPick={(reply) => {
+                          if (reply === "Open Appointment Summary") {
+                            openCompanionTool("appointment");
+                            return;
+                          }
+                          if (reply === "Save that note") {
+                            void sendMessage("Hold a thought for me");
+                            return;
+                          }
+                          void sendMessage(reply);
+                        }}
+                      />
+                    </>
+                  )}
                   <button
                     onClick={() => speakingIdx === i ? stopSpeaking() : speakText(msg.content, i)}
-                    className={`mt-2 flex items-center gap-1.5 text-xs min-h-[32px] ${speakingIdx === i ? "text-terracotta-soft" : "text-cream-muted"}`}
+                    className={`mt-2 flex items-center gap-1.5 text-sm min-h-[48px] ${speakingIdx === i ? "text-terracotta-soft" : "text-cream-muted"}`}
                   >
-                    {speakingIdx === i ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
+                    {speakingIdx === i ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
                     {speakingIdx === i ? "Stop" : "Listen"}
                   </button>
                 </>
@@ -1709,7 +1864,8 @@ const AICompanion = () => {
               )}
             </div>
           </motion.div>
-        ))}
+          );
+        })}
 
         {crisisActive && (
           <div className="rounded-2xl border border-amber-400/40 bg-amber-500/10 p-4 space-y-3" role="alert">
@@ -1735,21 +1891,17 @@ const AICompanion = () => {
         )}
 
         {isLoading && visibleMessages[visibleMessages.length - 1]?.role !== "assistant" && (
-          <div className="flex justify-start">
-            <div className="bg-[#25211D] border border-[rgba(246,241,234,0.12)] rounded-3xl rounded-bl-lg px-4 py-3">
-              <Loader2 className="w-4 h-4 animate-spin text-terracotta-soft" />
-            </div>
-          </div>
+          <PhoenixThinking />
         )}
         <div ref={messagesEndRef} />
       </div>
 
       <div
-        className="sticky bottom-0 z-30 px-3 pt-2 pb-[calc(5.75rem+env(safe-area-inset-bottom,0px))]"
+        className="sticky bottom-0 z-30 px-3 pt-1 pb-[calc(5.75rem+env(safe-area-inset-bottom,0px))]"
         data-testid="companion-composer"
       >
-        <div className="max-w-lg mx-auto rounded-3xl border border-[rgba(246,241,234,0.10)] bg-[#1D1A17]/96 backdrop-blur-md p-3">
-        {audience !== "carer" && lowLoad && checkInDone && guidedStep?.status !== "active" && (
+        <div className="max-w-lg mx-auto rounded-3xl border border-[rgba(246,241,234,0.10)] bg-[#1D1A17]/96 backdrop-blur-md p-2">
+        {audience !== "carer" && lowLoad && checkInDone && guidedStep?.status !== "active" && !showLaunchpad && !(visibleMessages[visibleMessages.length - 1]?.suggestedReplies?.length) && (
           <div className="max-w-lg mx-auto grid grid-cols-2 gap-2 mb-3">
             {FOGGY_QUICK_REPLIES.map((label) => (
               <button
@@ -1769,6 +1921,23 @@ const AICompanion = () => {
         <div className="max-w-lg mx-auto mb-2">
           <CrisisSupport variant="compact" />
         </div>
+        {(isListening || voicePreview) && (
+          <div className="mb-2 rounded-2xl border border-terracotta/30 bg-terracotta/10 px-3 py-2 text-sm text-cream" data-testid="voice-transcript-preview">
+            {voicePreview || "Listening… speak when you're ready."}
+          </div>
+        )}
+        <button
+          type="button"
+          data-testid="companion-tap-to-talk"
+          onClick={toggleListening}
+          className={`mb-2 w-full min-h-[52px] rounded-2xl text-base font-medium ${
+            isListening
+              ? "bg-terracotta text-[#1A1410] animate-pulse"
+              : "bg-terracotta/90 hover:bg-terracotta-soft text-[#1A1410]"
+          }`}
+        >
+          {isListening ? "Listening… tap to send" : speechSupported ? "Tap to talk" : "Voice unavailable — type or tap a card"}
+        </button>
         <div className="max-w-lg mx-auto flex gap-2">
           <textarea
             ref={inputRef}
@@ -1782,24 +1951,18 @@ const AICompanion = () => {
             }}
             data-testid="companion-chat-input"
             placeholder={isListening ? "Listening…" : audience === "carer" ? "Ask about caring for someone…" : "Talk to Phoenix…"}
-            rows={audience === "carer" ? 2 : 1}
-            className={`flex-1 bg-[#25211D] border rounded-2xl px-4 py-3 text-cream placeholder:text-cream-muted text-base resize-none focus:outline-none min-h-[48px] max-h-[120px] ${audience === "carer" ? "min-h-[64px]" : ""} ${isListening ? "border-terracotta/50 bg-terracotta/10" : "border-[rgba(246,241,234,0.10)] focus:border-terracotta/40"}`}
+            rows={1}
+            className={`flex-1 bg-[#25211D] border rounded-2xl px-4 py-3 text-cream placeholder:text-cream-muted text-base resize-none focus:outline-none min-h-[48px] max-h-[120px] ${isListening ? "border-terracotta/50 bg-terracotta/10" : "border-[rgba(246,241,234,0.10)] focus:border-terracotta/40"}`}
           />
-          <Button onClick={toggleListening} className={`rounded-2xl min-h-[48px] min-w-[48px] px-3 ${isListening ? "bg-red-500/30 text-red-200 border border-red-400/30" : "bg-[#25211D] text-cream-muted border border-[rgba(246,241,234,0.10)]"}`}>
-            {isListening ? <MicOff className="w-4 h-4" /> : <Mic className="w-4 h-4" />}
-          </Button>
           <Button data-testid="companion-send" onClick={() => sendMessage()} disabled={!input.trim() || isLoading} className="rounded-2xl bg-terracotta hover:bg-terracotta-soft text-[#1A1410] min-h-[48px] px-4 disabled:opacity-30">
             <Send className="w-4 h-4" />
           </Button>
         </div>
-        <div className="max-w-lg mx-auto mt-2 flex items-center justify-between gap-2">
-          {audience !== "carer" ? (
-            <button onClick={() => setShowMemory((v) => !v)} className="text-xs text-cream-muted underline min-h-[32px]">Saved notes</button>
-          ) : (
-            <span className="text-xs text-cream-muted">Carer Support</span>
-          )}
-          <button onClick={() => setShowPrivacy((v) => !v)} className="text-xs text-cream-muted underline min-h-[32px]">Privacy</button>
-        </div>
+        {audience === "carer" && (
+          <div className="max-w-lg mx-auto mt-1 flex items-center justify-end">
+            <button onClick={() => setShowPrivacy((v) => !v)} className="text-xs text-cream-muted underline min-h-[32px]">Privacy</button>
+          </div>
+        )}
         {audience !== "carer" && showMemory && (
           <div className="max-w-lg mx-auto mt-2 rounded-2xl border border-[rgba(246,241,234,0.10)] p-3 space-y-2">
             {memory.length === 0 ? (
@@ -1829,8 +1992,8 @@ const AICompanion = () => {
             <p>{COMPANION_PRIVACY_NOTICE.carer}</p>
           </div>
         )}
-        <p className="text-[11px] text-cream-muted/80 text-center mt-2">
-          {MEDICAL_DISCLAIMER} Beta prototype.
+        <p className="text-[11px] text-cream-muted/80 text-center mt-2 leading-snug">
+          {MEDICAL_DISCLAIMER}
         </p>
         </div>
       </div>
@@ -1861,6 +2024,84 @@ function upsertLocalCheckInHistory(entry: CheckInRecord): CheckInRecord[] {
   const next = [...current, entry];
   localStorage.setItem(CHECKIN_HISTORY_KEY, JSON.stringify(next));
   return next;
+}
+
+function loadGuestMemory(): MemoryItem[] {
+  try {
+    const raw = localStorage.getItem(GUEST_MEMORY_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw) as MemoryItem[];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+function replaceTrailingAssistant(messages: Msg[], next: Msg): Msg[] {
+  if (messages.length > 0 && messages[messages.length - 1]?.role === "assistant") {
+    return [...messages.slice(0, -1), next];
+  }
+  return [...messages, next];
+}
+
+function wait(ms: number) {
+  return new Promise((resolve) => window.setTimeout(resolve, ms));
+}
+
+async function readCompanionResponse(
+  resp: Response,
+  onDelta: (partial: string) => void,
+): Promise<{
+  reply?: string;
+  crisis?: boolean;
+  crisisContacts?: CrisisContact[];
+  guidedSession?: GuidedSessionState | null;
+  recap?: string | null;
+  suggestedReplies?: string[];
+  actionCards?: CompanionActionCard[];
+  choices?: Array<{ message?: { content?: string } }>;
+}> {
+  const contentType = resp.headers.get("Content-Type") || "";
+  if (!contentType.includes("text/event-stream") || !resp.body) {
+    return resp.json();
+  }
+  const reader = resp.body.getReader();
+  const decoder = new TextDecoder();
+  let buffer = "";
+  let built = "";
+  let payload: Record<string, unknown> = {};
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    buffer += decoder.decode(value, { stream: true });
+    const parts = buffer.split("\n\n");
+    buffer = parts.pop() || "";
+    for (const part of parts) {
+      const line = part.split("\n").find((entry) => entry.startsWith("data: "));
+      if (!line) continue;
+      const data = line.slice(6).trim();
+      if (!data || data === "[DONE]") continue;
+      try {
+        const parsed = JSON.parse(data) as {
+          delta?: string;
+          phoenix?: Record<string, unknown>;
+          choices?: Array<{ delta?: { content?: string } }>;
+        };
+        const chunk = parsed.delta || parsed.choices?.[0]?.delta?.content || "";
+        if (chunk) {
+          built += chunk;
+          onDelta(built);
+        }
+        if (parsed.phoenix) payload = parsed.phoenix;
+      } catch {
+        /* ignore malformed chunk */
+      }
+    }
+  }
+  return {
+    ...(payload as object),
+    reply: typeof payload.reply === "string" ? payload.reply : built,
+  };
 }
 
 export default AICompanion;

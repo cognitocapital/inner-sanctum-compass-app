@@ -25,6 +25,12 @@ import type {
 } from "./types";
 import { CRISIS_CONTACTS } from "./types";
 import {
+  buildAgenticPayload,
+  emptyAgenticPayload,
+  starterReply,
+  type ModelAgenticFields,
+} from "./actions";
+import {
   ACUTE_DISTRESS_REPLY,
   DROP_REPLY,
   PAUSE_REPLY,
@@ -76,27 +82,60 @@ function newId(prefix: string): string {
   return `${prefix}_${Math.random().toString(36).slice(2, 10)}`;
 }
 
-function parseModelOutput(raw: string): { reply: string; crisisFlag: boolean } {
+function parseModelOutput(raw: string): {
+  reply: string;
+  crisisFlag: boolean;
+  suggestedReplies?: unknown;
+  actionType?: unknown;
+  actionCards?: unknown;
+} {
   const trimmed = raw.trim();
-  try {
-    const parsed = JSON.parse(trimmed);
+  const fromParsed = (parsed: Record<string, unknown> | null) => {
     if (parsed && typeof parsed.reply === "string") {
-      return { reply: parsed.reply, crisisFlag: Boolean(parsed.crisis_flag) };
+      return {
+        reply: parsed.reply,
+        crisisFlag: Boolean(parsed.crisis_flag),
+        suggestedReplies: parsed.suggested_replies ?? parsed.suggestedReplies,
+        actionType: parsed.action_type ?? parsed.actionType,
+        actionCards: parsed.action_cards ?? parsed.actionCards,
+      };
     }
+    return null;
+  };
+  try {
+    const parsed = fromParsed(JSON.parse(trimmed) as Record<string, unknown>);
+    if (parsed) return parsed;
   } catch {
     const match = trimmed.match(/\{[\s\S]*"reply"[\s\S]*\}/);
     if (match) {
       try {
-        const parsed = JSON.parse(match[0]);
-        if (parsed && typeof parsed.reply === "string") {
-          return { reply: parsed.reply, crisisFlag: Boolean(parsed.crisis_flag) };
-        }
+        const parsed = fromParsed(JSON.parse(match[0]) as Record<string, unknown>);
+        if (parsed) return parsed;
       } catch {
         /* fall through */
       }
     }
   }
   return { reply: trimmed, crisisFlag: false };
+}
+
+function withAgenticPayload(
+  input: CompanionTurnInput,
+  result: CompanionTurnResult,
+  model?: ModelAgenticFields | null,
+): CompanionTurnResult {
+  const payload = result.crisis
+    ? emptyAgenticPayload()
+    : buildAgenticPayload({
+        message: input.message,
+        reply: result.reply,
+        fogState: input.fogState,
+        carerMode: Boolean(input.carerMode),
+        crisis: result.crisis,
+        medicalGuardApplied: result.medicalGuardApplied,
+        model,
+      });
+  return { ...result, ...payload };
 }
 
 export interface ModelClient {
@@ -156,6 +195,8 @@ function guidedResult(
     guidedStep: session ? currentStepView(session) : null,
     sessionExited: Boolean(session && ["stopped", "dropped", "crisis_exit"].includes(session.status)),
     takeawayOffer: Boolean(session?.takeawayOffered),
+    suggestedReplies: [],
+    actionCards: [],
     ...extras,
   };
 }
@@ -305,9 +346,13 @@ async function runCarerTurn(
   let reply = "";
   let usedDeterministicPath = true;
   let modelCrisisFlag = Boolean(input.modelCrisisFlag);
+  let modelFields: ModelAgenticFields | null = null;
+  const starter = starterReply({ message: sanitized.message, carerMode: true });
   const guide = matchCarerGuide(sanitized.message);
 
-  if (guide) {
+  if (starter) {
+    reply = starter.reply;
+  } else if (guide) {
     reply = carerGuideReply(guide);
   } else if (model) {
     usedDeterministicPath = false;
@@ -315,6 +360,7 @@ async function runCarerTurn(
     const parsed = parseModelOutput(raw);
     reply = parsed.reply;
     modelCrisisFlag = modelCrisisFlag || parsed.crisisFlag;
+    modelFields = parsed;
   } else {
     reply = deterministicCarerReply(sanitized.message) || carerGuideReply({
       id: "help_without_hovering",
@@ -333,7 +379,7 @@ async function runCarerTurn(
   }
 
   const guarded = applyMedicalGuard(sanitized.message, reply);
-  return {
+  return withAgenticPayload(input, {
     reply: guarded.reply,
     crisis: false,
     crisisContacts: [],
@@ -346,7 +392,9 @@ async function runCarerTurn(
     emailPayloads: [],
     usedDeterministicPath,
     medicalGuardApplied: guarded.applied,
-  };
+    suggestedReplies: [],
+    actionCards: [],
+  }, modelFields);
 }
 
 export async function runCompanionTurn(
@@ -394,12 +442,14 @@ export async function runCompanionTurn(
           : null;
       return crisisResult(input, backupCrisis.matched, savedMemory, now, exited);
     }
-    return guided;
+    return withAgenticPayload(input, guided);
   }
 
   let reply = "";
   let usedDeterministicPath = true;
   let modelCrisisFlag = Boolean(input.modelCrisisFlag);
+  let modelFields: ModelAgenticFields | null = null;
+  const starter = starterReply({ message: input.message, fogState: input.fogState });
 
   if (isWhereWasI(input.message)) {
     reply = answerWhereWasI(memory, recap);
@@ -410,6 +460,8 @@ export async function runCompanionTurn(
     reply = `Saved. I'll remember: ${note}. Next step: you can ask me for it later, or delete it from Saved notes.`;
   } else if (/\bi need a breather\b/i.test(input.message)) {
     reply = breatherReply();
+  } else if (starter) {
+    reply = starter.reply;
   } else if (isOverwhelmed(input.message)) {
     reply = overwhelmedReply();
   } else if (model) {
@@ -420,6 +472,7 @@ export async function runCompanionTurn(
     const parsed = parseModelOutput(raw);
     reply = parsed.reply;
     modelCrisisFlag = modelCrisisFlag || parsed.crisisFlag;
+    modelFields = parsed;
   } else {
     reply = "Yeah, I'm here. Next step: tell me one thing you need right now.";
   }
@@ -448,7 +501,7 @@ export async function runCompanionTurn(
     fogState: input.fogState,
   });
 
-  return {
+  return withAgenticPayload(input, {
     reply,
     crisis: false,
     crisisContacts: [],
@@ -461,7 +514,9 @@ export async function runCompanionTurn(
     emailPayloads: [],
     usedDeterministicPath,
     medicalGuardApplied: guarded.applied,
-  };
+    suggestedReplies: [],
+    actionCards: [],
+  }, modelFields);
 }
 
 function asClearance(value: unknown, now?: Date): ColdClearanceRecord | null {
@@ -543,6 +598,8 @@ function crisisResult(
     guidedStep: guidedSession ? currentStepView(guidedSession) : null,
     sessionExited: Boolean(guidedSession),
     takeawayOffer: false,
+    suggestedReplies: [],
+    actionCards: [],
   };
 }
 

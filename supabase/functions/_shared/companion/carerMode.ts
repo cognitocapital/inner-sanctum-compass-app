@@ -69,7 +69,7 @@ Reply shape:
 If you are unsure whether a message is a crisis, set crisis_flag to true.
 
 Reply with JSON only, in this shape:
-{"reply":"your message to the user","crisis_flag":false}
+{"reply":"your message to the user","crisis_flag":false,"suggested_replies":["short chip","another chip"],"action_type":null}
 
 The in-app disclaimer stays visible: Not medical advice — a companion built from lived experience.`;
 
@@ -106,7 +106,7 @@ export function carerGuideById(id: string | null | undefined): CarerGuide | null
 
 export function matchCarerGuide(message: string): CarerGuide | null {
   const text = message.toLowerCase();
-  if (/\bfoggy day\b/.test(text) || text.includes("they're having a foggy day") || text.includes("they are having a foggy day")) {
+  if (/\bfoggy day\b/.test(text) || text.includes("they're having a foggy day") || text.includes("they are having a foggy day") || /\bwiped out\b/.test(text)) {
     return carerGuideById("foggy_day");
   }
   if (/\bwithout taking over\b/.test(text) || /\bwithout hovering\b/.test(text) || /\bsupport without\b/.test(text)) {
@@ -115,7 +115,7 @@ export function matchCarerGuide(message: string): CarerGuide | null {
   if (/\bthinking hits a wall\b/.test(text) || /\bhit a wall\b/.test(text)) {
     return carerGuideById("thinking_wall");
   }
-  if (/\brunning on empty\b/.test(text) || /\blooking after yourself\b/.test(text) || /\bas a carer\b/.test(text)) {
+  if (/\brunning on empty\b/.test(text) || /\blooking after yourself\b/.test(text) || /\bas a carer\b/.test(text) || /\bfor yourself\b/.test(text)) {
     return carerGuideById("carer_self");
   }
   return CARER_GUIDES.find((guide) => text.includes(guide.title.toLowerCase())) ?? null;
@@ -126,7 +126,7 @@ export function carerGuideReply(guide: CarerGuide): string {
 }
 
 export function carerOpeningReply(): string {
-  return "This is Carer Support. I can help with practical, lived-experience ideas. I cannot see anyone's private chats or notes. Next step: tap a topic, or tell me one thing that is hard today.";
+  return "Carer Support. I cannot see anyone's private chats or notes. Tap a card to start.";
 }
 
 function collectPrivateSnippets(raw: CarerRawState): string[] {

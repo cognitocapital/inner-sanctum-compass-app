@@ -87,6 +87,27 @@ export interface CompanionTurnInput {
   coldClearance?: unknown;
   isGuest?: boolean;
   iceBathTurn?: boolean;
+  companionAction?: string | null;
+}
+
+export type CompanionActionType =
+  | "breather"
+  | "save_note"
+  | "book_chapter"
+  | "guided_session"
+  | "appointment_prep";
+
+export interface CompanionActionCard {
+  type: CompanionActionType;
+  title: string;
+  body: string;
+  cta: string;
+  durationSeconds?: number;
+  noteDraft?: string;
+  chapterNumber?: number;
+  chapterTitle?: string;
+  chapterTo?: string;
+  sessionType?: string;
 }
 
 export interface CompanionTurnResult {
@@ -106,6 +127,8 @@ export interface CompanionTurnResult {
   guidedStep?: unknown;
   sessionExited?: boolean;
   takeawayOffer?: boolean;
+  suggestedReplies: string[];
+  actionCards: CompanionActionCard[];
 }
 
 export const CRISIS_CONTACTS: CrisisContact[] = [
