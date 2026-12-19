@@ -113,26 +113,32 @@ serve(async (req) => {
           ),
     ]);
 
-    const survivorHistory = (historyRes || [])
+    const sessionHistory = (userMessages || [])
+      .slice(0, -1)
+      .filter((row: { role?: string; content?: string }) =>
+        (row?.role === "user" || row?.role === "assistant") && typeof row?.content === "string",
+      )
+      .map((row: { role: string; content: string }) => ({
+        role: row.role,
+        content: row.content,
+      }));
+    const storedHistory = (historyRes || [])
       .filter((row: { context_snapshot?: { carerMode?: boolean } | null }) => !row.context_snapshot?.carerMode)
       .reverse()
       .map((row: { role: string; content: string }) => ({
         role: row.role,
         content: row.content,
       }));
-    const carerHistory = (userMessages || [])
-      .slice(0, -1)
-      .map((row: { role: string; content: string }) => ({
-        role: row.role,
-        content: row.content,
-      }));
+    const carerHistory = sessionHistory;
     const history = carerMode
       ? sanitizeCarerContext({
           message: latestUserMessage,
           history: carerHistory,
           displayName: profileRes?.display_name || "Friend",
         }).history
-      : survivorHistory;
+      : Array.isArray(body.messages)
+        ? sessionHistory
+        : storedHistory;
     const memory: MemoryItem[] = carerMode
       ? []
       : (memoryRes || []).map((row: { id: string; kind: MemoryItem["kind"]; content: string; created_at: string }) => ({

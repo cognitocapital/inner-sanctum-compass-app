@@ -359,7 +359,7 @@ const MindTraining = () => {
               >
                 <Link to="/ai-companion">
                   <MessageCircle className="h-4 w-4 mr-2" />
-                  Ask Phoenix
+                  Talk to Phoenix
                 </Link>
               </Button>
               <Button

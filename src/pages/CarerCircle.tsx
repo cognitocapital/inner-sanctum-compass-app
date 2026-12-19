@@ -292,7 +292,7 @@ const CarerCircle = () => {
     },
     {
       icon: MessageCircle,
-      title: "Ask Phoenix",
+      title: "Talk to Phoenix",
       description: "A judgement-free AI companion trained on the manuscript. Ask anything — at 3am if you have to.",
       cta: "Start a conversation",
       href: "/ai-companion",

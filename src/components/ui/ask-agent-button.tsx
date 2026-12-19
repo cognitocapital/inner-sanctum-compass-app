@@ -11,7 +11,7 @@ interface AskAgentButtonProps {
 
 export const AskAgentButton = ({
   context = "",
-  label = "Ask Phoenix",
+  label = "Talk to Phoenix",
   className = "",
   variant = "ghost",
 }: AskAgentButtonProps) => {

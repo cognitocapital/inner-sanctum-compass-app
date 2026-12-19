@@ -7,12 +7,12 @@ export function openingReply(fogState: FogState | null, recap?: string | null): 
   }
   if (isLowLoad(fogState)) {
     return constrainReply(
-      "We'll keep this small today. Next step: tap one button below, or tell me one thing you need.",
+      "Foggy days happen. We'll keep this small. Next step: tap one button below, or tell me one thing you need.",
       fogState,
     );
   }
   if (recap) {
     return constrainReply(`${recap} Next step: tell me what you want to pick up.`, fogState);
   }
-  return constrainReply("I'm here. Next step: tell me one thing you need right now.", fogState);
+  return constrainReply("Hey. Rough days still count. Next step: tell me one thing you need right now.", fogState);
 }

@@ -248,7 +248,7 @@ export const RegionInfoCard = ({ region }: RegionInfoCardProps) => {
           </Button>
         )}
 
-        {/* Ask Phoenix CTA */}
+        {/* Talk to Phoenix CTA */}
         <Button
           onClick={askPhoenix}
           disabled={aiLoading}
@@ -259,7 +259,7 @@ export const RegionInfoCard = ({ region }: RegionInfoCardProps) => {
           ) : (
             <Sparkles className="h-4 w-4 mr-2" />
           )}
-          Ask Phoenix how this shows up in my logs
+          Talk to Phoenix
         </Button>
 
         {/* Streaming AI panel */}

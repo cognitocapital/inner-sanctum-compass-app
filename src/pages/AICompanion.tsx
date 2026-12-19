@@ -139,7 +139,9 @@ const AICompanion = () => {
   const [historyLoaded, setHistoryLoaded] = useState(false);
   const [isListening, setIsListening] = useState(false);
   const [speakingIdx, setSpeakingIdx] = useState<number | null>(null);
-  const [autoRead, setAutoRead] = useState(true);
+  const [autoRead, setAutoRead] = useState(false);
+  const [pastMessages, setPastMessages] = useState<Msg[]>([]);
+  const [pastChatsOpen, setPastChatsOpen] = useState(false);
   const [fogState, setFogState] = useState<FogState | null>(null);
   const [checkInDone, setCheckInDone] = useState(false);
   const [note, setNote] = useState("");
@@ -262,7 +264,7 @@ const AICompanion = () => {
         .order("created_at", { ascending: true })
         .limit(40);
       if (data && data.length > 0) {
-        setMessages(
+        setPastMessages(
           data
             .filter((d) => !(d.context_snapshot as { carerMode?: boolean } | null)?.carerMode)
             .map((d) => ({ role: d.role as "user" | "assistant", content: d.content })),
@@ -327,6 +329,13 @@ const AICompanion = () => {
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [historyLoaded, checkInDone]);
+
+  useEffect(() => {
+    if (!historyLoaded || !checkInDone || audience === "carer") return;
+    setMessages((prev) =>
+      prev.length === 0 ? [{ role: "assistant", content: openingReply(fogState, recap) }] : prev,
+    );
+  }, [historyLoaded, checkInDone, audience, fogState, recap]);
 
   useEffect(() => {
     if (!historyLoaded) return;
@@ -718,6 +727,8 @@ const AICompanion = () => {
         body: JSON.stringify({
           messages: audience === "carer" ? [...carerMessages, userMsg] : [...messages, userMsg],
           fogState: audience === "carer" ? null : fogState,
+          freshChat: audience !== "carer" && messages.every((msg) => msg.role === "assistant"),
+          useSessionHistory: true,
           responseFormat: "json",
           guidedSession: audience === "carer" ? null : guidedSession,
           carerMode: audience === "carer",
@@ -1233,6 +1244,48 @@ const AICompanion = () => {
     setRemindersOpen(false);
     setAppointmentOpen(false);
     setIceBathOpen(false);
+    setPastChatsOpen(false);
+  };
+
+  const startNewChat = () => {
+    stopSpeaking();
+    lastReadIdxRef.current = -1;
+    setMessages([]);
+    setCarerMessages([]);
+    setInput("");
+    setChatError(null);
+    setCrisisActive(false);
+    setPastChatsOpen(false);
+    setMoreOpen(false);
+    setCheckInDone(false);
+    setFogState(null);
+  };
+
+  const openPastChats = async () => {
+    setMoreOpen(false);
+    setPastChatsOpen(true);
+    if (!user) return;
+    const { data } = await supabase
+      .from("ai_companion_logs")
+      .select("role, content, context_snapshot")
+      .eq("user_id", user.id)
+      .order("created_at", { ascending: true })
+      .limit(40);
+    if (data) {
+      setPastMessages(
+        data
+          .filter((d) => !(d.context_snapshot as { carerMode?: boolean } | null)?.carerMode)
+          .map((d) => ({ role: d.role as "user" | "assistant", content: d.content })),
+      );
+    }
+  };
+
+  const resumePastChats = () => {
+    if (pastMessages.length === 0) return;
+    setMessages(pastMessages);
+    setPastChatsOpen(false);
+    setCheckInDone(true);
+    lastReadIdxRef.current = pastMessages.length - 1;
   };
 
   const openCompanionTool = (tool: "guided" | "reminders" | "ice" | "appointment") => {
@@ -1283,8 +1336,18 @@ const AICompanion = () => {
             <Button
               variant="ghost"
               size="sm"
-              onClick={() => { setAutoRead(!autoRead); if (!autoRead) stopSpeaking(); }}
+              data-testid="companion-new-chat"
+              onClick={startNewChat}
+              className="text-xs text-white/70 hover:text-white min-h-[44px] px-2"
+            >
+              New chat
+            </Button>
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => { setAutoRead(!autoRead); if (autoRead) stopSpeaking(); }}
               className={`text-xs gap-1 ${autoRead ? "text-orange-300" : "text-white/30"}`}
+              aria-label={autoRead ? "Turn auto-read off" : "Turn auto-read on"}
             >
               {autoRead ? <Volume2 className="w-3.5 h-3.5" /> : <VolumeOff className="w-3.5 h-3.5" />}
             </Button>
@@ -1302,14 +1365,26 @@ const AICompanion = () => {
       {audience !== "carer" && (checkInDone || pickerOpen || guidedStep) && (
         <div className="px-4 pt-3 pb-2 max-w-lg mx-auto w-full">
           {checkInDone && !iceBathOpen && !remindersOpen && !appointmentOpen && !pickerOpen && !guidedStep && (
-            <button
-              type="button"
-              data-testid="more-from-phoenix"
-              onClick={() => setMoreOpen(true)}
-              className="w-full min-h-[52px] rounded-xl border border-white/15 bg-white/[0.05] text-base text-white/85"
-            >
-              More from Phoenix
-            </button>
+            <div className="space-y-2">
+              <button
+                type="button"
+                data-testid="more-from-phoenix"
+                onClick={() => setMoreOpen(true)}
+                className="w-full min-h-[52px] rounded-xl border border-white/15 bg-white/[0.05] text-base text-white/85"
+              >
+                More from Phoenix
+              </button>
+              <button
+                type="button"
+                data-testid="companion-past-chats-inline"
+                onClick={() => {
+                  void openPastChats();
+                }}
+                className="w-full min-h-[44px] rounded-xl text-sm text-white/55 hover:text-white/80"
+              >
+                Past chats
+              </button>
+            </div>
           )}
 
           {!iceBathOpen && (pickerOpen || guidedStep) && (
@@ -1489,12 +1564,68 @@ const AICompanion = () => {
             >
               Appointment Summary
             </button>
+            <button
+              type="button"
+              data-testid="companion-past-chats"
+              onClick={() => {
+                void openPastChats();
+              }}
+              className="w-full min-h-[56px] rounded-xl border border-white/10 bg-white/[0.05] text-base text-white/85"
+            >
+              Past chats
+            </button>
+          </div>
+        </div>
+      )}
+
+      {pastChatsOpen && audience !== "carer" && (
+        <div
+          className="fixed inset-0 z-40 bg-gray-950/80 px-4 py-6 overflow-y-auto"
+          data-testid="past-chats-panel"
+          role="dialog"
+          aria-label="Past chats"
+        >
+          <div className="max-w-lg mx-auto rounded-2xl border border-white/10 bg-gray-950 p-4 space-y-3">
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="text-lg font-serif">Past chats</h2>
+              <button
+                type="button"
+                onClick={() => setPastChatsOpen(false)}
+                className="min-h-[52px] min-w-[72px] rounded-xl border border-white/10 bg-white/[0.05] px-3 text-sm"
+              >
+                Close
+              </button>
+            </div>
+            {pastMessages.length === 0 ? (
+              <p className="text-sm text-white/55">No past chats saved yet.</p>
+            ) : (
+              <>
+                <div className="max-h-[50vh] overflow-y-auto space-y-2">
+                  {pastMessages.map((msg, i) => (
+                    <div
+                      key={`${msg.role}-${i}`}
+                      className={`rounded-xl px-3 py-2 text-sm ${msg.role === "user" ? "bg-orange-500/15 text-white/85" : "bg-white/[0.04] text-white/75"}`}
+                    >
+                      {msg.content}
+                    </div>
+                  ))}
+                </div>
+                <button
+                  type="button"
+                  data-testid="resume-past-chat"
+                  onClick={resumePastChats}
+                  className="w-full min-h-[52px] rounded-xl border border-orange-400/30 bg-orange-500/15 text-base text-orange-100"
+                >
+                  Resume this chat
+                </button>
+              </>
+            )}
           </div>
         </div>
       )}
 
       {audience !== "carer" && !checkInDone && historyLoaded && !pickerOpen && !guidedStep && (
-        <div className="px-4 pt-6 max-w-lg mx-auto w-full" ref={checkInRef}>
+        <div className="px-4 pt-6 max-w-lg mx-auto w-full" ref={checkInRef} data-testid="companion-checkin">
           <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-5 space-y-4">
             <h2 className="text-2xl font-serif">How's the head today?</h2>
             <p className="text-sm text-white/50">One tap is enough. You can skip this.</p>
@@ -1543,7 +1674,7 @@ const AICompanion = () => {
           <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="text-center py-10 space-y-4">
             <h2 className="text-xl font-serif text-white">Hey, I'm Phoenix</h2>
             <p className="text-sm text-white/40 max-w-xs mx-auto leading-relaxed">
-              Built from Michael's lived experience. I'm here to walk beside you. Ask me anything about your recovery journey.
+              Built from Michael's lived experience. Rough days still count. Tell me one thing you need.
             </p>
           </motion.div>
         )}

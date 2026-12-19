@@ -296,7 +296,7 @@ export const AffectedRegionsSelector = ({ onRegionFocus }: AffectedRegionsSelect
             </div>
           )}
 
-          {/* Ask Phoenix CTA — appears once at least one region is logged */}
+          {/* Talk to Phoenix CTA — appears once at least one region is logged */}
           {rows.length > 0 && (
             <Button
               asChild
@@ -304,7 +304,7 @@ export const AffectedRegionsSelector = ({ onRegionFocus }: AffectedRegionsSelect
             >
               <Link to={phoenixPromptHref}>
                 <Sparkles className="h-4 w-4 mr-2" />
-                Ask Phoenix to personalise around these
+                Talk to Phoenix
               </Link>
             </Button>
           )}
