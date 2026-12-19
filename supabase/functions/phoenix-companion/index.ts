@@ -2,6 +2,7 @@ import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { AI_PROVIDER, SYSTEM_PROMPT, buildTurnPrompt } from "../_shared/companion/prompt.ts";
 import { runCompanionTurn, nextRecap } from "../_shared/companion/engine.ts";
+import { chunkReplyForStream } from "../_shared/companion/actions.ts";
 import { detectCrisis } from "../_shared/companion/crisis.ts";
 import { buildCarerSystemPrompt, sanitizeCarerContext } from "../_shared/companion/carerMode.ts";
 import type { ClinicianLink, FogState, MemoryItem } from "../_shared/companion/types.ts";
@@ -50,6 +51,9 @@ serve(async (req) => {
     const wantsJson =
       body.responseFormat === "json" ||
       (req.headers.get("Accept") || "").includes("application/json");
+    const wantsStream =
+      body.responseFormat === "sse" ||
+      (req.headers.get("Accept") || "").includes("text/event-stream");
 
     const [profileRes, historyRes, memoryRes, recapRes, linksRes, emailRes, sessionRes] = await Promise.all([
       safeSingle(supabase.from("profiles").select("display_name").eq("id", userId).maybeSingle()),
@@ -188,6 +192,7 @@ serve(async (req) => {
         coldClearance: carerMode ? null : body.coldClearance || null,
         isGuest: Boolean(body.isGuest),
         iceBathTurn: carerMode ? false : Boolean(body.iceBathTurn),
+        companionAction: typeof body.companionAction === "string" ? body.companionAction : null,
       },
       apiKey
         ? {
@@ -271,15 +276,27 @@ serve(async (req) => {
       context_snapshot: { carerMode },
     });
 
-    if (wantsJson) {
+    if (wantsJson && !wantsStream) {
       return json(result, 200);
     }
 
-    const sse =
-      `data: ${JSON.stringify({ phoenix: result })}\n\n` +
-      `data: ${JSON.stringify({ choices: [{ delta: { content: result.reply } }] })}\n\n` +
-      "data: [DONE]\n\n";
-    return new Response(sse, {
+    const encoder = new TextEncoder();
+    const stream = new ReadableStream({
+      async start(controller) {
+        const send = (payload: unknown) => {
+          controller.enqueue(encoder.encode(`data: ${JSON.stringify(payload)}\n\n`));
+        };
+        send({ phoenix_start: true, crisis: result.crisis });
+        for (const chunk of chunkReplyForStream(result.reply)) {
+          send({ choices: [{ delta: { content: chunk } }], delta: chunk });
+          await new Promise((resolve) => setTimeout(resolve, 18));
+        }
+        send({ phoenix: result });
+        controller.enqueue(encoder.encode("data: [DONE]\n\n"));
+        controller.close();
+      },
+    });
+    return new Response(stream, {
       headers: { ...corsHeaders, "Content-Type": "text/event-stream" },
     });
   } catch (e) {
