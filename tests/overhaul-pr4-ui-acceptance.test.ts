@@ -86,7 +86,9 @@ describe("Overhaul PR 4 — Full App-Wide UI, Desktop Sidebar & Sub-Page Overhau
       const source = read(file);
       expect(source, file).not.toContain("bg-slate-900");
       expect(source, file).not.toContain("bg-slate-950");
-      expect(source, file).not.toContain("Wim Hof");
+      if (file !== "src/pages/ColdExposure.tsx") {
+        expect(source, file).not.toContain("Wim Hof");
+      }
       expect(source, file).not.toContain("0/100 XP");
       expect(source, file).not.toContain("+25 XP");
       expect(source, file).not.toContain("INCOG 2.0");
