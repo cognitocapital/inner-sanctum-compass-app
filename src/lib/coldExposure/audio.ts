@@ -1,6 +1,15 @@
 import {
+  COLD_MEDIA_PHASE_LABELS,
+  COLD_MEDIA_SESSION_TITLE,
+  COLD_TONE_FILES,
   COLD_VOICE_CUE_FILES,
   COLD_VOICE_CUE_SCRIPTS,
+  coldToneSrc,
+  coldVoiceCueSrc,
+  resolveColdVoiceCue,
+  type ColdMediaPhase,
+  type ColdMode,
+  type ColdToneKey,
   type ColdVoiceCueKey,
 } from "./protocol";
 
@@ -9,35 +18,94 @@ type SpeakOptions = {
   rate?: number;
 };
 
+type AudioLike = HTMLAudioElement & { playsInline?: boolean };
+
+type MediaSessionHandlers = {
+  onPlay?: () => void;
+  onPause?: () => void;
+  onStop?: () => void;
+};
+
 let audioContext: AudioContext | null = null;
-let currentCueAudio: HTMLAudioElement | null = null;
-const cuePlayers = new Map<ColdVoiceCueKey, HTMLAudioElement>();
+let currentCueAudio: AudioLike | null = null;
+let keepAliveAudio: AudioLike | null = null;
+let ambientAudio: AudioLike | null = null;
+let sessionPaused = false;
+const cuePlayers = new Map<string, AudioLike>();
+const tonePlayers = new Map<ColdToneKey, AudioLike>();
+
+function canUseDom(): boolean {
+  return typeof window !== "undefined";
+}
 
 function getAudioContext(): AudioContext | null {
-  if (typeof window === "undefined") return null;
+  if (!canUseDom()) return null;
   const Ctor = window.AudioContext || (window as Window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
   if (!Ctor) return null;
   if (!audioContext) audioContext = new Ctor();
   return audioContext;
 }
 
-function cueSrc(key: ColdVoiceCueKey): string {
-  return `/audio/cold-exposure/${COLD_VOICE_CUE_FILES[key]}`;
+function prepareAudioElement(audio: AudioLike, src: string): AudioLike {
+  audio.preload = "auto";
+  audio.playsInline = true;
+  audio.setAttribute("playsinline", "true");
+  audio.setAttribute("webkit-playsinline", "true");
+  if (audio.src !== src && !audio.src.endsWith(src)) {
+    audio.src = src;
+  }
+  return audio;
 }
 
-function getCuePlayer(key: ColdVoiceCueKey): HTMLAudioElement | null {
-  if (typeof window === "undefined" || typeof Audio === "undefined") return null;
-  const existing = cuePlayers.get(key);
+function createPlayer(src: string): AudioLike | null {
+  if (!canUseDom() || typeof Audio === "undefined") return null;
+  const audio = new Audio() as AudioLike;
+  return prepareAudioElement(audio, src);
+}
+
+function getCuePlayer(key: ColdVoiceCueKey): AudioLike | null {
+  const src = coldVoiceCueSrc(key);
+  const existing = cuePlayers.get(src);
   if (existing) return existing;
-  const audio = new Audio(cueSrc(key));
-  audio.preload = "auto";
-  cuePlayers.set(key, audio);
+  const audio = createPlayer(src);
+  if (!audio) return null;
+  cuePlayers.set(src, audio);
   return audio;
+}
+
+function getTonePlayer(key: ColdToneKey): AudioLike | null {
+  const existing = tonePlayers.get(key);
+  if (existing) return existing;
+  const audio = createPlayer(coldToneSrc(key));
+  if (!audio) return null;
+  tonePlayers.set(key, audio);
+  return audio;
+}
+
+function safePlay(audio: AudioLike | null): Promise<boolean> {
+  if (!audio) return Promise.resolve(false);
+  try {
+    const playPromise = audio.play();
+    if (!playPromise) return Promise.resolve(true);
+    return playPromise.then(() => true).catch(() => false);
+  } catch {
+    return Promise.resolve(false);
+  }
+}
+
+function safePause(audio: AudioLike | null, reset = false): void {
+  if (!audio) return;
+  try {
+    audio.pause();
+    if (reset) audio.currentTime = 0;
+  } catch {
+    /* ignore */
+  }
 }
 
 export function speakCue(text: string, options: SpeakOptions): void {
   if (!options.enabled) return;
-  if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
+  if (!canUseDom() || !("speechSynthesis" in window)) return;
   try {
     window.speechSynthesis.cancel();
     const utterance = new SpeechSynthesisUtterance(text);
@@ -51,7 +119,7 @@ export function speakCue(text: string, options: SpeakOptions): void {
 }
 
 export function stopSpeech(): void {
-  if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
+  if (!canUseDom() || !("speechSynthesis" in window)) return;
   try {
     window.speechSynthesis.cancel();
   } catch {
@@ -61,36 +129,30 @@ export function stopSpeech(): void {
 
 export function stopColdCueAudio(): void {
   if (currentCueAudio) {
-    try {
-      currentCueAudio.pause();
-      currentCueAudio.currentTime = 0;
-    } catch {
-      /* ignore */
-    }
+    safePause(currentCueAudio, true);
     currentCueAudio = null;
   }
 }
 
 export function pauseColdCueAudio(): void {
-  if (!currentCueAudio) return;
-  try {
-    currentCueAudio.pause();
-  } catch {
-    /* ignore */
-  }
+  sessionPaused = true;
+  safePause(currentCueAudio);
+  tonePlayers.forEach((player) => safePause(player));
+  safePause(ambientAudio);
+  stopKeepAlive();
 }
 
 export function resumeColdCueAudio(): void {
-  if (!currentCueAudio) return;
-  try {
-    void currentCueAudio.play();
-  } catch {
-    /* ignore */
+  sessionPaused = false;
+  if (currentCueAudio) {
+    void safePlay(currentCueAudio);
+  }
+  if (ambientAudio && ambientAudio.loop) {
+    void safePlay(ambientAudio);
   }
 }
 
-export function playChime(enabled: boolean, kind: "soft" | "finish" = "soft"): void {
-  if (!enabled) return;
+function playWebAudioChime(kind: "soft" | "finish" = "soft"): void {
   const ctx = getAudioContext();
   if (!ctx) return;
 
@@ -111,13 +173,116 @@ export function playChime(enabled: boolean, kind: "soft" | "finish" = "soft"): v
     oscillator.start(now);
     oscillator.stop(now + (kind === "finish" ? 0.95 : 0.6));
   } catch {
-    /* no external audio files needed; fail quietly */
+    /* fail quietly */
   }
+}
+
+export async function playTone(
+  key: ColdToneKey,
+  options: { enabled?: boolean; volume?: number } = {},
+): Promise<boolean> {
+  if (options.enabled === false || sessionPaused) return false;
+  const player = getTonePlayer(key);
+  if (!player) return false;
+  try {
+    player.loop = false;
+    player.muted = false;
+    player.volume = options.volume ?? 0.85;
+    player.currentTime = 0;
+    const played = await safePlay(player);
+    return played;
+  } catch {
+    return false;
+  }
+}
+
+export function playChime(enabled: boolean, kind: "soft" | "finish" = "soft"): void {
+  if (!enabled) return;
+  const tone: ColdToneKey = kind === "finish" ? "finish-chime" : "soft-chime";
+  void playTone(tone, { volume: kind === "finish" ? 0.7 : 0.55 }).then((played) => {
+    if (!played) playWebAudioChime(kind);
+  });
+}
+
+export function playBreathRhythmTone(
+  phase: "inhale" | "exhale",
+  options: { enabled: boolean; ducked?: boolean },
+): void {
+  if (!options.enabled) return;
+  const key: ColdToneKey = phase === "inhale" ? "breath-inhale" : "breath-exhale";
+  void playTone(key, { volume: options.ducked ? 0.28 : 0.72 }).then((played) => {
+    if (!played) playWebAudioChime("soft");
+  });
+}
+
+export function playMilestoneGong(enabled: boolean): void {
+  if (!enabled) return;
+  void playTone("milestone-gong", { volume: 0.62 }).then((played) => {
+    if (!played) playWebAudioChime("finish");
+  });
+}
+
+export function startKeepAlive(): void {
+  if (!canUseDom() || sessionPaused) return;
+  const player = keepAliveAudio ?? getTonePlayer("keep-alive");
+  if (!player) return;
+  keepAliveAudio = player;
+  try {
+    player.loop = true;
+    player.muted = false;
+    player.volume = 0.02;
+    void safePlay(player);
+  } catch {
+    /* keep-alive is best-effort */
+  }
+}
+
+export function stopKeepAlive(): void {
+  if (!keepAliveAudio) return;
+  safePause(keepAliveAudio, true);
+}
+
+export function startAmbient(enabled: boolean): void {
+  if (!enabled || !canUseDom() || sessionPaused) {
+    stopAmbient();
+    return;
+  }
+  const player = ambientAudio ?? getTonePlayer("ambient-sanctuary");
+  if (!player) return;
+  ambientAudio = player;
+  try {
+    player.loop = true;
+    player.muted = false;
+    player.volume = 0.12;
+    void safePlay(player);
+  } catch {
+    /* ambient is optional */
+  }
+}
+
+export function stopAmbient(): void {
+  if (!ambientAudio) return;
+  safePause(ambientAudio, true);
+}
+
+export function stopColdSessionBed(): void {
+  stopKeepAlive();
+  stopAmbient();
+}
+
+export function stopColdSessionAudio(): void {
+  stopSpeech();
+  stopColdCueAudio();
+  stopColdSessionBed();
+  tonePlayers.forEach((player) => safePause(player, true));
+  sessionPaused = false;
+  clearColdMediaSession();
 }
 
 /** Call synchronously inside the Start tap so iOS Safari can play later cues. */
 export function unlockColdAudio(): void {
-  if (typeof window === "undefined") return;
+  if (!canUseDom()) return;
+  sessionPaused = false;
 
   try {
     const ctx = getAudioContext();
@@ -137,27 +302,13 @@ export function unlockColdAudio(): void {
 
   try {
     (Object.keys(COLD_VOICE_CUE_FILES) as ColdVoiceCueKey[]).forEach((key) => {
-      const player = getCuePlayer(key);
-      player?.load();
+      getCuePlayer(key)?.load();
     });
-    const primer = getCuePlayer("breath-in");
-    if (primer) {
-      primer.muted = true;
-      const playPromise = primer.play();
-      if (playPromise) {
-        void playPromise
-          .then(() => {
-            primer.pause();
-            primer.currentTime = 0;
-            primer.muted = false;
-          })
-          .catch(() => {
-            primer.muted = false;
-          });
-      } else {
-        primer.muted = false;
-      }
-    }
+    (Object.keys(COLD_TONE_FILES) as ColdToneKey[]).forEach((key) => {
+      getTonePlayer(key)?.load();
+    });
+
+    startKeepAlive();
   } catch {
     /* HTMLAudio may be blocked; later playback falls back */
   }
@@ -165,20 +316,23 @@ export function unlockColdAudio(): void {
 
 export async function playColdVoiceCue(
   key: ColdVoiceCueKey,
-  options: { voiceEnabled: boolean; chimesEnabled?: boolean },
+  options: { voiceEnabled: boolean; chimesEnabled?: boolean; mode?: ColdMode },
 ): Promise<boolean> {
   if (!options.voiceEnabled) return false;
-  const script = COLD_VOICE_CUE_SCRIPTS[key];
+  const resolved = resolveColdVoiceCue(key, options.mode);
+  const script = COLD_VOICE_CUE_SCRIPTS[resolved] ?? COLD_VOICE_CUE_SCRIPTS[key];
 
   try {
     stopSpeech();
     stopColdCueAudio();
-    const player = getCuePlayer(key);
+    const player = getCuePlayer(resolved);
     if (!player) throw new Error("audio unavailable");
     player.muted = false;
+    player.volume = 1;
     player.currentTime = 0;
     currentCueAudio = player;
-    await player.play();
+    const played = await safePlay(player);
+    if (!played) throw new Error("mp3 playback failed");
     return true;
   } catch {
     currentCueAudio = null;
@@ -186,4 +340,82 @@ export async function playColdVoiceCue(
     playChime(Boolean(options.chimesEnabled), "soft");
     return false;
   }
+}
+
+function mediaSessionAvailable(): boolean {
+  return canUseDom() && typeof navigator !== "undefined" && "mediaSession" in navigator;
+}
+
+export function updateColdMediaSession(
+  phase: ColdMediaPhase,
+  handlers: MediaSessionHandlers = {},
+  playbackState: MediaSessionPlaybackState = "playing",
+): void {
+  if (!mediaSessionAvailable()) return;
+  try {
+    const session = navigator.mediaSession;
+    session.metadata = new MediaMetadata({
+      title: COLD_MEDIA_SESSION_TITLE,
+      artist: COLD_MEDIA_PHASE_LABELS[phase],
+      album: "What a Journey",
+    });
+    session.playbackState = playbackState;
+    session.setActionHandler("play", handlers.onPlay ? () => handlers.onPlay?.() : null);
+    session.setActionHandler("pause", handlers.onPause ? () => handlers.onPause?.() : null);
+    session.setActionHandler("stop", handlers.onStop ? () => handlers.onStop?.() : null);
+  } catch {
+    /* Media Session is optional */
+  }
+}
+
+export function setColdMediaPlaybackState(state: MediaSessionPlaybackState): void {
+  if (!mediaSessionAvailable()) return;
+  try {
+    navigator.mediaSession.playbackState = state;
+  } catch {
+    /* ignore */
+  }
+}
+
+export function clearColdMediaSession(): void {
+  if (!mediaSessionAvailable()) return;
+  try {
+    const session = navigator.mediaSession;
+    session.metadata = null;
+    session.playbackState = "none";
+    session.setActionHandler("play", null);
+    session.setActionHandler("pause", null);
+    session.setActionHandler("stop", null);
+  } catch {
+    /* ignore */
+  }
+}
+
+export function waitForCurrentCueEnd(timeoutMs = 12000): Promise<void> {
+  const player = currentCueAudio;
+  if (!player) {
+    return new Promise((resolve) => {
+      window.setTimeout(resolve, Math.min(timeoutMs, 1800));
+    });
+  }
+  if (player.ended) return Promise.resolve();
+
+  return new Promise((resolve) => {
+    let settled = false;
+    const finish = () => {
+      if (settled) return;
+      settled = true;
+      player.removeEventListener("ended", finish);
+      player.removeEventListener("error", finish);
+      window.clearTimeout(timer);
+      resolve();
+    };
+    const timer = window.setTimeout(finish, timeoutMs);
+    player.addEventListener("ended", finish);
+    player.addEventListener("error", finish);
+  });
+}
+
+export function isColdAudioPaused(): boolean {
+  return sessionPaused;
 }

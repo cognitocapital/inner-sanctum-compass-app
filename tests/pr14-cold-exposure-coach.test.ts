@@ -140,9 +140,10 @@ describe("PR 14 — Cold Exposure Coach and Michael's breath-retention protocol"
     expect(breath).toContain("30");
     expect(breath).toContain("40");
     expect(breath).toContain("Voice coach");
-    expect(breath).toContain("Gentle chimes");
+    expect(breath).toContain("Breath rhythm");
     expect(read("src/lib/coldExposure/protocol.ts")).toContain("5 breaths left");
-    expect(breath).toContain("FIVE_BREATHS_CUE");
+    expect(breath).toContain("stage1VoiceCueForBreathStart");
+    expect(read("src/lib/coldExposure/protocol.ts")).toContain("stage1-five-left");
     expect(breath).toContain("Take recovery breath");
     expect(breath).toContain("End retention");
     expect(breath).toContain("retention-centre-control");

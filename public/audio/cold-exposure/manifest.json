@@ -5,9 +5,64 @@
   "pitch": "-2Hz",
   "cues": [
     {
+      "key": "stage1-intro",
+      "filename": "stage1-intro.mp3",
+      "script": "Sit or lie somewhere safe and dry. Never do breathwork in or near water. Let's begin."
+    },
+    {
+      "key": "stage1-rhythm",
+      "filename": "stage1-rhythm.mp3",
+      "script": "Full breath in. Easy let go. Find a smooth rhythm."
+    },
+    {
+      "key": "stage1-ten-left",
+      "filename": "stage1-ten-left.mp3",
+      "script": "Ten breaths left. Stay steady."
+    },
+    {
+      "key": "stage1-five-left",
+      "filename": "stage1-five-left.mp3",
+      "script": "Five breaths left. Keep it smooth."
+    },
+    {
+      "key": "stage1-last-breath",
+      "filename": "stage1-last-breath.mp3",
+      "script": "Last breath. Deep in, and let it go comfortably. Hold on the exhale."
+    },
+    {
+      "key": "stage1-retention-start",
+      "filename": "stage1-retention-start.mp3",
+      "script": "Relax your shoulders. Aim for one minute, then take minimum recovery breaths as needed to reach two minutes."
+    },
+    {
+      "key": "stage1-one-minute",
+      "filename": "stage1-one-minute.mp3",
+      "script": "One minute reached. Well done. Take a calm recovery breath whenever you need, or stay relaxed."
+    },
+    {
+      "key": "stage1-two-minutes",
+      "filename": "stage1-two-minutes.mp3",
+      "script": "Two minutes complete. Take one full recovery breath in, hold for fifteen seconds, then let it go."
+    },
+    {
+      "key": "stage1-complete",
+      "filename": "stage1-complete.mp3",
+      "script": "Stage one complete. Take a moment before stepping into the cold."
+    },
+    {
       "key": "start-delay",
       "filename": "start-delay.mp3",
       "script": "Put your phone down safely, step to the water, and take one steady breath. Cold starts in ten seconds."
+    },
+    {
+      "key": "start-delay-shower",
+      "filename": "start-delay-shower.mp3",
+      "script": "Set your phone somewhere dry, turn the tap cold, and take one steady breath. Cold shower starts in ten seconds."
+    },
+    {
+      "key": "start-delay-plunge",
+      "filename": "start-delay-plunge.mp3",
+      "script": "Set your phone somewhere dry, step to the tub, and take one steady breath. Cold plunge starts in ten seconds."
     },
     {
       "key": "countdown-321",
@@ -18,6 +73,16 @@
       "key": "enter-cold",
       "filename": "enter-cold.mp3",
       "script": "Meet the cold. Don't fight the gasp. Long, slow exhale out."
+    },
+    {
+      "key": "enter-cold-shower",
+      "filename": "enter-cold-shower.mp3",
+      "script": "Step under the cold water. Don't fight the gasp. Drop your shoulders and let out a long, slow exhale."
+    },
+    {
+      "key": "enter-cold-plunge",
+      "filename": "enter-cold-plunge.mp3",
+      "script": "Lower yourself smoothly into the cold. Don't fight the gasp. Long, slow exhale out."
     },
     {
       "key": "breath-in",
@@ -58,6 +123,43 @@
       "key": "finish",
       "filename": "finish.mp3",
       "script": "Well done. Step out, dry off, and let your body warm up naturally."
+    }
+  ],
+  "tones": [
+    {
+      "key": "breath-inhale",
+      "filename": "tones/breath-inhale.mp3",
+      "script": "Soft rising warm tone at the start of each inhale."
+    },
+    {
+      "key": "breath-exhale",
+      "filename": "tones/breath-exhale.mp3",
+      "script": "Soft falling warm tone at the start of each exhale."
+    },
+    {
+      "key": "milestone-gong",
+      "filename": "tones/milestone-gong.mp3",
+      "script": "Warm singing-bowl gong for the 1-minute retention milestone and stage completion."
+    },
+    {
+      "key": "soft-chime",
+      "filename": "tones/soft-chime.mp3",
+      "script": "Gentle harmonic chime used as a light phase marker."
+    },
+    {
+      "key": "finish-chime",
+      "filename": "tones/finish-chime.mp3",
+      "script": "Warmer closing chime for session completion."
+    },
+    {
+      "key": "keep-alive",
+      "filename": "tones/keep-alive.mp3",
+      "script": "Near-silent looping audio that keeps iPhone playback alive when the screen locks."
+    },
+    {
+      "key": "ambient-sanctuary",
+      "filename": "tones/ambient-sanctuary.mp3",
+      "script": "Optional low warm sanctuary drone. Default off."
     }
   ]
 }

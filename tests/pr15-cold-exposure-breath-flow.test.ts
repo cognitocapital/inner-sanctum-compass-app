@@ -65,7 +65,8 @@ describe("PR 15 — Cold Exposure Breath-Paced Flow Mode", () => {
     expect(coach).toContain("FLOW_CADENCE_TIMING");
     expect(coach).toContain("flow-cadence-options");
     expect(coach).toContain("Voice coach (Studio AU)");
-    expect(coach).toContain("Gentle chimes");
+    expect(coach).toContain("Breath rhythm");
+    expect(coach).toContain("Warm ambient");
     expect(coach).toContain("Cold shower finish");
     expect(coach).toContain("Cold plunge");
 
@@ -109,7 +110,8 @@ describe("PR 15 — Cold Exposure Breath-Paced Flow Mode", () => {
     expect(coach).toContain("requestScreenWakeLock");
     expect(audio).toContain("playColdVoiceCue");
     expect(audio).toContain("speakCue");
-    expect(audio).toContain("/audio/cold-exposure/");
+    expect(audio).toContain("coldVoiceCueSrc");
+    expect(read("src/lib/coldExposure/protocol.ts")).toContain("/audio/cold-exposure/");
 
     expect(ui).not.toMatch(/\bXP\b/);
     expect(ui).not.toMatch(/\bLevel\b/);
@@ -127,17 +129,42 @@ describe("PR 15 — Cold Exposure Breath-Paced Flow Mode", () => {
 
     const manifest = JSON.parse(readFileSync(manifestPath, "utf8")) as {
       cues: Array<{ key: string; filename: string; script: string }>;
+      tones: Array<{ key: string; filename: string; script: string }>;
     };
-    expect(manifest.cues).toHaveLength(11);
+    expect(manifest.cues.length).toBeGreaterThanOrEqual(11);
 
-    const expectedKeys = Object.keys(COLD_VOICE_CUE_FILES);
-    expect(manifest.cues.map((cue) => cue.key)).toEqual(expectedKeys);
+    const originalStage2Keys = [
+      "start-delay",
+      "countdown-321",
+      "enter-cold",
+      "breath-in",
+      "breath-out",
+      "drop-shoulders",
+      "find-flow",
+      "halfway",
+      "five-left",
+      "last-breath",
+      "finish",
+    ] as const;
+    for (const key of originalStage2Keys) {
+      const cue = manifest.cues.find((entry) => entry.key === key);
+      expect(cue, key).toBeTruthy();
+      expect(cue?.filename).toBe(COLD_VOICE_CUE_FILES[key]);
+      expect(cue?.script).toBe(COLD_VOICE_CUE_SCRIPTS[key]);
+    }
 
     for (const cue of manifest.cues) {
       expect(cue.filename).toBe(COLD_VOICE_CUE_FILES[cue.key as keyof typeof COLD_VOICE_CUE_FILES]);
       expect(cue.script).toBe(COLD_VOICE_CUE_SCRIPTS[cue.key as keyof typeof COLD_VOICE_CUE_SCRIPTS]);
       const filePath = path.join(audioDir, cue.filename);
       expect(existsSync(filePath), cue.filename).toBe(true);
+      expect(statSync(filePath).size).toBeGreaterThan(0);
+    }
+
+    expect(manifest.tones.length).toBeGreaterThanOrEqual(5);
+    for (const tone of manifest.tones) {
+      const filePath = path.join(audioDir, tone.filename);
+      expect(existsSync(filePath), tone.filename).toBe(true);
       expect(statSync(filePath).size).toBeGreaterThan(0);
     }
 
