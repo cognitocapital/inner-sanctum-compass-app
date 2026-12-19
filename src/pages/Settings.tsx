@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { ArrowLeft, Download, FileText, Film, Loader2, LogOut, ShieldAlert, ShieldCheck, Stethoscope, Trash2, Users } from "lucide-react";
+import { ArrowLeft, Download, FileText, Film, Loader2, LogOut, ShieldAlert, ShieldCheck, Smartphone, Stethoscope, Trash2, Users } from "lucide-react";
 import { ClinicianLinkManager } from "@/components/clinical/ClinicianLinkManager";
 import { useUserRoles } from "@/hooks/use-clinician";
 import { useAuth } from "@/contexts/AuthContext";
@@ -68,8 +68,8 @@ const Settings = () => {
           description: "Structured JSON for clinical systems.",
         });
       }
-    } catch (e: any) {
-      toast.error("Export failed", { description: e?.message ?? "Try again." });
+    } catch (e: unknown) {
+      toast.error("Export failed", { description: e instanceof Error ? e.message : "Try again." });
     } finally {
       setExporting(false);
     }
@@ -93,9 +93,9 @@ const Settings = () => {
       });
       await signOut();
       navigate("/", { replace: true });
-    } catch (e: any) {
+    } catch (e: unknown) {
       toast.error("Could not delete account", {
-        description: e?.message ?? "Please try again.",
+        description: e instanceof Error ? e.message : "Please try again.",
       });
       setBusy(false);
     }
@@ -215,6 +215,23 @@ const Settings = () => {
           >
             <LogOut className="h-4 w-4 mr-2" />
             Sign out
+          </Button>
+        </section>
+
+        {/* Optional home-screen install */}
+        <section className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 flex items-start justify-between gap-4">
+          <div className="flex items-start gap-3">
+            <Smartphone className="h-5 w-5 text-orange-300 mt-0.5" />
+            <div>
+              <h2 className="font-serif text-xl text-white">Add to home screen</h2>
+              <p className="text-sm text-white/60 mt-1">
+                If you want Phoenix on your phone, this opens a quiet install
+                page. Optional — the site works fine in the browser too.
+              </p>
+            </div>
+          </div>
+          <Button asChild variant="outline" size="sm" className="bg-white/[0.04] border-white/15 text-white hover:bg-white/10 shrink-0">
+            <Link to="/install" data-testid="settings-install-link">Open</Link>
           </Button>
         </section>
 

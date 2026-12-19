@@ -26,6 +26,7 @@ import {
 } from "@/data/soundscapesData";
 import { useSoundscape } from "@/contexts/SoundscapeContext";
 import soundscapesIllustration from "@/assets/soundscapes-illustration.jpg";
+import { ShareMomentButton } from "@/components/share/ShareMomentButton";
 
 const Soundscapes = () => {
   const [activeCategory, setActiveCategory] = useState<string>("all");
@@ -127,6 +128,9 @@ const Soundscapes = () => {
                 </Link>.
               </span>
             </p>
+            <div className="mt-4">
+              <ShareMomentButton toolId="soundscapes" label="Share this practice" className="text-white/70" />
+            </div>
           </div>
         </div>
 

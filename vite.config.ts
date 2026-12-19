@@ -19,12 +19,12 @@ export default defineConfig(({ mode }) => ({
       manifest: {
         name: 'Phoenix Journey - TBI Recovery',
         short_name: 'Phoenix',
-        description: 'Hospital-grade brain injury rehabilitation platform with evidence-based cognitive training, therapeutic soundscapes, and personalized recovery guidance.',
+        description: 'A lived-experience companion for rebuilding life after a brain injury, forged from Michael Heron\'s story. One gentle step at a time.',
         theme_color: '#f97316',
         background_color: '#0f172a',
         display: 'standalone',
         orientation: 'portrait-primary',
-        start_url: '/',
+        start_url: '/today',
         scope: '/',
         icons: [
           {
@@ -46,14 +46,14 @@ export default defineConfig(({ mode }) => ({
             purpose: 'maskable'
           }
         ],
-        categories: ['health', 'medical', 'lifestyle'],
+        categories: ['health', 'lifestyle'],
         screenshots: [
           {
             src: '/lovable-uploads/61737177-dd9d-47dd-a325-27269cef1702.png',
             sizes: '1280x720',
             type: 'image/png',
             form_factor: 'wide',
-            label: 'Phoenix Journey Dashboard'
+            label: 'Phoenix Journey Today'
           }
         ]
       },

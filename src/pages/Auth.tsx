@@ -73,7 +73,7 @@ const Auth = () => {
     <div className="min-h-screen w-full bg-gray-950 text-white relative overflow-hidden">
       <SEOHead
         title="Sign In or Sign Up — What a Journey"
-        description="Sign in or create an account to access your Phoenix Journey TBI recovery dashboard, quests, and personal progress."
+        description="Sign in or continue as a guest. A lived-experience companion for rebuilding life after a brain injury."
         path="/auth"
       />
       {/* Cinematic backdrop */}
