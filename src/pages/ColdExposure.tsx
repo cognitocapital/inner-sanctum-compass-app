@@ -13,7 +13,7 @@ import {
 import { useToast } from "@/hooks/use-toast";
 import EvidenceBadge from "@/components/clinical/EvidenceBadge";
 import ClinicalDisclaimer from "@/components/clinical/ClinicalDisclaimer";
-import { usePhoenixGamification, StreakDisplay, FeatherCount, PhoenixLevelBadge } from "@/components/ui/phoenix-gamification";
+import { usePhoenixGamification, FeatherCount, PhoenixLevelBadge } from "@/components/ui/phoenix-gamification";
 import IceCavernBackground from "@/components/ice/IceCavernBackground";
 import BodyHeatMap from "@/components/ice/BodyHeatMap";
 import DopamineGraph from "@/components/ice/DopamineGraph";
@@ -90,7 +90,6 @@ const ColdExposure = () => {
   const [selectedDuration, setSelectedDuration] = useState(30);
   const [phase, setPhase] = useState<'prepare' | 'enter' | 'endure' | 'exit'>('prepare');
   const [totalTime, setTotalTime] = useState(0);
-  const [streak, setStreak] = useState(0);
   const [personalBest, setPersonalBest] = useState(0);
   const [completedSessions, setCompletedSessions] = useState(0);
   const [currentReflection, setCurrentReflection] = useState("");
@@ -101,7 +100,7 @@ const ColdExposure = () => {
   const [bodyTemp, setBodyTemp] = useState(0); // 0-100 for heat map
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const { toast } = useToast();
-  const { state: gamification, addXp, unlockAchievement, incrementStreak } = usePhoenixGamification();
+  const { state: gamification, addXp, unlockAchievement } = usePhoenixGamification();
 
   // Get current warrior tier
   const currentTier = WARRIOR_TIERS.reduce((tier, t) => 
@@ -118,14 +117,12 @@ const ColdExposure = () => {
 
   // Load data from localStorage
   useEffect(() => {
-    const savedStreak = localStorage.getItem('frostForgeStreak');
     const savedBest = localStorage.getItem('frostForgeBest');
     const savedSessions = localStorage.getItem('frostForgeSessions');
     const savedTotal = localStorage.getItem('frostForgeTotal');
     const savedMoodHistory = localStorage.getItem('frostForgeMoodHistory');
     const savedDurations = localStorage.getItem('frostForgeDurations');
     
-    if (savedStreak) setStreak(parseInt(savedStreak));
     if (savedBest) setPersonalBest(parseInt(savedBest));
     if (savedSessions) setCompletedSessions(parseInt(savedSessions));
     if (savedTotal) setTotalTime(parseInt(savedTotal));
@@ -197,17 +194,14 @@ const ColdExposure = () => {
     
     const newSessions = completedSessions + 1;
     const newTotal = totalTime + selectedDuration;
-    const newStreak = streak + 1;
     const newDurations = [...sessionDurations, selectedDuration];
     
     setCompletedSessions(newSessions);
     setTotalTime(newTotal);
-    setStreak(newStreak);
     setSessionDurations(newDurations);
     
     // Award XP
     addXp(25 + Math.floor(selectedDuration / 10), "Frost Forge session");
-    incrementStreak();
 
     // Check for tier unlock
     const newTier = WARRIOR_TIERS.find(t => t.minSessions === newSessions);
@@ -227,7 +221,6 @@ const ColdExposure = () => {
       localStorage.setItem('frostForgeBest', selectedDuration.toString());
     }
     
-    localStorage.setItem('frostForgeStreak', newStreak.toString());
     localStorage.setItem('frostForgeSessions', newSessions.toString());
     localStorage.setItem('frostForgeTotal', newTotal.toString());
     localStorage.setItem('frostForgeDurations', JSON.stringify(newDurations));
@@ -409,7 +402,10 @@ const ColdExposure = () => {
             </Link>
           </Button>
           <div className="flex items-center gap-3">
-            <StreakDisplay days={gamification.streakDays} accentColor="cyan" />
+            <div className="text-right">
+              <div className="text-lg font-semibold text-white">{completedSessions}</div>
+              <p className="text-xs text-cyan-300">Sessions completed</p>
+            </div>
             <FeatherCount count={gamification.feathers} />
           </div>
         </div>
@@ -619,8 +615,8 @@ const ColdExposure = () => {
                   <Card className="bg-slate-900/60 border-cyan-500/20">
                     <CardContent className="p-4 text-center">
                       <Trophy className="w-6 h-6 mx-auto mb-2 text-yellow-400" />
-                      <div className="text-2xl font-bold text-white">{streak}</div>
-                      <p className="text-xs text-cyan-300">Day Streak</p>
+                      <div className="text-2xl font-bold text-white">{completedSessions}</div>
+                      <p className="text-xs text-cyan-300">Sessions completed</p>
                     </CardContent>
                   </Card>
                   <Card className="bg-slate-900/60 border-cyan-500/20">

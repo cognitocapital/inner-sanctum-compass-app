@@ -71,7 +71,6 @@ const BreathingExercise = () => {
   const [voiceEnabled, setVoiceEnabled] = useState(false);
   const [hapticEnabled, setHapticEnabled] = useState(true);
   const [totalSessions, setTotalSessions] = useState(0);
-  const [streak, setStreak] = useState(0);
   const [personalBest, setPersonalBest] = useState(0);
   const [showRetentionModal, setShowRetentionModal] = useState(false);
   const [showQuiz, setShowQuiz] = useState(false);
@@ -87,11 +86,9 @@ const BreathingExercise = () => {
   // Load saved data
   useEffect(() => {
     const savedSessions = localStorage.getItem('breathingSessions');
-    const savedStreak = localStorage.getItem('breathingStreak');
     const savedBest = localStorage.getItem('breathingBest');
     
     if (savedSessions) setTotalSessions(parseInt(savedSessions));
-    if (savedStreak) setStreak(parseInt(savedStreak));
     if (savedBest) setPersonalBest(parseInt(savedBest));
     
     setCurrentQuanta(quantaPrompts.inhale[Math.floor(Math.random() * quantaPrompts.inhale.length)]);
@@ -171,10 +168,8 @@ const BreathingExercise = () => {
     setIsActive(false);
     const currentPattern = customPattern || selectedPattern;
     const newSessions = totalSessions + 1;
-    const newStreak = streak + 1;
     
     setTotalSessions(newSessions);
-    setStreak(newStreak);
     
     // Add XP based on pattern
     addXp(currentPattern.xp, `Completed ${currentPattern.name} breathing`);
@@ -191,11 +186,11 @@ const BreathingExercise = () => {
       });
     }
     
-    if (newStreak >= 7) {
+    if (newSessions >= 7) {
       unlockAchievement({
         id: 'breath_streak_7',
         name: 'Vagal Master',
-        description: 'Maintain a 7-day breathing streak',
+        description: 'Complete 7 breathing sessions',
         icon: 'trophy',
         xpReward: 200,
         category: 'breath',
@@ -222,7 +217,6 @@ const BreathingExercise = () => {
     }
     
     localStorage.setItem('breathingSessions', newSessions.toString());
-    localStorage.setItem('breathingStreak', newStreak.toString());
   };
 
   const startPause = () => setIsActive(!isActive);
@@ -341,9 +335,8 @@ const BreathingExercise = () => {
           <MobileStatsGrid
             accentColor="orange"
             stats={[
-              { icon: <Trophy className="h-5 w-5" />, value: streak, label: "Streak", iconColor: "text-yellow-400" },
+              { icon: <Flame className="h-5 w-5" />, value: totalSessions, label: "Sessions completed", iconColor: "text-red-400" },
               { icon: <Timer className="h-5 w-5" />, value: personalBest, label: "Best", iconColor: "text-orange-400" },
-              { icon: <Flame className="h-5 w-5" />, value: totalSessions, label: "Sessions", iconColor: "text-red-400" },
               { icon: <Heart className="h-5 w-5" />, value: `${Math.round(hrvLevel)}%`, label: "HRV", iconColor: "text-pink-400" },
             ]}
           />

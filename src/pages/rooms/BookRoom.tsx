@@ -3,6 +3,7 @@ import { Headphones, BookOpen, MessageCircle } from "lucide-react";
 import SEOHead from "@/components/seo/SEOHead";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { MEMOIR_CHAPTERS, memoirChapterLabel } from "@/data/memoirChapters";
 
 type Entry = { to: string; label: string; chapterId: string };
 
@@ -15,10 +16,10 @@ const FRONT_MATTER: Entry[] = [
   { to: "/introduction", label: "Introduction", chapterId: "introduction" },
 ];
 
-const CHAPTERS: Entry[] = Array.from({ length: 21 }, (_, i) => ({
-  to: `/chapter-${i + 1}`,
-  label: `Chapter ${i + 1}`,
-  chapterId: `chapter-${i + 1}`,
+const CHAPTERS: Entry[] = MEMOIR_CHAPTERS.map((chapter) => ({
+  to: chapter.to,
+  label: memoirChapterLabel(chapter),
+  chapterId: chapter.chapterId,
 }));
 
 const openAudiobook = (chapterId?: string) => {
@@ -30,14 +31,14 @@ const openAudiobook = (chapterId?: string) => {
 
 const Row = ({ entry }: { entry: Entry }) => (
   <Card className="p-3 bg-gray-900/60 border-orange-500/20 hover:border-orange-400/50 transition-colors flex items-center justify-between gap-3">
-    <Link to={entry.to} className="flex-1 text-white font-medium">
+    <Link to={entry.to} className="flex-1 min-h-[48px] flex items-center text-white font-medium leading-snug">
       {entry.label}
     </Link>
     <Button
       variant="ghost"
       size="sm"
       onClick={() => openAudiobook(entry.chapterId)}
-      className="text-orange-300 hover:text-orange-200"
+      className="text-orange-300 hover:text-orange-200 min-h-[44px] min-w-[44px]"
       aria-label={`Listen to ${entry.label}`}
     >
       <Headphones size={16} />
@@ -62,7 +63,7 @@ const BookRoom = () => {
           <p className="text-sm text-gray-400">The memoir behind the platform.</p>
           <Button
             onClick={() => openAudiobook("dedication")}
-            className="bg-orange-500 hover:bg-orange-600 text-white"
+            className="bg-orange-500 hover:bg-orange-600 text-white min-h-[48px]"
           >
             <Headphones size={16} className="mr-2" /> Listen to Audiobook
           </Button>
@@ -89,7 +90,7 @@ const BookRoom = () => {
 
         <section className="space-y-3">
           <h2 className="text-sm uppercase tracking-wider text-orange-400/80 font-semibold">Chapters</h2>
-          <div className="grid gap-2">
+          <div className="grid gap-2" data-testid="book-chapter-list">
             {CHAPTERS.map((e) => <Row key={e.to} entry={e} />)}
           </div>
         </section>

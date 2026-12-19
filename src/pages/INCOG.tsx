@@ -136,7 +136,7 @@ const domainQuanta: Record<string, { quote: string; chapter: string }> = {
 const incogQuests = [
   { id: 'complete_quiz', name: 'Domain Explorer', description: 'Complete the domain assessment', xp: 50, icon: 'target' },
   { id: 'gmt_session', name: 'Goal Setter', description: 'Complete a GMT session', xp: 75, icon: 'target' },
-  { id: 'memory_streak', name: 'Memory Champion', description: '3-day spaced repetition streak', xp: 100, icon: 'brain' },
+  { id: 'memory_streak', name: 'Memory Champion', description: 'Complete 3 memory practices', xp: 100, icon: 'brain' },
   { id: 'all_domains', name: 'Complete Recovery', description: 'Practice all 5 domains', xp: 200, icon: 'trophy' },
 ];
 
@@ -720,7 +720,7 @@ const INCOG = () => {
                 {/* Domain Exercises */}
                 {activeDomain ? (
                   <DomainExercises
-                    domain={activeDomain as any}
+                    domain={activeDomain as "attention" | "memory" | "executive" | "communication"}
                     onComplete={(score, xp) => {
                       handleModuleComplete('exercises', 10, score);
                     }}

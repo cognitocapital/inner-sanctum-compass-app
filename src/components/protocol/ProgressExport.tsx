@@ -5,18 +5,20 @@ import { FileDown, Share2, Copy, Check } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 import { useProfile } from "@/hooks/use-profile";
 import { useUserProgress } from "@/hooks/use-user-progress";
+import { useOverallProgress } from "@/hooks/use-module-progress";
 import { useToast } from "@/hooks/use-toast";
 
 export const ProgressExport = () => {
   const { user } = useAuth();
   const { profile } = useProfile();
   const { progress } = useUserProgress();
+  const { stats } = useOverallProgress();
   const { toast } = useToast();
   const [copied, setCopied] = useState(false);
 
   const displayName = profile?.display_name || "Phoenix Survivor";
   const totalXp = progress?.total_xp || 0;
-  const streak = progress?.current_streak || 0;
+  const practicesLogged = stats.totalSessions || 0;
   const level = progress?.current_level || 1;
   const phaseName = ["The Ashes", "The Forge", "The Ascent", "The Soar"][
     (profile?.phoenix_phase || 1) - 1
@@ -25,7 +27,7 @@ export const ProgressExport = () => {
   const shareText = `🔥 ${displayName}'s Recovery Card\n\n` +
     `Phase: ${phaseName}\n` +
     `Level: ${level} | XP: ${totalXp}\n` +
-    `Streak: ${streak} days\n` +
+    `Practices logged: ${practicesLogged}\n` +
     `Flame Strength: ${profile?.flame_strength || 0}%\n\n` +
     `Built with @WhatajourneyTBI — the recovery protocol that works.\n` +
     `whatajourney.app`;
@@ -41,7 +43,9 @@ export const ProgressExport = () => {
     if (navigator.share) {
       try {
         await navigator.share({ title: "My Recovery Progress", text: shareText });
-      } catch {}
+      } catch {
+        handleCopy();
+      }
     } else {
       handleCopy();
     }
@@ -69,8 +73,8 @@ export const ProgressExport = () => {
             <p className="text-[10px] text-white/30">XP</p>
           </div>
           <div>
-            <p className="text-xl font-bold text-amber-400">{streak}</p>
-            <p className="text-[10px] text-white/30">Streak</p>
+            <p className="text-xl font-bold text-amber-400">{practicesLogged}</p>
+            <p className="text-[10px] text-white/30">Practices logged</p>
           </div>
           <div>
             <p className="text-xl font-bold text-yellow-400">Lv.{level}</p>
