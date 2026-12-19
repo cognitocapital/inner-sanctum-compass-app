@@ -174,6 +174,7 @@ const AICompanion = () => {
   const [iceBathOpen, setIceBathOpen] = useState(false);
   const [coldClearance, setColdClearance] = useState<ColdClearanceRecord | null>(null);
   const [coldSessions, setColdSessions] = useState<ColdSessionRecord[]>([]);
+  const [moreOpen, setMoreOpen] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const chatScrollRef = useRef<HTMLDivElement>(null);
   const checkInRef = useRef<HTMLDivElement>(null);
@@ -326,6 +327,22 @@ const AICompanion = () => {
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [historyLoaded, checkInDone]);
+
+  useEffect(() => {
+    if (!historyLoaded) return;
+    const wantsSessions =
+      searchParams.get("sessions") === "1" ||
+      searchParams.get("sessions") === "open" ||
+      searchParams.get("tool") === "guided";
+    if (!wantsSessions) return;
+    setAudience("survivor");
+    localStorage.setItem(CARER_MODE_STORAGE_KEY, "survivor");
+    setMoreOpen(false);
+    setRemindersOpen(false);
+    setAppointmentOpen(false);
+    setIceBathOpen(false);
+    setPickerOpen(true);
+  }, [historyLoaded, searchParams]);
 
   useEffect(() => {
     if (!autoRead || isLoading) return;
@@ -1210,6 +1227,27 @@ const AICompanion = () => {
     setTimeout(() => messagesEndRef.current?.scrollIntoView({ behavior: "smooth" }), 50);
   };
 
+  const closeCompanionTools = () => {
+    setMoreOpen(false);
+    setPickerOpen(false);
+    setRemindersOpen(false);
+    setAppointmentOpen(false);
+    setIceBathOpen(false);
+  };
+
+  const openCompanionTool = (tool: "guided" | "reminders" | "ice" | "appointment") => {
+    setMoreOpen(false);
+    setPickerOpen(tool === "guided");
+    setRemindersOpen(tool === "reminders");
+    setAppointmentOpen(tool === "appointment");
+    if (tool === "ice") {
+      setColdClearance(readColdClearance(localStorage));
+      setIceBathOpen(true);
+    } else {
+      setIceBathOpen(false);
+    }
+  };
+
   const visibleMessages = audience === "carer" ? carerMessages : messages;
   const lowLoad = isLowLoad(fogState);
   const resumeOffer =
@@ -1232,8 +1270,10 @@ const AICompanion = () => {
 
       <header className="sticky top-0 z-30 bg-gray-950/90 backdrop-blur-md border-b border-white/[0.04]">
         <div className="container mx-auto px-4 py-3 flex items-center justify-between">
-          <Button asChild variant="ghost" size="sm" className="text-white/50 hover:text-white">
-            <Link to="/today"><ArrowLeft className="w-4 h-4" /></Link>
+          <Button asChild variant="ghost" size="sm" className="text-white/50 hover:text-white min-h-[44px] min-w-[44px]">
+            <Link to="/today" aria-label="Back to Today" data-testid="companion-back-today">
+              <ArrowLeft className="w-4 h-4" />
+            </Link>
           </Button>
           <div className="flex items-center gap-2">
             <Flame className="w-4 h-4 text-orange-400" />
@@ -1259,46 +1299,54 @@ const AICompanion = () => {
         <AudienceToggle audience={audience} onAudience={switchAudience} />
       </div>
 
-      {audience !== "carer" && checkInDone && (
-        <div className="sticky top-[57px] z-20 px-4 pt-3 pb-2 max-w-lg mx-auto w-full bg-gray-950/95">
-          {!iceBathOpen && (
-          <GuidedSessionsPanel
-            pickerOpen={pickerOpen}
-            step={guidedStep}
-            resumeOffer={guidedStep ? null : resumeOffer}
-            takeawayDraft={takeawayDraft}
-            busy={isLoading}
-            onOpenPicker={() => setPickerOpen(true)}
-            onClosePicker={() => setPickerOpen(false)}
-            onStart={(type) => sendGuidedAction("start", { sessionType: type, message: type })}
-            onNext={() => sendGuidedAction("next", { message: input.trim() || "Next step" })}
-            onPause={() => sendGuidedAction("pause", { message: "Pause / Save for later" })}
-            onStop={() => sendGuidedAction("stop", { message: "Stop / I need a breather" })}
-            onResume={() => sendGuidedAction("resume", { message: "Resume" })}
-            onDrop={() => sendGuidedAction("drop", { message: "Drop it" })}
-            onSaveTakeaway={() =>
-              sendGuidedAction("save_takeaway", {
-                takeaway: takeawayDraft,
-                takeawayConfirmed: true,
-                message: takeawayDraft,
-              })
-            }
-            onSkipTakeaway={() => sendGuidedAction("skip_takeaway", { message: "No thanks" })}
-            onTakeawayDraft={setTakeawayDraft}
-          />
+      {audience !== "carer" && (checkInDone || pickerOpen || guidedStep) && (
+        <div className="px-4 pt-3 pb-2 max-w-lg mx-auto w-full">
+          {checkInDone && !iceBathOpen && !remindersOpen && !appointmentOpen && !pickerOpen && !guidedStep && (
+            <button
+              type="button"
+              data-testid="more-from-phoenix"
+              onClick={() => setMoreOpen(true)}
+              className="w-full min-h-[52px] rounded-xl border border-white/15 bg-white/[0.05] text-base text-white/85"
+            >
+              More from Phoenix
+            </button>
           )}
-          {!iceBathOpen && (
-          <div className="mt-3">
+
+          {!iceBathOpen && (pickerOpen || guidedStep) && (
+            <GuidedSessionsPanel
+              pickerOpen={pickerOpen}
+              step={guidedStep}
+              resumeOffer={guidedStep ? null : resumeOffer}
+              takeawayDraft={takeawayDraft}
+              busy={isLoading}
+              onOpenPicker={() => setPickerOpen(true)}
+              onClosePicker={() => setPickerOpen(false)}
+              onStart={(type) => sendGuidedAction("start", { sessionType: type, message: type })}
+              onNext={() => sendGuidedAction("next", { message: input.trim() || "Next step" })}
+              onPause={() => sendGuidedAction("pause", { message: "Pause / Save for later" })}
+              onStop={() => sendGuidedAction("stop", { message: "Stop / I need a breather" })}
+              onResume={() => sendGuidedAction("resume", { message: "Resume" })}
+              onDrop={() => sendGuidedAction("drop", { message: "Drop it" })}
+              onSaveTakeaway={() =>
+                sendGuidedAction("save_takeaway", {
+                  takeaway: takeawayDraft,
+                  takeawayConfirmed: true,
+                  message: takeawayDraft,
+                })
+              }
+              onSkipTakeaway={() => sendGuidedAction("skip_takeaway", { message: "No thanks" })}
+              onTakeawayDraft={setTakeawayDraft}
+            />
+          )}
+
+          {remindersOpen && (
             <RemindersPanel
               open={remindersOpen}
               reminders={reminderState.reminders}
               dueCard={dueCard}
               busy={isLoading}
               hideBanner={Boolean(guidedStep)}
-              onOpen={() => {
-                setRemindersOpen(true);
-                setPickerOpen(false);
-              }}
+              onOpen={() => openCompanionTool("reminders")}
               onClose={() => setRemindersOpen(false)}
               onToggleKind={handleToggleKind}
               onPresetTime={handleTime}
@@ -1311,9 +1359,9 @@ const AICompanion = () => {
               onNotToday={handleNotToday}
               onDropFollowUp={handleDropFollowUp}
             />
-          </div>
           )}
-          <div className="mt-3">
+
+          {iceBathOpen && (
             <IceBathPanel
               open={iceBathOpen}
               fogState={fogState}
@@ -1321,13 +1369,7 @@ const AICompanion = () => {
               isGuest={Boolean(isGuest && !user)}
               history={coldSessions}
               userId={user?.id || "guest"}
-              onOpen={() => {
-                setColdClearance(readColdClearance(localStorage));
-                setIceBathOpen(true);
-                setAppointmentOpen(false);
-                setRemindersOpen(false);
-                setPickerOpen(false);
-              }}
+              onOpen={() => openCompanionTool("ice")}
               onClose={() => setIceBathOpen(false)}
               onPersist={(session) => {
                 void persistColdSession(session);
@@ -1339,9 +1381,9 @@ const AICompanion = () => {
                 void sendMessage("I need a breather");
               }}
             />
-          </div>
-          {!iceBathOpen && (
-          <div className="mt-3">
+          )}
+
+          {appointmentOpen && (
             <AppointmentSummaryPanel
               open={appointmentOpen}
               busy={isLoading}
@@ -1352,11 +1394,7 @@ const AICompanion = () => {
               reviewConfirmed={appointmentReviewed}
               linkedClinician={linkedClinician}
               statusMessage={appointmentStatus}
-              onOpen={() => {
-                setAppointmentOpen(true);
-                setRemindersOpen(false);
-                setPickerOpen(false);
-              }}
+              onOpen={() => openCompanionTool("appointment")}
               onClose={() => setAppointmentOpen(false)}
               onGenerate={handleGenerateAppointment}
               onMarkdownChange={handleAppointmentMarkdown}
@@ -1397,12 +1435,65 @@ const AICompanion = () => {
               onShare={handleShareAppointment}
               onRevoke={handleRevokeAppointment}
             />
-          </div>
           )}
         </div>
       )}
 
-      {audience !== "carer" && !checkInDone && historyLoaded && (
+      {moreOpen && audience !== "carer" && (
+        <div
+          className="fixed inset-0 z-40 bg-gray-950/80 px-4 py-6 overflow-y-auto"
+          data-testid="more-from-phoenix-menu"
+          role="dialog"
+          aria-label="More from Phoenix"
+        >
+          <div className="max-w-lg mx-auto rounded-2xl border border-white/10 bg-gray-950 p-4 space-y-3">
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="text-lg font-serif">More from Phoenix</h2>
+              <button
+                type="button"
+                onClick={closeCompanionTools}
+                className="min-h-[52px] min-w-[72px] rounded-xl border border-white/10 bg-white/[0.05] px-3 text-sm"
+              >
+                Close
+              </button>
+            </div>
+            <button
+              type="button"
+              data-testid="more-tool-guided"
+              onClick={() => openCompanionTool("guided")}
+              className="w-full min-h-[56px] rounded-xl border border-orange-400/30 bg-orange-500/15 text-base text-orange-100"
+            >
+              Guided Sessions
+            </button>
+            <button
+              type="button"
+              data-testid="more-tool-reminders"
+              onClick={() => openCompanionTool("reminders")}
+              className="w-full min-h-[56px] rounded-xl border border-white/10 bg-white/[0.05] text-base text-white/85"
+            >
+              Reminders
+            </button>
+            <button
+              type="button"
+              data-testid="more-tool-ice"
+              onClick={() => openCompanionTool("ice")}
+              className="w-full min-h-[56px] rounded-xl border border-cyan-300/40 bg-cyan-500/20 text-base text-cyan-50"
+            >
+              Ice Bath
+            </button>
+            <button
+              type="button"
+              data-testid="more-tool-appointment"
+              onClick={() => openCompanionTool("appointment")}
+              className="w-full min-h-[56px] rounded-xl border border-white/10 bg-white/[0.05] text-base text-white/85"
+            >
+              Appointment Summary
+            </button>
+          </div>
+        </div>
+      )}
+
+      {audience !== "carer" && !checkInDone && historyLoaded && !pickerOpen && !guidedStep && (
         <div className="px-4 pt-6 max-w-lg mx-auto w-full" ref={checkInRef}>
           <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-5 space-y-4">
             <h2 className="text-2xl font-serif">How's the head today?</h2>
@@ -1427,26 +1518,6 @@ const AICompanion = () => {
             <button onClick={() => saveCheckIn(null)} className="text-sm text-white/45 underline">
               Skip for now
             </button>
-          </div>
-          <div className="mt-3">
-            <RemindersPanel
-              open={remindersOpen}
-              reminders={reminderState.reminders}
-              dueCard={dueCard}
-              busy={isLoading}
-              onOpen={() => setRemindersOpen(true)}
-              onClose={() => setRemindersOpen(false)}
-              onToggleKind={handleToggleKind}
-              onPresetTime={handleTime}
-              onCustomTime={handleTime}
-              onChannel={handleChannel}
-              onSessionType={handleSessionType}
-              onTurnOffAll={handleTurnOffAll}
-              onStart={handleStartReminder}
-              onReply={handleReplyFollowUp}
-              onNotToday={handleNotToday}
-              onDropFollowUp={handleDropFollowUp}
-            />
           </div>
         </div>
       )}
@@ -1533,7 +1604,10 @@ const AICompanion = () => {
         <div ref={messagesEndRef} />
       </div>
 
-      <div className="sticky bottom-0 bg-gray-950/95 backdrop-blur-md border-t border-white/[0.04] p-4">
+      <div
+        className="sticky bottom-0 z-30 bg-gray-950/95 backdrop-blur-md border-t border-white/[0.04] p-4 pb-[calc(5.75rem+env(safe-area-inset-bottom,0px))]"
+        data-testid="companion-composer"
+      >
         {audience !== "carer" && lowLoad && checkInDone && guidedStep?.status !== "active" && (
           <div className="max-w-lg mx-auto grid grid-cols-2 gap-2 mb-3">
             {FOGGY_QUICK_REPLIES.map((label) => (
@@ -1565,6 +1639,7 @@ const AICompanion = () => {
                 sendMessage();
               }
             }}
+            data-testid="companion-chat-input"
             placeholder={isListening ? "Listening…" : audience === "carer" ? "Ask about caring for someone…" : "Talk to Phoenix…"}
             rows={audience === "carer" ? 2 : 1}
             className={`flex-1 bg-white/[0.04] border rounded-xl px-4 py-3 text-white placeholder:text-white/55 text-[15px] resize-none focus:outline-none min-h-[48px] max-h-[120px] ${audience === "carer" ? "min-h-[64px]" : ""} ${isListening ? "border-orange-500/50 bg-orange-500/[0.06]" : "border-white/[0.08] focus:border-orange-500/30"}`}
@@ -1572,7 +1647,7 @@ const AICompanion = () => {
           <Button onClick={toggleListening} className={`rounded-xl min-h-[48px] min-w-[48px] px-3 ${isListening ? "bg-red-500/30 text-red-300 border border-red-500/30" : "bg-white/[0.04] text-white/40 border border-white/[0.08]"}`}>
             {isListening ? <MicOff className="w-4 h-4" /> : <Mic className="w-4 h-4" />}
           </Button>
-          <Button onClick={() => sendMessage()} disabled={!input.trim() || isLoading} className="rounded-xl bg-orange-500/20 hover:bg-orange-500/30 text-orange-300 border border-orange-500/20 min-h-[48px] px-4 disabled:opacity-30">
+          <Button data-testid="companion-send" onClick={() => sendMessage()} disabled={!input.trim() || isLoading} className="rounded-xl bg-orange-500/20 hover:bg-orange-500/30 text-orange-300 border border-orange-500/20 min-h-[48px] px-4 disabled:opacity-30">
             <Send className="w-4 h-4" />
           </Button>
         </div>

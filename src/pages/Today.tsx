@@ -204,16 +204,19 @@ const Today = () => {
           )}
         </section>
 
-        {/* ── Secondary affordances (low emphasis) ── */}
-        <section aria-label="More" className="flex flex-col items-center gap-3 pt-2">
-          <Link
-            to="/ai-companion"
-            className="inline-flex items-center gap-2 text-sm text-white/50 hover:text-white/80 transition-colors min-h-[44px]"
-          >
-            <MessageCircle className="w-4 h-4" />
-            Talk to Phoenix
-          </Link>
-        </section>
+        {/* ── Secondary affordance: Phoenix is one tap away, quieter than the one step ── */}
+        {checkInDone && (
+          <section aria-label="Talk with Phoenix" className="pt-1">
+            <Link
+              to="/ai-companion"
+              data-testid="today-talk-to-phoenix"
+              className="flex w-full min-h-[56px] items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/[0.06] px-4 text-base text-white/90 hover:bg-white/[0.1] hover:text-white transition-colors"
+            >
+              <MessageCircle className="w-5 h-5 text-orange-200" />
+              Talk to Phoenix
+            </Link>
+          </section>
+        )}
       </div>
     </div>
   );

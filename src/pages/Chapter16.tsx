@@ -57,7 +57,7 @@ const Chapter16 = () => {
 
       </div>
 
-      <div className="relative z-10 max-w-3xl mx-auto px-4 md:px-6 -mt-16 md:-mt-24 pb-20">
+      <div className="relative z-10 max-w-3xl mx-auto px-4 md:px-6 -mt-16 md:-mt-24 pb-28">
         <article className="relative rounded-3xl border border-white/10 bg-white/[0.03] backdrop-blur-xl p-8 md:p-14 shadow-[0_30px_120px_-30px_rgba(0,0,0,0.8)] animate-fade-in">
           <div className="prose prose-invert prose-lg max-w-none font-light text-white/85 leading-[1.85]">
 
@@ -88,6 +88,18 @@ const Chapter16 = () => {
             <p>
               It may take time, it may be difficult, but you have within you the capacity to heal, to grow, and to create a life filled with meaning and joy. The future is still unwritten, and I know there will be more challenges ahead. But I face them now with a newfound sense of strength, resilience, and purpose. I'm grateful for the journey, for the lessons I've learned, and for the opportunity to help others find their own path to healing.
             </p>
+          </div>
+
+          <div className="mt-10 mx-6 rounded-2xl border border-amber-300/25 bg-amber-500/10 p-5 space-y-3">
+            <p className="text-sm text-white/70 leading-relaxed">
+              These Chapter 16 practices now live with Phoenix. One tap opens Guided Sessions.
+            </p>
+            <Button asChild className="w-full min-h-[56px] bg-amber-500 hover:bg-amber-400 text-black font-medium">
+              <Link to="/ai-companion?sessions=1" data-testid="chapter16-guided-sessions">
+                Open Guided Sessions
+                <ArrowRight className="ml-2 h-4 w-4" />
+              </Link>
+            </Button>
           </div>
 
           <div className="flex flex-col sm:flex-row justify-between items-center gap-4 mt-14 pt-8 border-t border-white/10">
