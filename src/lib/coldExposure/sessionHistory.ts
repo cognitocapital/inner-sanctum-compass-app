@@ -10,6 +10,7 @@ export type ColdExposureSessionRecord = {
   holdSeconds: number;
   recoveryBreaths: number;
   coldSeconds: number;
+  coldBreaths?: number;
   mode: "shower" | "plunge" | "breath-only";
 };
 
