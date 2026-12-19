@@ -25,6 +25,7 @@ import {
   pendingColdClearance,
   writeColdClearance,
 } from "@/lib/companion/coldClearance";
+import { ShareMomentButton } from "@/components/share/ShareMomentButton";
 
 // Warrior tiers for gamification
 const WARRIOR_TIERS = [
@@ -408,6 +409,9 @@ const ColdExposure = () => {
             </div>
             <FeatherCount count={gamification.feathers} />
           </div>
+        </div>
+        <div className="flex justify-end mb-4">
+          <ShareMomentButton toolId="cold-exposure" label="Share this practice" className="text-cyan-200/80" />
         </div>
 
         {/* Title & Tier */}

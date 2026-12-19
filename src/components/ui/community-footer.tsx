@@ -1,5 +1,6 @@
 import { ExternalLink, X } from "lucide-react";
 import { useState } from "react";
+import { Link } from "react-router-dom";
 
 const XIcon = ({ className }: { className?: string }) => (
   <svg viewBox="0 0 24 24" className={className} fill="currentColor" aria-hidden="true">
@@ -17,7 +18,13 @@ export const CommunityFooter = () => {
     return (
       <footer className="relative z-10 border-t border-white/[0.06] bg-black/20 backdrop-blur-sm">
         <div className="container mx-auto px-4 py-4 text-center">
-          <p className="text-xs text-white/30">© 2024 Michael Heron. All rights reserved.</p>
+          <p className="text-xs text-white/30">
+            <Link to="/install" data-testid="footer-install-link" className="underline text-white/40 hover:text-white/70">
+              Add to home screen
+            </Link>
+            <span className="mx-2">·</span>
+            © 2024 Michael Heron. All rights reserved.
+          </p>
         </div>
       </footer>
     );
@@ -51,6 +58,10 @@ export const CommunityFooter = () => {
           <ExternalLink className="w-3 h-3 text-white/30" />
         </a>
         <p className="text-xs text-white/30 mt-6">
+          <Link to="/install" data-testid="footer-install-link" className="underline text-white/40 hover:text-white/70">
+            Add to home screen
+          </Link>
+          <span className="mx-2">·</span>
           © 2024 Michael Heron. All rights reserved.
         </p>
       </div>

@@ -53,7 +53,7 @@ const Install = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-slate-900 via-slate-800 to-slate-900 text-foreground">
+    <div className="min-h-screen bg-gradient-to-b from-slate-900 via-slate-800 to-slate-900 text-foreground pb-24">
       <SEOHead title="Install App - What a Journey" description="Install the What a Journey app on your device for offline reading and recovery tools." path="/install" />
       {/* Animated background */}
       <div className="fixed inset-0 overflow-hidden pointer-events-none">
@@ -65,7 +65,7 @@ const Install = () => {
         {/* Header */}
         <div className="flex items-center gap-4 mb-8">
           <Link to="/">
-            <Button variant="ghost" size="icon" className="text-orange-400 hover:text-orange-300 hover:bg-orange-500/10">
+            <Button variant="ghost" size="icon" className="text-orange-400 hover:text-orange-300 hover:bg-orange-500/10" aria-label="Back to home">
               <ArrowLeft className="h-5 w-5" />
             </Button>
           </Link>
@@ -231,7 +231,7 @@ const Install = () => {
         {/* Back to App */}
         <Link to="/today">
           <Button variant="outline" className="w-full border-slate-600 text-slate-300 hover:bg-slate-800">
-            Continue to Dashboard
+            Continue to Today
           </Button>
         </Link>
       </div>

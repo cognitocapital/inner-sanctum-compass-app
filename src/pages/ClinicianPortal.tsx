@@ -120,7 +120,7 @@ export default function ClinicianPortal() {
     <div className="min-h-screen bg-gradient-to-b from-background to-background/80">
       <Helmet>
         <title>Clinician Portal | What a Journey</title>
-        <meta name="description" content="Hospital-grade clinician portal: patient roster, alerts, validated assessment trends, FHIR exports." />
+        <meta name="description" content="Clinician portal for What a Journey: linked patients, alerts, and assessment trends." />
       </Helmet>
 
       <div className="container mx-auto max-w-5xl p-4 space-y-4">

@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { ShareMomentButton } from "@/components/share/ShareMomentButton";
 import {
   nextMemoirChapter,
   previousMemoirChapter,
@@ -17,8 +18,9 @@ export function ChapterEndNav({ chapterNumber }: ChapterEndNavProps) {
   return (
     <div
       data-testid={`chapter-${chapterNumber}-end`}
-      className="flex flex-col sm:flex-row justify-between items-stretch sm:items-center gap-3 mt-14 pt-8 border-t border-white/10"
+      className="flex flex-col gap-3 mt-14 pt-8 border-t border-white/10"
     >
+      <div className="flex flex-col sm:flex-row justify-between items-stretch sm:items-center gap-3">
       {previous ? (
         <Button
           asChild
@@ -64,6 +66,10 @@ export function ChapterEndNav({ chapterNumber }: ChapterEndNavProps) {
           </Link>
         </Button>
       )}
+      </div>
+      <div className="flex justify-center">
+        <ShareMomentButton chapterNumber={chapterNumber} label="Share this chapter" />
+      </div>
     </div>
   );
 }

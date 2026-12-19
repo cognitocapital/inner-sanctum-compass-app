@@ -16,6 +16,7 @@ import { FatigueQuiz, QuizResults } from "@/components/breathing/FatigueQuiz";
 import { PhoenixLevelBadge, usePhoenixGamification } from "@/components/ui/phoenix-gamification";
 import { cn } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
+import { ShareMomentButton } from "@/components/share/ShareMomentButton";
 
 // 120 Manuscript Quanta - Extended Ch3 & Prologue integration
 const quantaPrompts = {
@@ -319,6 +320,9 @@ const BreathingExercise = () => {
               <h1 className="text-2xl font-serif font-bold text-orange-100">Phoenix Breath</h1>
             </div>
             <p className="text-xs text-orange-300/70">Neuroplastic breathwork with HRV biofeedback</p>
+            <div className="mt-2 flex justify-center">
+              <ShareMomentButton toolId="breathing" label="Share this practice" />
+            </div>
             <div className="mt-2">
               <EvidenceBadge
                 level="A"

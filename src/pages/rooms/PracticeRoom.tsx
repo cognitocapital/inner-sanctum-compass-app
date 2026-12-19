@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { Wind, Music, Snowflake, Brain } from "lucide-react";
 import SEOHead from "@/components/seo/SEOHead";
 import { Card } from "@/components/ui/card";
+import { ShareMomentButton } from "@/components/share/ShareMomentButton";
 
 type Item = { to: string; label: string; desc: string; Icon: typeof Wind };
 
@@ -54,6 +55,9 @@ const PracticeRoom = () => {
         </header>
         <Section title="Calm" items={CALM} />
         <Section title="Train" items={TRAIN} />
+        <div className="flex justify-center pt-2">
+          <ShareMomentButton toolId="practice" label="Share Practice" />
+        </div>
       </div>
     </div>
   );

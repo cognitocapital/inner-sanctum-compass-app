@@ -19,6 +19,7 @@ import { useModuleProgress } from "@/hooks/use-module-progress";
 import { useUserProgress } from "@/hooks/use-user-progress";
 import { supabase } from "@/integrations/supabase/client";
 import mindAcademyHero from "@/assets/mind-academy-hero.jpg";
+import { ShareMomentButton } from "@/components/share/ShareMomentButton";
 
 interface AssessmentResult {
   phq9: number;
@@ -370,6 +371,7 @@ const MindTraining = () => {
                 <CloudFog className="h-4 w-4 mr-2" />
                 Fog Day
               </Button>
+              <ShareMomentButton toolId="mind" label="Share this practice" className="text-white/70" />
             </div>
           </div>
         </div>
