@@ -19,6 +19,11 @@ export const PACE_TIMING: Record<BreathPace, { inhaleMs: number; exhaleMs: numbe
 export const RETENTION_WINDOW_SECONDS = 120;
 export const RETENTION_MILESTONE_SECONDS = 60;
 export const FIVE_BREATHS_LEFT = 5;
+export const TEN_BREATHS_LEFT = 10;
+
+export const DEFAULT_VOICE_COACH_ENABLED = true;
+export const DEFAULT_BREATH_RHYTHM_ENABLED = true;
+export const DEFAULT_WARM_AMBIENT_ENABLED = false;
 
 export const COLD_START_DELAY_SECONDS = 10;
 
@@ -170,6 +175,10 @@ export function shouldAnnounceFiveBreathsLeft(completedBreaths: number, target: 
   return target - completedBreaths === FIVE_BREATHS_LEFT;
 }
 
+export function shouldAnnounceTenBreathsLeft(completedBreaths: number, target: number): boolean {
+  return target - completedBreaths === TEN_BREATHS_LEFT;
+}
+
 export function shouldAnnounceRetentionMilestone(
   previousElapsed: number,
   nextElapsed: number,
@@ -214,10 +223,25 @@ export const FLOW_CADENCE_TIMING: Record<
 export const FLOW_MODE_COPY =
   "Count slow breaths, not seconds — drop into flow instead of watching the clock.";
 
-export type ColdVoiceCueKey =
+export type Stage1VoiceCueKey =
+  | "stage1-intro"
+  | "stage1-rhythm"
+  | "stage1-ten-left"
+  | "stage1-five-left"
+  | "stage1-last-breath"
+  | "stage1-retention-start"
+  | "stage1-one-minute"
+  | "stage1-two-minutes"
+  | "stage1-complete";
+
+export type Stage2VoiceCueKey =
   | "start-delay"
+  | "start-delay-shower"
+  | "start-delay-plunge"
   | "countdown-321"
   | "enter-cold"
+  | "enter-cold-shower"
+  | "enter-cold-plunge"
   | "breath-in"
   | "breath-out"
   | "drop-shoulders"
@@ -227,11 +251,38 @@ export type ColdVoiceCueKey =
   | "last-breath"
   | "finish";
 
+export type ColdVoiceCueKey = Stage1VoiceCueKey | Stage2VoiceCueKey;
+
+export const STAGE1_VOICE_CUE_SCRIPTS: Record<Stage1VoiceCueKey, string> = {
+  "stage1-intro":
+    "Sit or lie somewhere safe and dry. Never do breathwork in or near water. Let's begin.",
+  "stage1-rhythm": "Full breath in. Easy let go. Find a smooth rhythm.",
+  "stage1-ten-left": "Ten breaths left. Stay steady.",
+  "stage1-five-left": "Five breaths left. Keep it smooth.",
+  "stage1-last-breath": "Last breath. Deep in, and let it go comfortably. Hold on the exhale.",
+  "stage1-retention-start":
+    "Relax your shoulders. Aim for one minute, then take minimum recovery breaths as needed to reach two minutes.",
+  "stage1-one-minute":
+    "One minute reached. Well done. Take a calm recovery breath whenever you need, or stay relaxed.",
+  "stage1-two-minutes":
+    "Two minutes complete. Take one full recovery breath in, hold for fifteen seconds, then let it go.",
+  "stage1-complete": "Stage one complete. Take a moment before stepping into the cold.",
+};
+
 export const COLD_VOICE_CUE_SCRIPTS: Record<ColdVoiceCueKey, string> = {
+  ...STAGE1_VOICE_CUE_SCRIPTS,
   "start-delay":
     "Put your phone down safely, step to the water, and take one steady breath. Cold starts in ten seconds.",
+  "start-delay-shower":
+    "Set your phone somewhere dry, turn the tap cold, and take one steady breath. Cold shower starts in ten seconds.",
+  "start-delay-plunge":
+    "Set your phone somewhere dry, step to the tub, and take one steady breath. Cold plunge starts in ten seconds.",
   "countdown-321": "Three. Two. One. Into the cold.",
   "enter-cold": "Meet the cold. Don't fight the gasp. Long, slow exhale out.",
+  "enter-cold-shower":
+    "Step under the cold water. Don't fight the gasp. Drop your shoulders and let out a long, slow exhale.",
+  "enter-cold-plunge":
+    "Lower yourself smoothly into the cold. Don't fight the gasp. Long, slow exhale out.",
   "breath-in": "Breathe in, slowly.",
   "breath-out": "And let it all the way out.",
   "drop-shoulders":
@@ -244,9 +295,22 @@ export const COLD_VOICE_CUE_SCRIPTS: Record<ColdVoiceCueKey, string> = {
 };
 
 export const COLD_VOICE_CUE_FILES: Record<ColdVoiceCueKey, string> = {
+  "stage1-intro": "stage1-intro.mp3",
+  "stage1-rhythm": "stage1-rhythm.mp3",
+  "stage1-ten-left": "stage1-ten-left.mp3",
+  "stage1-five-left": "stage1-five-left.mp3",
+  "stage1-last-breath": "stage1-last-breath.mp3",
+  "stage1-retention-start": "stage1-retention-start.mp3",
+  "stage1-one-minute": "stage1-one-minute.mp3",
+  "stage1-two-minutes": "stage1-two-minutes.mp3",
+  "stage1-complete": "stage1-complete.mp3",
   "start-delay": "start-delay.mp3",
+  "start-delay-shower": "start-delay-shower.mp3",
+  "start-delay-plunge": "start-delay-plunge.mp3",
   "countdown-321": "countdown-321.mp3",
   "enter-cold": "enter-cold.mp3",
+  "enter-cold-shower": "enter-cold-shower.mp3",
+  "enter-cold-plunge": "enter-cold-plunge.mp3",
   "breath-in": "breath-in.mp3",
   "breath-out": "breath-out.mp3",
   "drop-shoulders": "drop-shoulders.mp3",
@@ -256,6 +320,98 @@ export const COLD_VOICE_CUE_FILES: Record<ColdVoiceCueKey, string> = {
   "last-breath": "last-breath.mp3",
   finish: "finish.mp3",
 };
+
+export type ColdToneKey =
+  | "breath-inhale"
+  | "breath-exhale"
+  | "milestone-gong"
+  | "soft-chime"
+  | "finish-chime"
+  | "keep-alive"
+  | "ambient-sanctuary";
+
+export const COLD_TONE_FILES: Record<ColdToneKey, string> = {
+  "breath-inhale": "tones/breath-inhale.mp3",
+  "breath-exhale": "tones/breath-exhale.mp3",
+  "milestone-gong": "tones/milestone-gong.mp3",
+  "soft-chime": "tones/soft-chime.mp3",
+  "finish-chime": "tones/finish-chime.mp3",
+  "keep-alive": "tones/keep-alive.mp3",
+  "ambient-sanctuary": "tones/ambient-sanctuary.mp3",
+};
+
+export const COLD_MEDIA_SESSION_TITLE = "Phoenix · Cold Exposure";
+
+export type ColdMediaPhase =
+  | "stage1-prep"
+  | "stage1-retention"
+  | "stage2-shower-flow"
+  | "stage2-plunge-flow"
+  | "stage2-shower-timer"
+  | "stage2-plunge-timer";
+
+export const COLD_MEDIA_PHASE_LABELS: Record<ColdMediaPhase, string> = {
+  "stage1-prep": "Stage 1 · 30-Breath Prep",
+  "stage1-retention": "Stage 1 · Retention",
+  "stage2-shower-flow": "Stage 2 · Cold Shower Breath Flow",
+  "stage2-plunge-flow": "Stage 2 · Cold Plunge Breath Flow",
+  "stage2-shower-timer": "Stage 2 · Cold Shower Timer",
+  "stage2-plunge-timer": "Stage 2 · Cold Plunge Timer",
+};
+
+export function resolveStage2OpeningCue(
+  kind: "start-delay" | "enter-cold",
+  mode: ColdMode,
+): ColdVoiceCueKey {
+  if (kind === "start-delay") {
+    return mode === "plunge" ? "start-delay-plunge" : "start-delay-shower";
+  }
+  return mode === "plunge" ? "enter-cold-plunge" : "enter-cold-shower";
+}
+
+export function resolveColdVoiceCue(key: ColdVoiceCueKey, mode?: ColdMode): ColdVoiceCueKey {
+  if (!mode) return key;
+  if (key === "start-delay" || key === "enter-cold") {
+    return resolveStage2OpeningCue(key, mode);
+  }
+  return key;
+}
+
+export function coldVoiceCueSrc(key: ColdVoiceCueKey): string {
+  return `/audio/cold-exposure/${COLD_VOICE_CUE_FILES[key]}`;
+}
+
+export function coldToneSrc(key: ColdToneKey): string {
+  return `/audio/cold-exposure/${COLD_TONE_FILES[key]}`;
+}
+
+export function stage1VoiceCueForBreathStart(
+  breathNumber: number,
+  target: number,
+): Stage1VoiceCueKey | null {
+  const remaining = target - breathNumber + 1;
+  if (breathNumber === 1) return "stage1-rhythm";
+  if (remaining === 1) return "stage1-last-breath";
+  if (remaining === FIVE_BREATHS_LEFT) return "stage1-five-left";
+  if (remaining === TEN_BREATHS_LEFT) return "stage1-ten-left";
+  return null;
+}
+
+export function shouldPlayBreathRhythmTone(options: {
+  breathRhythmEnabled: boolean;
+}): boolean {
+  return options.breathRhythmEnabled;
+}
+
+export function stage2MediaPhase(
+  mode: ColdMode,
+  guideMode: Stage2GuideMode,
+): ColdMediaPhase {
+  if (guideMode === "timer") {
+    return mode === "plunge" ? "stage2-plunge-timer" : "stage2-shower-timer";
+  }
+  return mode === "plunge" ? "stage2-plunge-flow" : "stage2-shower-flow";
+}
 
 export function clampFlowBreathTarget(value: number): number {
   if (!Number.isFinite(value)) return DEFAULT_FLOW_BREATH_TARGET;
