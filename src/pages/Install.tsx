@@ -53,7 +53,7 @@ const Install = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-slate-900 via-slate-800 to-slate-900 text-foreground pb-24">
+    <div className="min-h-screen bg-[#141210] text-foreground pb-24">
       <SEOHead title="Install App - What a Journey" description="Install the What a Journey app on your device for offline reading and recovery tools." path="/install" />
       {/* Animated background */}
       <div className="fixed inset-0 overflow-hidden pointer-events-none">
@@ -69,7 +69,7 @@ const Install = () => {
               <ArrowLeft className="h-5 w-5" />
             </Button>
           </Link>
-          <h1 className="text-2xl font-bold bg-gradient-to-r from-orange-400 to-amber-400 bg-clip-text text-transparent">
+          <h1 className="text-2xl font-serif text-[#F6F1EA]">
             Install Phoenix
           </h1>
         </div>
@@ -78,11 +78,11 @@ const Install = () => {
         <div className="text-center mb-8">
           <div className="relative inline-block mb-6">
             <div className="w-24 h-24 bg-gradient-to-br from-orange-500 to-amber-600 rounded-3xl flex items-center justify-center shadow-2xl shadow-orange-500/30">
-              <Flame className="w-12 h-12 text-white" />
+              <Flame className="w-12 h-12 text-[#F6F1EA]" />
             </div>
             <div className="absolute -inset-2 bg-gradient-to-r from-orange-500 to-amber-500 rounded-3xl blur-xl opacity-30 animate-pulse" />
           </div>
-          <h2 className="text-3xl font-bold text-white mb-2">Phoenix Journey</h2>
+          <h2 className="text-3xl font-bold text-[#F6F1EA] mb-2">Phoenix Journey</h2>
           <p className="text-slate-400">Your recovery companion, always within reach</p>
         </div>
 
@@ -112,9 +112,9 @@ const Install = () => {
 
         {/* iOS Instructions */}
         {isIOS && !isInstalled && (
-          <Card className="mb-6 bg-slate-800/50 border-slate-700">
+          <Card className="mb-6 bg-[#24201C] border-slate-700">
             <CardHeader>
-              <CardTitle className="flex items-center gap-2 text-white">
+              <CardTitle className="flex items-center gap-2 text-[#F6F1EA]">
                 <Smartphone className="w-5 h-5 text-orange-400" />
                 Install on iPhone/iPad
               </CardTitle>
@@ -151,9 +151,9 @@ const Install = () => {
 
         {/* Android Instructions */}
         {isAndroid && !deferredPrompt && !isInstalled && (
-          <Card className="mb-6 bg-slate-800/50 border-slate-700">
+          <Card className="mb-6 bg-[#24201C] border-slate-700">
             <CardHeader>
-              <CardTitle className="flex items-center gap-2 text-white">
+              <CardTitle className="flex items-center gap-2 text-[#F6F1EA]">
                 <Smartphone className="w-5 h-5 text-orange-400" />
                 Install on Android
               </CardTitle>
@@ -189,39 +189,39 @@ const Install = () => {
         )}
 
         {/* Features */}
-        <h3 className="text-lg font-semibold text-white mb-4">Why Install?</h3>
+        <h3 className="text-lg font-semibold text-[#F6F1EA] mb-4">Why Install?</h3>
         <div className="grid gap-4 mb-8">
-          <Card className="bg-slate-800/30 border-slate-700/50">
+          <Card className="bg-[#24201C]/30 border-slate-700/50">
             <CardContent className="flex items-center gap-4 p-4">
               <div className="w-10 h-10 rounded-xl bg-orange-500/20 flex items-center justify-center">
                 <Zap className="w-5 h-5 text-orange-400" />
               </div>
               <div>
-                <h4 className="font-medium text-white">Instant Access</h4>
+                <h4 className="font-medium text-[#F6F1EA]">Instant Access</h4>
                 <p className="text-sm text-slate-400">Launch from your home screen like a native app</p>
               </div>
             </CardContent>
           </Card>
           
-          <Card className="bg-slate-800/30 border-slate-700/50">
+          <Card className="bg-[#24201C]/30 border-slate-700/50">
             <CardContent className="flex items-center gap-4 p-4">
               <div className="w-10 h-10 rounded-xl bg-emerald-500/20 flex items-center justify-center">
                 <WifiOff className="w-5 h-5 text-emerald-400" />
               </div>
               <div>
-                <h4 className="font-medium text-white">Works Offline</h4>
+                <h4 className="font-medium text-[#F6F1EA]">Works Offline</h4>
                 <p className="text-sm text-slate-400">Access exercises and soundscapes without internet</p>
               </div>
             </CardContent>
           </Card>
           
-          <Card className="bg-slate-800/30 border-slate-700/50">
+          <Card className="bg-[#24201C]/30 border-slate-700/50">
             <CardContent className="flex items-center gap-4 p-4">
               <div className="w-10 h-10 rounded-xl bg-blue-500/20 flex items-center justify-center">
                 <Smartphone className="w-5 h-5 text-blue-400" />
               </div>
               <div>
-                <h4 className="font-medium text-white">Full Screen Experience</h4>
+                <h4 className="font-medium text-[#F6F1EA]">Full Screen Experience</h4>
                 <p className="text-sm text-slate-400">No browser bars - immersive recovery sessions</p>
               </div>
             </CardContent>
@@ -230,7 +230,7 @@ const Install = () => {
 
         {/* Back to App */}
         <Link to="/today">
-          <Button variant="outline" className="w-full border-slate-600 text-slate-300 hover:bg-slate-800">
+          <Button variant="outline" className="w-full border-slate-600 text-slate-300 hover:bg-[#24201C]">
             Continue to Today
           </Button>
         </Link>

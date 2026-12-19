@@ -39,13 +39,17 @@
 
     --canvas: #141210;
     --surface: #1d1a17;
-    --surface-raised: #25211d;
+    --surface-raised: #24201c;
+    --surface-raised-legacy: #25211d;
+    --sidebar: #181512;
     --hairline: rgba(246, 241, 234, 0.10);
     --cream: #f6f1ea;
-    --cream-muted: #b8afa4;
+    --cream-muted: #b8afa6;
+    --cream-muted-legacy: #b8afa4;
+    --cream-faint: #877e75;
     --terracotta: #d97742;
-    --terracotta-soft: #e59560;
-    --sage: #8a9a84;
+    --terracotta-soft: #e48957;
+    --sage: #7fa88c;
     --stone: #9a9086;
 
     --flame-gradient: linear-gradient(135deg, #c46538 0%, #d97742 48%, #e59560 100%);

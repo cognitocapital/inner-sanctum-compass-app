@@ -7,9 +7,9 @@ import { ShareMomentButton } from "@/components/share/ShareMomentButton";
 type Item = { to: string; label: string; desc: string; Icon: typeof Wind };
 
 const CALM: Item[] = [
-  { to: "/breathing",     label: "Breathing",     desc: "Guided breath protocols",    Icon: Wind },
-  { to: "/soundscapes",   label: "Soundscapes",   desc: "Healing frequencies",        Icon: Music },
-  { to: "/cold-exposure", label: "Cold Exposure", desc: "Safety-gated cold protocol", Icon: Snowflake },
+  { to: "/breathing",     label: "Breathing",     desc: "Slow, gentle breathing",    Icon: Wind },
+  { to: "/soundscapes",   label: "Soundscapes",   desc: "Quiet sound for rest",        Icon: Music },
+  { to: "/cold-exposure", label: "Cold comfort", desc: "Cool splash, with a safety check", Icon: Snowflake },
 ];
 
 // TODO (open call A): rehab placement is provisional — Mind here under Train,
@@ -42,13 +42,13 @@ const Section = ({ title, items }: { title: string; items: Item[] }) => (
 
 const PracticeRoom = () => {
   return (
-    <div className="min-h-screen bg-canvas text-cream pb-36 px-4 pt-8">
+    <div className="min-h-screen bg-canvas text-cream">
       <SEOHead
         title="Practice — What a Journey"
         description="Self-directed practice: breathing, soundscapes, cold exposure, and cognitive training."
         path="/practice"
       />
-      <div className="max-w-2xl mx-auto space-y-8">
+      <div className="max-w-3xl mx-auto px-6 lg:px-10 py-8 lg:py-10 space-y-8">
         <header className="space-y-2">
           <h1 className="text-3xl font-serif text-cream">Practice</h1>
           <p className="text-base text-cream-muted">Calm the system. Train the system.</p>

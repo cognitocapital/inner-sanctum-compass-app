@@ -309,7 +309,7 @@ const ADLTraining = ({ onComplete }: ADLTrainingProps) => {
                     className="mt-1 data-[state=checked]:bg-green-500 data-[state=checked]:border-green-500"
                   />
                   <div className="flex-1">
-                    <p className={`text-lg ${currentStep.completed ? 'line-through text-muted-foreground' : 'text-white'}`}>
+                    <p className={`text-lg ${currentStep.completed ? 'line-through text-muted-foreground' : 'text-[#F6F1EA]'}`}>
                       {currentStep.instruction}
                     </p>
                     {currentStep.tip && (

@@ -13,7 +13,7 @@ import ChapterEndNav from "@/components/book/ChapterEndNav";
 const Chapter5 = () => {
   useEffect(() => { window.scrollTo(0, 0); }, []);
   return (
-    <div className="min-h-screen bg-[#0a0a0f] text-white relative overflow-hidden">
+    <div className="min-h-screen bg-[#141210] text-[#F6F1EA] relative overflow-hidden">
       <PageAudioPlayer audioSrc={chapter5Audio.url} />
       <ChapterNavArrows currentPath="/chapter-5" />
       <SEOHead title="Chapter 5: Choose Your Own Adventure - What a Journey" description="Taking control of the recovery path and choosing how to move forward." path="/chapter-5" />
@@ -24,7 +24,7 @@ const Chapter5 = () => {
 
         {/* Home link, top-left */}
         <div className="absolute top-4 left-4 md:top-6 md:left-6 z-20">
-          <Button asChild variant="ghost" className="text-white/80 hover:text-white hover:bg-white/10 backdrop-blur-sm rounded-full">
+          <Button asChild variant="ghost" className="text-[#F6F1EA]/80 hover:text-[#F6F1EA] hover:bg-[#24201C] backdrop-blur-sm rounded-full">
             <Link to="/">
               <ArrowLeft className="mr-2 h-4 w-4" />
               Home
@@ -38,8 +38,8 @@ const Chapter5 = () => {
           height={1080}
           className="absolute inset-0 w-full h-full object-cover scale-105 animate-[fade-in_1.6s_ease-out]"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0f] via-[#0a0a0f]/40 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0a0a0f]/70 via-transparent to-[#0a0a0f]/70" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#141210] via-[#141210]/40 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#141210]/70 via-transparent to-[#141210]/70" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_transparent_30%,_rgba(10,10,15,0.7)_100%)]" />
 
         <div className="absolute inset-0 pointer-events-none overflow-hidden">
@@ -55,10 +55,10 @@ const Chapter5 = () => {
             <p className="text-amber-400/80 tracking-[0.3em] text-xs md:text-sm uppercase mb-4 animate-[fade-in_1.2s_ease-out_0.3s_both]">
               Chapter Five
             </p>
-            <h1 className="font-serif text-5xl md:text-7xl lg:text-8xl font-bold text-white leading-[1.05] mb-4 animate-[fade-in_1.4s_ease-out_0.5s_both] drop-shadow-[0_4px_30px_rgba(0,0,0,0.8)]">
+            <h1 className="font-serif text-5xl md:text-7xl lg:text-8xl font-bold text-[#F6F1EA] leading-[1.05] mb-4 animate-[fade-in_1.4s_ease-out_0.5s_both] drop-shadow-[0_4px_30px_rgba(0,0,0,0.8)]">
               Choose Your Own Adventure
             </h1>
-            <p className="text-white/60 text-base md:text-lg max-w-2xl font-light italic animate-[fade-in_1.6s_ease-out_0.7s_both]">
+            <p className="text-[#B8AFA6] text-base md:text-lg max-w-2xl font-light italic animate-[fade-in_1.6s_ease-out_0.7s_both]">
               On neuroplasticity, agency, and the power to install a new operating system.
             </p>
           </div>
@@ -68,12 +68,12 @@ const Chapter5 = () => {
 
       {/* Editorial article */}
       <div className="relative z-10 max-w-3xl mx-auto px-6 md:px-10 py-16 md:py-24">
-        <article className="relative rounded-3xl border border-white/10 bg-white/[0.03] backdrop-blur-xl p-8 md:p-14 shadow-[0_30px_120px_-30px_rgba(0,0,0,0.8)] animate-[fade-in_0.8s_ease-out]">
+        <article className="relative rounded-3xl border border-[#F6F1EA]/10 bg-[#1D1A17] backdrop-blur-xl p-8 md:p-14 shadow-[0_30px_120px_-30px_rgba(0,0,0,0.8)] animate-[fade-in_0.8s_ease-out]">
           <div className="absolute -top-px left-1/2 -translate-x-1/2 w-32 h-px bg-gradient-to-r from-transparent via-amber-400/60 to-transparent" />
 
-          <div className="prose prose-invert prose-lg max-w-none prose-p:text-white/80 prose-p:leading-relaxed prose-p:font-light">
+          <div className="prose prose-invert prose-lg max-w-none prose-p:text-[#F6F1EA]/80 prose-p:leading-relaxed prose-p:font-light">
 
-            <p className="text-lg leading-relaxed mb-6 first-letter:text-6xl first-letter:font-serif first-letter:text-amber-400 first-letter:float-left first-letter:mr-3 first-letter:leading-none first-letter:mt-1">
+            <p className="text-lg leading-relaxed mb-6 first-letter:text-6xl first-letter:font-serif first-letter:text-[#D97742] first-letter:float-left first-letter:mr-3 first-letter:leading-none first-letter:mt-1">
               I didn't know it at first, but I was about to begin a long recovery—at first, it was one day at a time, but then I had to learn how much it was up to me to get through it. I had to accept my brain was damaged, and there were many steps in learning how to fix it. This part is way easier said than done. A near-death experience can change you for better or worse, and I had to choose the outcome.
             </p>
 
@@ -81,7 +81,7 @@ const Chapter5 = () => {
               My doctors did their best to help me, but I also researched online to find out more, including information from Dr. Joe Dispenza, who is a New York Times best-selling author, researcher, and lecturer. He talks about your brain reprogramming after a near-death experience, like TBI. From what I learned from his publications, he gave me inspiration in my recovery. I believe in the opportunity to install a new operating system in my mind, one which leaves the old obsolete. Here is how I rewrote my programming.
             </p>
 
-            <blockquote className="my-10 pl-6 border-l-2 border-amber-400/60 italic text-white/90 font-serif text-xl leading-relaxed">
+            <blockquote className="my-10 pl-6 border-l-2 border-[#D97742]/50 italic text-[#F6F1EA] font-serif text-xl leading-relaxed">
               But what does that even mean? I chose my own adventure after my traumatic brain injury. It started with believing that my brain has an incredible capacity to heal and rewire itself—a phenomenon called neuroplasticity. Based on my research, I thought of my brain as a vast network of roads. After my TBI, it's like a major accident has blocked some of those roads. But my brain, like a skilled engineer, can create new pathways and detours to get around those blockages.
             </blockquote>
 

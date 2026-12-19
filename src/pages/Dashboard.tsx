@@ -78,7 +78,7 @@ const Dashboard = () => {
   const isLoading = profileLoading || progressLoading;
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-gray-900 to-orange-900 text-white relative overflow-hidden">
+    <div className="min-h-screen bg-[#141210] text-[#F6F1EA] relative overflow-hidden">
       {/* ============ CINEMATIC HERO ============ */}
       <section className="relative min-h-[100svh] w-full overflow-hidden flex flex-col">
         {/* Illustration backdrop */}
@@ -91,7 +91,7 @@ const Dashboard = () => {
 
         {/* Atmospheric overlays */}
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_transparent_0%,_rgba(0,0,0,0.55)_70%,_rgba(0,0,0,0.9)_100%)]" />
-        <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-b from-transparent via-gray-900/70 to-gray-900" />
+        <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-b from-transparent via-[#141210]/70 to-[#141210]" />
         <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black/60 to-transparent" />
 
         {/* Drifting embers */}
@@ -108,7 +108,7 @@ const Dashboard = () => {
         <Link
           to="/"
           replace
-          className="absolute top-5 left-5 z-20 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/15 flex items-center justify-center text-white transition-all duration-300 hover:scale-110"
+          className="absolute top-5 left-5 z-20 w-10 h-10 rounded-full bg-[#24201C] hover:bg-[#2C2722] backdrop-blur-sm border border-[#F6F1EA]/12 flex items-center justify-center text-[#F6F1EA] transition-all duration-300 hover:scale-110"
           title="Back to Home"
         >
           <ArrowLeft className="h-5 w-5" />
@@ -118,16 +118,16 @@ const Dashboard = () => {
         <div className="absolute top-5 right-5 z-20 flex items-center gap-2">
           {user && !isGuest ? (
             <>
-              <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-sm">
+              <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#24201C] border border-[#F6F1EA]/12 backdrop-blur-sm">
                 <User className="w-4 h-4 text-orange-300" />
-                <span className="text-sm text-white/90">{profile?.display_name || user.email?.split('@')[0]}</span>
+                <span className="text-sm text-[#F6F1EA]">{profile?.display_name || user.email?.split('@')[0]}</span>
               </div>
-              <Button variant="ghost" size="sm" onClick={handleSignOut} className="text-white/70 hover:text-white hover:bg-white/10 rounded-full">
+              <Button variant="ghost" size="sm" onClick={handleSignOut} className="text-[#B8AFA6] hover:text-[#F6F1EA] hover:bg-[#24201C] rounded-full">
                 <LogOut className="w-4 h-4" />
               </Button>
             </>
           ) : isGuest ? (
-            <Button asChild variant="ghost" size="sm" className="text-orange-300 hover:text-orange-200 hover:bg-white/10 rounded-full backdrop-blur-sm border border-white/15">
+            <Button asChild variant="ghost" size="sm" className="text-orange-300 hover:text-orange-200 hover:bg-[#24201C] rounded-full backdrop-blur-sm border border-[#F6F1EA]/12">
               <Link to="/auth">Sign In</Link>
             </Button>
           ) : null}
@@ -143,11 +143,11 @@ const Dashboard = () => {
             <p className="text-orange-300/80 tracking-[0.4em] text-xs md:text-sm font-light uppercase mb-4">
               Week {currentWeek} · Your Recovery Chapter
             </p>
-            <h1 className="font-serif font-bold text-white text-5xl md:text-7xl leading-[1.05] drop-shadow-[0_4px_24px_rgba(0,0,0,0.8)]">
+            <h1 className="font-serif font-bold text-[#F6F1EA] text-5xl md:text-7xl leading-[1.05] drop-shadow-[0_4px_24px_rgba(0,0,0,0.8)]">
               {weekData?.chapter || "Phoenix Journey"}
             </h1>
             {weekData?.theme && (
-              <p className="mt-6 text-white/75 text-base md:text-lg max-w-xl font-light italic leading-relaxed mx-auto md:mx-0">
+              <p className="mt-6 text-[#B8AFA6] text-base md:text-lg max-w-xl font-light italic leading-relaxed mx-auto md:mx-0">
                 {weekData.theme}
               </p>
             )}
@@ -156,7 +156,7 @@ const Dashboard = () => {
 
         {/* Scroll cue */}
         <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-10 animate-[float_2.5s_ease-in-out_infinite]">
-          <ChevronDown className="h-6 w-6 text-white/60" />
+          <ChevronDown className="h-6 w-6 text-[#B8AFA6]" />
         </div>
       </section>
       {/* ============ END HERO ============ */}
@@ -214,7 +214,7 @@ const Dashboard = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
-              className="mt-12 rounded-3xl overflow-hidden border border-amber-400/20 bg-gradient-to-br from-gray-900/90 via-orange-950/40 to-gray-900/90 backdrop-blur-xl shadow-[0_20px_60px_-20px_rgba(249,115,22,0.4)]"
+              className="mt-12 rounded-3xl overflow-hidden border border-amber-400/20 bg-gradient-to-br from-[#1D1A17] via-orange-950/40 to-[#141210]/90 backdrop-blur-xl shadow-[0_20px_60px_-20px_rgba(249,115,22,0.4)]"
             >
               <div className="p-8 md:p-10">
                 <div className="flex items-start gap-4 mb-6">
@@ -225,30 +225,30 @@ const Dashboard = () => {
                     <p className="text-amber-300/80 tracking-[0.3em] text-[10px] uppercase font-light mb-2">
                       Clinical Companion
                     </p>
-                    <h3 className="font-serif text-white text-2xl md:text-3xl leading-tight">
+                    <h3 className="font-serif text-[#F6F1EA] text-2xl md:text-3xl leading-tight">
                       Care Provider Dashboard
                     </h3>
-                    <p className="text-white/65 text-sm md:text-base mt-3 font-light leading-relaxed max-w-xl">
+                    <p className="text-[#B8AFA6] text-sm md:text-base mt-3 font-light leading-relaxed max-w-xl">
                       Track validated clinical assessments (GOSE, RPQ, PHQ-9), brain training sessions, mood &amp; symptom trends — and export a printable report for your neurologist, therapist, or carer.
                     </p>
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-3 mb-6">
-                  <div className="rounded-xl bg-white/[0.04] border border-white/[0.06] p-4">
+                  <div className="rounded-xl bg-[#24201C] border border-white/[0.06] p-4">
                     <Activity className="w-4 h-4 text-emerald-400 mb-2" />
-                    <p className="text-white/85 text-sm font-medium">Recovery Trends</p>
-                    <p className="text-white/45 text-xs mt-1">14-day mood, energy, sleep</p>
+                    <p className="text-[#F6F1EA] text-sm font-medium">Recovery Trends</p>
+                    <p className="text-[#877E75] text-xs mt-1">14-day mood, energy, sleep</p>
                   </div>
-                  <div className="rounded-xl bg-white/[0.04] border border-white/[0.06] p-4">
+                  <div className="rounded-xl bg-[#24201C] border border-white/[0.06] p-4">
                     <ClipboardCheck className="w-4 h-4 text-purple-400 mb-2" />
-                    <p className="text-white/85 text-sm font-medium">Clinical Assessments</p>
-                    <p className="text-white/45 text-xs mt-1">GOSE • RPQ • PHQ-9 history</p>
+                    <p className="text-[#F6F1EA] text-sm font-medium">Clinical Assessments</p>
+                    <p className="text-[#877E75] text-xs mt-1">GOSE • RPQ • PHQ-9 history</p>
                   </div>
-                  <div className="rounded-xl bg-white/[0.04] border border-white/[0.06] p-4">
+                  <div className="rounded-xl bg-[#24201C] border border-white/[0.06] p-4">
                     <FileDown className="w-4 h-4 text-amber-400 mb-2" />
-                    <p className="text-white/85 text-sm font-medium">Exportable Report</p>
-                    <p className="text-white/45 text-xs mt-1">Print-ready for clinicians</p>
+                    <p className="text-[#F6F1EA] text-sm font-medium">Exportable Report</p>
+                    <p className="text-[#877E75] text-xs mt-1">Print-ready for clinicians</p>
                   </div>
                 </div>
 
@@ -265,7 +265,7 @@ const Dashboard = () => {
             </motion.div>
           </div>
         ) : (
-          <div className="text-center py-20 text-white/60">
+          <div className="text-center py-20 text-[#B8AFA6]">
             Unable to load week data
           </div>
         )}

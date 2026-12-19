@@ -72,12 +72,12 @@ const SafetyPreScreen: React.FC<SafetyPreScreenProps> = ({
 
   if (showWarnings && activeWarnings.length > 0) {
     return (
-      <Card className={`bg-gradient-to-br from-gray-900 to-gray-800 border-${accentColor}-500/30`}>
+      <Card className={`bg-gradient-to-br from-[#1D1A17] to-[#24201C] border-${accentColor}-500/30`}>
         <CardHeader className="text-center">
           <div className="mx-auto w-16 h-16 rounded-full bg-yellow-500/20 flex items-center justify-center mb-4">
             <AlertTriangle className="w-8 h-8 text-yellow-500" />
           </div>
-          <CardTitle className="text-xl text-white">Safety Considerations</CardTitle>
+          <CardTitle className="text-xl text-[#F6F1EA]">Safety Considerations</CardTitle>
           <CardDescription>
             Based on your responses, please review the following recommendations
           </CardDescription>
@@ -88,7 +88,7 @@ const SafetyPreScreen: React.FC<SafetyPreScreenProps> = ({
               <div className="flex items-start gap-3">
                 {getSeverityIcon(warning.severity)}
                 <AlertDescription className="text-sm">
-                  <p className="font-medium text-white mb-1">{warning.question}</p>
+                  <p className="font-medium text-[#F6F1EA] mb-1">{warning.question}</p>
                   <p className="text-muted-foreground">{warning.advice}</p>
                 </AlertDescription>
               </div>
@@ -141,12 +141,12 @@ const SafetyPreScreen: React.FC<SafetyPreScreenProps> = ({
   }
 
   return (
-    <Card className={`bg-gradient-to-br from-gray-900 to-gray-800 border-${accentColor}-500/30`}>
+    <Card className={`bg-gradient-to-br from-[#1D1A17] to-[#24201C] border-${accentColor}-500/30`}>
       <CardHeader className="text-center">
         <div className={`mx-auto w-16 h-16 rounded-full bg-${accentColor}-500/20 flex items-center justify-center mb-4`}>
           <Shield className={`w-8 h-8 text-${accentColor}-500`} />
         </div>
-        <CardTitle className="text-xl text-white">{title}</CardTitle>
+        <CardTitle className="text-xl text-[#F6F1EA]">{title}</CardTitle>
         <CardDescription>{description}</CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
@@ -171,7 +171,7 @@ const SafetyPreScreen: React.FC<SafetyPreScreenProps> = ({
                 className="mt-0.5"
               />
               <label htmlFor={item.id} className="text-sm cursor-pointer flex-1">
-                <span className="text-white">{item.question}</span>
+                <span className="text-[#F6F1EA]">{item.question}</span>
               </label>
               {getSeverityIcon(item.severity)}
             </div>

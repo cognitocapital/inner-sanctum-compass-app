@@ -51,8 +51,8 @@ export function GuidedSessionsPanel({
       )}
 
       {resumeOffer && !inSession && (
-        <div className="rounded-xl border border-white/10 bg-white/[0.04] p-4 space-y-3">
-          <p className="text-sm text-white/80">{resumeOffer}</p>
+        <div className="rounded-xl border border-[#F6F1EA]/10 bg-[#24201C] p-4 space-y-3">
+          <p className="text-sm text-[#F6F1EA]/80">{resumeOffer}</p>
           <div className="grid grid-cols-2 gap-2">
             <button
               onClick={onResume}
@@ -64,7 +64,7 @@ export function GuidedSessionsPanel({
             <button
               onClick={onDrop}
               disabled={busy}
-              className="min-h-[52px] rounded-xl border border-white/10 bg-white/[0.05] text-sm"
+              className="min-h-[52px] rounded-xl border border-[#F6F1EA]/10 bg-white/[0.05] text-sm"
             >
               Drop it
             </button>
@@ -73,10 +73,10 @@ export function GuidedSessionsPanel({
       )}
 
       {pickerOpen && !inSession && (
-        <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-4 space-y-3">
+        <div className="rounded-2xl border border-[#F6F1EA]/10 bg-[#24201C] p-4 space-y-3">
           <div className="flex items-center justify-between">
             <h3 className="text-lg font-serif">Chapter 16 practices</h3>
-            <button onClick={onClosePicker} className="text-xs text-white/40 underline">
+            <button onClick={onClosePicker} className="text-xs text-[#877E75] underline">
               Close
             </button>
           </div>
@@ -86,10 +86,10 @@ export function GuidedSessionsPanel({
                 key={item.id}
                 onClick={() => onStart(item.id)}
                 disabled={busy}
-                className="min-h-[56px] rounded-xl border border-white/10 bg-white/[0.05] px-4 py-3 text-left"
+                className="min-h-[56px] rounded-xl border border-[#F6F1EA]/10 bg-white/[0.05] px-4 py-3 text-left"
               >
-                <div className="text-base text-white">{item.title}</div>
-                <div className="text-xs text-white/45">{item.blurb}</div>
+                <div className="text-base text-[#F6F1EA]">{item.title}</div>
+                <div className="text-xs text-[#877E75]">{item.blurb}</div>
               </button>
             ))}
           </div>
@@ -100,11 +100,11 @@ export function GuidedSessionsPanel({
         <div className="rounded-2xl border border-orange-400/20 bg-orange-500/10 p-4 space-y-3">
           <div className="flex items-center justify-between gap-2">
             <p className="text-sm text-orange-100">{step.title}</p>
-            <p className="text-xs text-white/50">{step.progressLabel}</p>
+            <p className="text-xs text-[#877E75]">{step.progressLabel}</p>
           </div>
-          <p className="text-[15px] leading-relaxed text-white/90">{step.text}</p>
+          <p className="text-[15px] leading-relaxed text-[#F6F1EA]">{step.text}</p>
           {step.status === "paused" && (
-            <p className="text-sm text-white/60">Paused. Resume when you want, or drop it.</p>
+            <p className="text-sm text-[#B8AFA6]">Paused. Resume when you want, or drop it.</p>
           )}
           {step.takeawayOffered && (
             <div className="space-y-2">
@@ -112,7 +112,7 @@ export function GuidedSessionsPanel({
                 value={takeawayDraft}
                 onChange={(e) => onTakeawayDraft(e.target.value)}
                 placeholder="Your one-line takeaway"
-                className="w-full bg-white/[0.04] border border-white/10 rounded-xl px-3 py-3 text-sm"
+                className="w-full bg-[#24201C] border border-[#F6F1EA]/10 rounded-xl px-3 py-3 text-sm"
               />
               <div className="grid grid-cols-2 gap-2">
                 <button
@@ -125,7 +125,7 @@ export function GuidedSessionsPanel({
                 <button
                   onClick={onSkipTakeaway}
                   disabled={busy}
-                  className="min-h-[52px] rounded-xl border border-white/10 bg-white/[0.05] text-sm"
+                  className="min-h-[52px] rounded-xl border border-[#F6F1EA]/10 bg-white/[0.05] text-sm"
                 >
                   No thanks
                 </button>
@@ -156,7 +156,7 @@ export function GuidedSessionsPanel({
                 <button
                   onClick={onPause}
                   disabled={busy}
-                  className="min-h-[52px] rounded-xl border border-white/10 bg-white/[0.05] text-sm"
+                  className="min-h-[52px] rounded-xl border border-[#F6F1EA]/10 bg-white/[0.05] text-sm"
                 >
                   Pause / Save for later
                 </button>
@@ -165,7 +165,7 @@ export function GuidedSessionsPanel({
                 <button
                   onClick={onDrop}
                   disabled={busy}
-                  className="min-h-[52px] rounded-xl border border-white/10 bg-white/[0.05] text-sm"
+                  className="min-h-[52px] rounded-xl border border-[#F6F1EA]/10 bg-white/[0.05] text-sm"
                 >
                   Drop it
                 </button>
@@ -174,7 +174,7 @@ export function GuidedSessionsPanel({
                 <button
                   onClick={onStop}
                   disabled={busy}
-                  className="min-h-[52px] rounded-xl border border-white/10 bg-white/[0.05] text-sm col-span-2"
+                  className="min-h-[52px] rounded-xl border border-[#F6F1EA]/10 bg-white/[0.05] text-sm col-span-2"
                 >
                   Stop / I need a breather
                 </button>

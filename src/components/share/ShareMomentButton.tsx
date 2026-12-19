@@ -67,7 +67,7 @@ export function ShareMomentButton({
       data-share-url={resolved.url}
       aria-label={`${label}: ${resolved.title}`}
       className={cn(
-        "min-h-[44px] text-white/60 hover:text-white hover:bg-white/5",
+        "min-h-[44px] text-[#B8AFA6] hover:text-[#F6F1EA] hover:bg-[#1D1A17]",
         className,
       )}
     >

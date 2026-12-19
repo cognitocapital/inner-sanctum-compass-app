@@ -140,7 +140,7 @@ export const NBackGame = ({ onComplete, difficulty = 1, className }: NBackGamePr
           </div>
           <div>
             <h3 className="font-semibold text-amber-200">{nBack}-Back Challenge</h3>
-            <p className="text-xs text-white/35">Ch7 "goldfish capacity" training</p>
+            <p className="text-xs text-[#F6F1EA]/35">Ch7 "goldfish capacity" training</p>
           </div>
         </div>
         <Badge className="bg-amber-500/15 text-amber-300 border border-amber-500/30">
@@ -152,14 +152,14 @@ export const NBackGame = ({ onComplete, difficulty = 1, className }: NBackGamePr
       <div className="flex justify-between text-sm">
         <div className="flex items-center gap-2">
           <Trophy className="h-4 w-4 text-yellow-400" />
-          <span className="text-white/60">Score: {score}</span>
+          <span className="text-[#B8AFA6]">Score: {score}</span>
         </div>
-        <span className="text-white/35">Round {round}/{totalRounds}</span>
+        <span className="text-[#F6F1EA]/35">Round {round}/{totalRounds}</span>
       </div>
       
       <Progress 
         value={(round / totalRounds) * 100} 
-        className="h-1.5 bg-white/5"
+        className="h-1.5 bg-[#1D1A17]"
       />
 
       {/* Game Grid */}
@@ -171,7 +171,7 @@ export const NBackGame = ({ onComplete, difficulty = 1, className }: NBackGamePr
               className={cn(
                 "aspect-square rounded-xl flex items-center justify-center text-2xl font-bold transition-all",
                 showStimulus && currentPosition === pos
-                  ? "bg-gradient-to-br from-amber-500 to-amber-600 text-white shadow-lg shadow-amber-500/30"
+                  ? "bg-gradient-to-br from-amber-500 to-amber-600 text-[#F6F1EA] shadow-lg shadow-amber-500/30"
                   : "academy-neomorphic text-transparent"
               )}
               animate={showStimulus && currentPosition === pos ? {
@@ -250,10 +250,10 @@ export const NBackGame = ({ onComplete, difficulty = 1, className }: NBackGamePr
             <Trophy className="h-12 w-12 text-yellow-400 mx-auto" />
           </div>
           <div className="text-xl font-bold text-amber-200">Session Complete!</div>
-          <div className="text-white/60">
+          <div className="text-[#B8AFA6]">
             Accuracy: {totalTrials > 0 ? ((correctResponses / totalTrials) * 100).toFixed(0) : 0}%
           </div>
-          <p className="text-white/30 text-sm italic">
+          <p className="text-[#F6F1EA]/30 text-sm italic">
             "Like my Ch7 goldfish brain, each rep builds capacity"
           </p>
         </motion.div>
@@ -264,7 +264,7 @@ export const NBackGame = ({ onComplete, difficulty = 1, className }: NBackGamePr
         {!isPlaying ? (
           <Button
             onClick={startGame}
-            className="rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-white shadow-lg shadow-amber-500/20 min-h-[48px] px-6"
+            className="rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-[#F6F1EA] shadow-lg shadow-amber-500/20 min-h-[48px] px-6"
           >
             <Play className="h-4 w-4 mr-2" />
             {gameComplete ? "Play Again" : "Start"}
@@ -272,7 +272,7 @@ export const NBackGame = ({ onComplete, difficulty = 1, className }: NBackGamePr
         ) : (
           <Button
             onClick={() => setIsPlaying(false)}
-            className="rounded-xl academy-glass border-amber-500/30 text-amber-300 hover:bg-white/10 min-h-[48px]"
+            className="rounded-xl academy-glass border-amber-500/30 text-amber-300 hover:bg-[#24201C] min-h-[48px]"
           >
             <Pause className="h-4 w-4 mr-2" />
             Pause
@@ -281,7 +281,7 @@ export const NBackGame = ({ onComplete, difficulty = 1, className }: NBackGamePr
         <Button
           onClick={resetGame}
           variant="ghost"
-          className="text-white/30 hover:text-amber-300 min-h-[48px]"
+          className="text-[#F6F1EA]/30 hover:text-amber-300 min-h-[48px]"
         >
           <RotateCcw className="h-4 w-4 mr-2" />
           Reset

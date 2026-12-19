@@ -156,9 +156,9 @@ export const CinematicHero = ({ image, alt, kicker, title, quote, children }: Ci
       )}
 
       {/* Cinematic vignette + bottom fade for legibility */}
-      <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0f] via-[#0a0a0f]/30 to-transparent pointer-events-none" />
-      <div className="absolute inset-0 bg-gradient-to-r from-[#0a0a0f]/70 via-transparent to-[#0a0a0f]/30 pointer-events-none" />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_30%,rgba(10,10,15,0.55)_100%)] pointer-events-none" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#141210] via-[#141210]/30 to-transparent pointer-events-none" />
+      <div className="absolute inset-0 bg-gradient-to-r from-[#141210]/70 via-transparent to-[#141210]/30 pointer-events-none" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_30%,rgba(20,18,16,0.55)_100%)] pointer-events-none" />
 
       {children}
 
@@ -170,10 +170,10 @@ export const CinematicHero = ({ image, alt, kicker, title, quote, children }: Ci
               {kicker}
             </p>
           </div>
-          <h1 className="font-serif text-5xl md:text-7xl lg:text-8xl font-bold text-white drop-shadow-2xl leading-[1.05]">
+          <h1 className="font-serif text-5xl md:text-7xl lg:text-8xl font-bold text-[#F6F1EA] drop-shadow-2xl leading-[1.05]">
             {title}
           </h1>
-          <p className="mt-6 text-lg md:text-2xl text-white/85 italic max-w-2xl font-serif leading-relaxed">
+          <p className="mt-6 text-lg md:text-2xl text-[#F6F1EA] italic max-w-2xl font-serif leading-relaxed">
             {quote}
           </p>
         </div>

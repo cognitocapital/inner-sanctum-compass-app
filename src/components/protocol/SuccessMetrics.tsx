@@ -71,7 +71,7 @@ export const SuccessMetrics = () => {
     { label: "Day-1 Completion", value: `${metrics.completionRate}%`, target: "70%", icon: Target, color: metrics.completionRate >= 70 ? "text-green-400" : "text-orange-400" },
     { label: "7-Day Retention", value: metrics.sevenDayRetention ? "Yes" : "No", target: "Active", icon: Calendar, color: metrics.sevenDayRetention ? "text-green-400" : "text-red-400" },
     { label: "Sessions/Week", value: String(metrics.avgSessionsPerWeek), target: "5+", icon: Activity, color: metrics.avgSessionsPerWeek >= 5 ? "text-green-400" : "text-yellow-400" },
-    { label: "Total Sessions", value: String(metrics.totalSessions), target: "—", icon: TrendingUp, color: "text-white/60" },
+    { label: "Total Sessions", value: String(metrics.totalSessions), target: "—", icon: TrendingUp, color: "text-[#B8AFA6]" },
   ];
 
   return (
@@ -80,7 +80,7 @@ export const SuccessMetrics = () => {
       animate={{ opacity: 1, y: 0 }}
       className="fixed bottom-20 left-4 right-4 z-40 max-w-sm mx-auto"
     >
-      <Card className="bg-gray-900/95 border-yellow-500/20 backdrop-blur-xl">
+      <Card className="bg-[#141210]/95 border-yellow-500/20 backdrop-blur-xl">
         <CardHeader className="py-3 px-4">
           <CardTitle className="text-xs uppercase tracking-widest text-yellow-400/70 flex items-center gap-2">
             📊 Dev Metrics (hidden)
@@ -90,11 +90,11 @@ export const SuccessMetrics = () => {
           {items.map(item => (
             <div key={item.label} className="space-y-0.5">
               <div className="flex items-center gap-1">
-                <item.icon className="w-3 h-3 text-white/30" />
-                <span className="text-[10px] text-white/30">{item.label}</span>
+                <item.icon className="w-3 h-3 text-[#F6F1EA]/30" />
+                <span className="text-[10px] text-[#F6F1EA]/30">{item.label}</span>
               </div>
               <p className={`text-lg font-bold ${item.color}`}>{item.value}</p>
-              <p className="text-[9px] text-white/20">Target: {item.target}</p>
+              <p className="text-[9px] text-[#F6F1EA]/20">Target: {item.target}</p>
             </div>
           ))}
         </CardContent>

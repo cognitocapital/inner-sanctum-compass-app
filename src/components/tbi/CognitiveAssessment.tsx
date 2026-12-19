@@ -137,7 +137,7 @@ const CognitiveAssessment = () => {
 
                         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
                             {Object.entries(results.domains).map(([domain, score]) => (
-                                <div key={domain} className="text-center p-3 bg-white/5 rounded-lg">
+                                <div key={domain} className="text-center p-3 bg-[#1D1A17] rounded-lg">
                                     <div className="text-xl font-bold text-blue-400">{score as number}/1</div>
                                     <div className="text-sm text-blue-200 capitalize">{domain}</div>
                                 </div>
@@ -187,7 +187,7 @@ const CognitiveAssessment = () => {
     return (
         <div className="space-y-6">
             {/* Progress Header */}
-            <Card className="bg-white/5 border-blue-400/20">
+            <Card className="bg-[#1D1A17] border-blue-400/20">
                 <CardContent className="pt-6">
                     <div className="flex items-center justify-between mb-4">
                         <div className="flex items-center gap-2">
@@ -210,7 +210,7 @@ const CognitiveAssessment = () => {
             </Card>
 
             {/* Question Card */}
-            <Card className="bg-white/5 border-blue-400/30">
+            <Card className="bg-[#1D1A17] border-blue-400/30">
                 <CardHeader>
                     <div className="flex items-center justify-between">
                         <CardTitle className="text-blue-300">Assessment Question</CardTitle>
@@ -289,7 +289,7 @@ const CognitiveAssessment = () => {
             </Card>
 
             {/* Assessment Info */}
-            <Card className="bg-white/5 border-gray-400/20">
+            <Card className="bg-[#1D1A17] border-gray-400/20">
                 <CardContent className="pt-6">
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
                         <div>

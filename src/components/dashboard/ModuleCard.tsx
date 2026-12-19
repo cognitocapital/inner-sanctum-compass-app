@@ -145,7 +145,7 @@ export const ModuleCard = ({
           className={cn(
             "w-full font-semibold shadow-lg transition-all duration-300 py-6",
             "hover:shadow-2xl hover:scale-[1.03] active:scale-[0.98]",
-            "bg-gradient-to-r text-white border-0",
+            "bg-gradient-to-r text-[#F6F1EA] border-0",
             iconGradient
           )}
         >

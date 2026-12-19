@@ -59,16 +59,16 @@ export const AssessmentBattery = () => {
               <ShieldCheck className="w-5 h-5 text-teal-300" aria-hidden="true" />
             </div>
             <div>
-              <h3 className="text-white font-semibold">Validated assessment battery</h3>
-              <p className="text-white/55 text-xs leading-relaxed">
+              <h3 className="text-[#F6F1EA] font-semibold">Validated assessment battery</h3>
+              <p className="text-[#F6F1EA]/55 text-xs leading-relaxed">
                 Each instrument is published, peer-reviewed, and scored to internationally accepted standards. Your responses are encrypted at rest and visible only to you.
               </p>
             </div>
           </div>
           <div className="flex items-center gap-3 sm:ml-auto">
             <div className="text-right">
-              <div className="text-white text-lg font-semibold tabular-nums">{completedCount}/{BATTERY_ORDER.length}</div>
-              <div className="text-white/50 text-[10px] uppercase tracking-wide">Baselines complete</div>
+              <div className="text-[#F6F1EA] text-lg font-semibold tabular-nums">{completedCount}/{BATTERY_ORDER.length}</div>
+              <div className="text-[#877E75] text-[10px] uppercase tracking-wide">Baselines complete</div>
             </div>
             {redFlagCount > 0 && (
               <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-rose-500/15 border border-rose-400/30">
@@ -110,33 +110,33 @@ export const AssessmentBattery = () => {
 
       {/* History dialog */}
       <Dialog open={!!historyFor} onOpenChange={(o) => !o && setHistoryFor(null)}>
-        <DialogContent className="bg-slate-950 border-slate-700/40 max-w-2xl">
+        <DialogContent className="bg-[#1D1A17] border-slate-700/40 max-w-2xl">
           {historyFor && (
             <div className="space-y-4">
               <div>
-                <h3 className="text-white font-semibold flex items-center gap-2">
+                <h3 className="text-[#F6F1EA] font-semibold flex items-center gap-2">
                   <Activity className="w-4 h-4 text-teal-300" aria-hidden="true" />
                   {historyFor.shortName} trend
                 </h3>
-                <p className="text-white/55 text-xs mt-1">{historyFor.name}</p>
+                <p className="text-[#F6F1EA]/55 text-xs mt-1">{historyFor.name}</p>
               </div>
               <ScoreTrendChart instrument={historyFor} trend={buildTrend(history[historyFor.code] ?? [], historyFor)} />
               <div className="space-y-2 max-h-64 overflow-y-auto pr-1">
                 {(history[historyFor.code] ?? []).map((r) => (
-                  <div key={r.id} className="flex items-center justify-between p-2.5 rounded-lg bg-white/[0.04] border border-white/10 text-sm">
-                    <div className="text-white/70">{format(new Date(r.created_at), "d MMM yyyy · HH:mm")}</div>
+                  <div key={r.id} className="flex items-center justify-between p-2.5 rounded-lg bg-[#24201C] border border-[#F6F1EA]/10 text-sm">
+                    <div className="text-[#B8AFA6]">{format(new Date(r.created_at), "d MMM yyyy · HH:mm")}</div>
                     <div className="flex items-center gap-3">
-                      <span className="text-white tabular-nums">{r.score}/{historyFor.maxScore}</span>
-                      <span className="text-white/50 text-xs">{r.severity}</span>
+                      <span className="text-[#F6F1EA] tabular-nums">{r.score}/{historyFor.maxScore}</span>
+                      <span className="text-[#877E75] text-xs">{r.severity}</span>
                     </div>
                   </div>
                 ))}
               </div>
-              <div className="text-[11px] text-white/45 pt-2 border-t border-white/10">
-                <strong className="text-white/70">Citation:</strong> {historyFor.citation}
+              <div className="text-[11px] text-[#877E75] pt-2 border-t border-[#F6F1EA]/10">
+                <strong className="text-[#B8AFA6]">Citation:</strong> {historyFor.citation}
               </div>
-              <div className="text-[11px] text-white/45">
-                <strong className="text-white/70">Use:</strong> {historyFor.copyrightNote}
+              <div className="text-[11px] text-[#877E75]">
+                <strong className="text-[#B8AFA6]">Use:</strong> {historyFor.copyrightNote}
               </div>
               <div className="text-[11px] text-amber-200/80 leading-relaxed mt-2 p-2.5 rounded-md border border-amber-400/25 bg-amber-500/[0.06]">
                 <strong className="text-amber-100">Screening tool, not a diagnosis.</strong>{" "}

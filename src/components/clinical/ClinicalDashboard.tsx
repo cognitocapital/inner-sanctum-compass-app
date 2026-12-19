@@ -94,11 +94,11 @@ export const ClinicalDashboard = () => {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-2xl font-bold text-white flex items-center gap-2">
+          <h2 className="text-2xl font-bold text-[#F6F1EA] flex items-center gap-2">
             <ClipboardCheck className="w-6 h-6 text-purple-400" />
             Clinical Tracking
           </h2>
-          <p className="text-white/60 mt-1">
+          <p className="text-[#B8AFA6] mt-1">
             Gold-standard assessments for measuring your recovery
           </p>
         </div>
@@ -115,8 +115,8 @@ export const ClinicalDashboard = () => {
                 <Brain className="w-6 h-6 text-purple-400" />
               </div>
               <div>
-                <CardTitle className="text-white">GOSE Assessment</CardTitle>
-                <CardDescription className="text-white/60">
+                <CardTitle className="text-[#F6F1EA]">GOSE Assessment</CardTitle>
+                <CardDescription className="text-[#B8AFA6]">
                   Glasgow Outcome Scale - Extended
                 </CardDescription>
               </div>
@@ -134,7 +134,7 @@ export const ClinicalDashboard = () => {
         <CardContent>
           {latestGOSE ? (
             <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2 text-white/50 text-sm">
+              <div className="flex items-center gap-2 text-[#877E75] text-sm">
                 <Calendar className="w-4 h-4" />
                 Last assessed: {format(new Date(latestGOSE.created_at), "MMM d, yyyy")}
               </div>
@@ -155,15 +155,15 @@ export const ClinicalDashboard = () => {
             </div>
           ) : (
             <div className="space-y-4">
-              <div className="flex items-start gap-2 p-3 rounded-lg bg-white/5 border border-white/10">
+              <div className="flex items-start gap-2 p-3 rounded-lg bg-[#1D1A17] border border-[#F6F1EA]/10">
                 <AlertCircle className="w-4 h-4 text-yellow-400 mt-0.5" />
-                <p className="text-white/70 text-sm">
+                <p className="text-[#B8AFA6] text-sm">
                   Take your first GOSE assessment to establish a baseline for tracking your recovery progress over time.
                 </p>
               </div>
               <Dialog open={showGOSE} onOpenChange={setShowGOSE}>
                 <DialogTrigger asChild>
-                  <Button className="w-full bg-purple-500 hover:bg-purple-600 text-white">
+                  <Button className="w-full bg-purple-500 hover:bg-purple-600 text-[#F6F1EA]">
                     Start GOSE Assessment
                     <ChevronRight className="ml-2 w-4 h-4" />
                   </Button>
@@ -182,9 +182,9 @@ export const ClinicalDashboard = () => {
 
       {/* Assessment History */}
       {assessments.length > 0 && (
-        <Card className="bg-white/5 border-white/10">
+        <Card className="bg-[#1D1A17] border-[#F6F1EA]/10">
           <CardHeader>
-            <CardTitle className="text-white text-lg flex items-center gap-2">
+            <CardTitle className="text-[#F6F1EA] text-lg flex items-center gap-2">
               <TrendingUp className="w-5 h-5 text-emerald-400" />
               Assessment History
             </CardTitle>
@@ -198,24 +198,24 @@ export const ClinicalDashboard = () => {
                 return (
                   <div
                     key={assessment.id}
-                    className="flex items-center justify-between p-3 rounded-lg bg-white/5 border border-white/10"
+                    className="flex items-center justify-between p-3 rounded-lg bg-[#1D1A17] border border-[#F6F1EA]/10"
                   >
                     <div className="flex items-center gap-3">
-                      <div className={`p-2 rounded-lg ${info?.bgColor || "bg-white/10"}`}>
-                        <Icon className={`w-4 h-4 ${info?.color || "text-white/60"}`} />
+                      <div className={`p-2 rounded-lg ${info?.bgColor || "bg-[#24201C]"}`}>
+                        <Icon className={`w-4 h-4 ${info?.color || "text-[#B8AFA6]"}`} />
                       </div>
                       <div>
-                        <div className="text-white font-medium">{assessment.assessment_type}</div>
-                        <div className="text-white/50 text-sm">
+                        <div className="text-[#F6F1EA] font-medium">{assessment.assessment_type}</div>
+                        <div className="text-[#877E75] text-sm">
                           {format(new Date(assessment.created_at), "MMM d, yyyy")}
                         </div>
                       </div>
                     </div>
                     <div className="text-right">
-                      <div className={`font-bold ${info?.color || "text-white"}`}>
+                      <div className={`font-bold ${info?.color || "text-[#F6F1EA]"}`}>
                         {assessment.score}/{info?.maxScore || "?"}
                       </div>
-                      <div className="text-white/50 text-xs">{assessment.severity}</div>
+                      <div className="text-[#877E75] text-xs">{assessment.severity}</div>
                     </div>
                   </div>
                 );

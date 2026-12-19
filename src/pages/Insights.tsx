@@ -53,11 +53,11 @@ const Insights = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-gray-950 via-gray-900 to-orange-950 text-white">
-      <div className="container mx-auto px-4 py-8">
+    <div className="min-h-screen bg-[#141210] text-[#F6F1EA]">
+      <div className="max-w-3xl mx-auto px-6 lg:px-10 py-8 lg:py-10">
         {/* Header */}
         <div className="flex items-center justify-between gap-4 mb-8 flex-wrap">
-          <Button asChild variant="ghost" className="text-white/70 hover:text-white hover:bg-white/10">
+          <Button asChild variant="ghost" className="text-[#B8AFA6] hover:text-[#F6F1EA] hover:bg-[#24201C]">
             <Link to="/today">
               <ArrowLeft className="mr-2 h-4 w-4" />
               Phoenix Journey
@@ -66,7 +66,7 @@ const Insights = () => {
           <Button
             onClick={handleExport}
             disabled={exporting}
-            className="rounded-full bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-gray-950 font-semibold gap-2 shadow-[0_8px_24px_-8px_rgba(245,158,11,0.6)]"
+            className="rounded-full bg-[#D97742] hover:bg-[#E48957] text-[#1A1410] font-semibold gap-2"
           >
             {exporting ? (
               <><Loader2 className="w-4 h-4 animate-spin" /> Generating…</>
@@ -78,13 +78,13 @@ const Insights = () => {
 
         <div className="mb-6 rounded-2xl border border-amber-400/15 bg-gradient-to-br from-amber-500/[0.04] to-orange-500/[0.04] backdrop-blur-sm p-4 flex items-start gap-3">
           <Printer className="w-4 h-4 text-amber-300 mt-0.5 shrink-0" />
-          <p className="text-white/65 text-xs leading-relaxed">
-            <span className="text-amber-200">Care Provider Dashboard.</span> All metrics below are tracked from your daily check-ins, clinical assessments and brain training sessions. Use <span className="text-white/85">Export</span> to generate a print-ready report for your neurologist, GP, therapist, or carer. Beta prototype — not a substitute for professional medical evaluation.
+          <p className="text-[#B8AFA6] text-xs leading-relaxed">
+            <span className="text-amber-200">Care Provider Dashboard.</span> All metrics below are tracked from your daily check-ins, clinical assessments and brain training sessions. Use <span className="text-[#F6F1EA]">Export</span> to generate a print-ready report for your neurologist, GP, therapist, or carer. Beta prototype — not a substitute for professional medical evaluation.
           </p>
         </div>
 
         <Tabs defaultValue="insights" className="space-y-6">
-          <TabsList className="bg-white/5 p-1">
+          <TabsList className="bg-[#1D1A17] p-1">
             <TabsTrigger value="insights" className="data-[state=active]:bg-orange-500/20 data-[state=active]:text-orange-300">
               Recovery Insights
             </TabsTrigger>

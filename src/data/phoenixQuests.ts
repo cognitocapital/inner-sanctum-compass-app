@@ -1173,12 +1173,12 @@ export const PHOENIX_QUESTS: QuestDefinition[] = [
     key: "breathing_wimhof",
     type: "breathing",
     phase: 4,
-    title: "Wim Hof Breathing",
+    title: "Gentle breathing",
     description: "Advanced rapid breathing protocol. Only for those who've built up gradually.",
     xpReward: 80,
     estimatedMinutes: 15,
     symptomTags: [],
-    breathingPattern: { name: "Wim Hof Breathing", inhale: 2, hold: 0, exhale: 2, pause: 0, duration: 15, safetyNote: "Only attempt if comfortable with all previous breathing patterns." },
+    breathingPattern: { name: "Gentle breathing", inhale: 2, hold: 0, exhale: 2, pause: 0, duration: 15, safetyNote: "Only attempt if comfortable with all previous breathing patterns." },
   },
 
   // Challenge Quests - Phase 4
@@ -1219,12 +1219,12 @@ export const PHOENIX_QUESTS: QuestDefinition[] = [
     key: "cold_wimhof_protocol",
     type: "cold",
     phase: 4,
-    title: "Wim Hof Protocol",
+    title: "Gentle cool practice",
     description: "Breathing + 5 minute cold exposure. The ultimate resilience challenge.",
     xpReward: 120,
     estimatedMinutes: 20,
     symptomTags: [],
-    challenge: { type: "cold", name: "Wim Hof Protocol", description: "Breathing + 5 minute cold exposure.", duration: "20 minutes total", intensity: "progressive" },
+    challenge: { type: "cold", name: "Gentle cool practice", description: "Breathing + 5 minute cold exposure.", duration: "20 minutes total", intensity: "progressive" },
   },
 
   // Reflection Quests - Phase 4

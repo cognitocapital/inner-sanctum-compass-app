@@ -221,7 +221,7 @@ export const UploadedAudiobookPlayer = ({ startChapterId = "prologue" }: Uploade
   const currentAudioUrl = getCurrentAudioUrl();
 
   return (
-    <Card className="bg-gradient-to-br from-gray-900 to-orange-950 border-orange-500/30">
+    <Card className="bg-gradient-to-br from-[#1D1A17] to-[#1D1A17] border-orange-500/30">
       <CardContent className="p-6">
         <div className="flex items-center gap-3 mb-4">
           <Book className="h-5 w-5 text-orange-400" />
@@ -284,7 +284,7 @@ export const UploadedAudiobookPlayer = ({ startChapterId = "prologue" }: Uploade
             size="icon"
             onClick={handlePlayPause}
             disabled={!hasAudio()}
-            className="h-14 w-14 rounded-full bg-orange-500 hover:bg-orange-400 text-white disabled:opacity-30"
+            className="h-14 w-14 rounded-full bg-orange-500 hover:bg-orange-400 text-[#F6F1EA] disabled:opacity-30"
           >
             {isPlaying ? (
               <Pause className="h-6 w-6" />

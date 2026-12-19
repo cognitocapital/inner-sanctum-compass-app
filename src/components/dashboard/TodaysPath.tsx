@@ -50,9 +50,9 @@ export const TodaysPath = () => {
             </div>
           </CardHeader>
           <CardContent className="space-y-4">
-            <Skeleton className="h-6 w-3/4 bg-white/10" />
-            <Skeleton className="h-4 w-full bg-white/10" />
-            <Skeleton className="h-10 w-32 bg-white/10" />
+            <Skeleton className="h-6 w-3/4 bg-[#24201C]" />
+            <Skeleton className="h-4 w-full bg-[#24201C]" />
+            <Skeleton className="h-10 w-32 bg-[#24201C]" />
           </CardContent>
         </Card>
       </div>
@@ -74,28 +74,28 @@ export const TodaysPath = () => {
             <div className="flex items-center justify-center gap-1 text-purple-400 mb-1">
               <Trophy className="w-4 h-4" />
             </div>
-            <div className="text-lg font-bold text-white">{stats.thisWeekSessions}</div>
+            <div className="text-lg font-bold text-[#F6F1EA]">{stats.thisWeekSessions}</div>
             <div className="text-xs text-muted-foreground">This Week</div>
           </div>
           <div className="p-3 rounded-lg bg-gradient-to-br from-green-500/20 to-green-600/10 border border-green-500/20 text-center">
             <div className="flex items-center justify-center gap-1 text-green-400 mb-1">
               <Clock className="w-4 h-4" />
             </div>
-            <div className="text-lg font-bold text-white">{stats.thisWeekMinutes}</div>
+            <div className="text-lg font-bold text-[#F6F1EA]">{stats.thisWeekMinutes}</div>
             <div className="text-xs text-muted-foreground">Minutes</div>
           </div>
           <div className="p-3 rounded-lg bg-gradient-to-br from-orange-500/20 to-orange-600/10 border border-orange-500/20 text-center">
             <div className="flex items-center justify-center gap-1 text-orange-400 mb-1">
               <TrendingUp className="w-4 h-4" />
             </div>
-            <div className="text-lg font-bold text-white">{stats.totalXp}</div>
+            <div className="text-lg font-bold text-[#F6F1EA]">{stats.totalXp}</div>
             <div className="text-xs text-muted-foreground">Total XP</div>
           </div>
           <div className="p-3 rounded-lg bg-gradient-to-br from-cyan-500/20 to-cyan-600/10 border border-cyan-500/20 text-center">
             <div className="flex items-center justify-center gap-1 text-cyan-400 mb-1">
               <Zap className="w-4 h-4" />
             </div>
-            <div className="text-lg font-bold text-white">{stats.modulesUsed}</div>
+            <div className="text-lg font-bold text-[#F6F1EA]">{stats.modulesUsed}</div>
             <div className="text-xs text-muted-foreground">Modules</div>
           </div>
         </div>
@@ -114,7 +114,7 @@ export const TodaysPath = () => {
               variant="ghost"
               size="sm"
               onClick={refresh}
-              className="text-white/50 hover:text-white hover:bg-white/10"
+              className="text-[#877E75] hover:text-[#F6F1EA] hover:bg-[#24201C]"
             >
               <RefreshCw className="w-4 h-4" />
             </Button>
@@ -122,31 +122,31 @@ export const TodaysPath = () => {
         </CardHeader>
         <CardContent className="relative">
           {/* Personalized message */}
-          <p className="text-white/90 text-lg leading-relaxed mb-4 italic">
+          <p className="text-[#F6F1EA] text-lg leading-relaxed mb-4 italic">
             "{recommendation.message}"
           </p>
 
           {/* Insight */}
-          <div className="flex items-start gap-2 p-3 rounded-lg bg-white/5 border border-white/10 mb-4">
+          <div className="flex items-start gap-2 p-3 rounded-lg bg-[#1D1A17] border border-[#F6F1EA]/10 mb-4">
             <Lightbulb className="w-4 h-4 text-yellow-400 mt-0.5 flex-shrink-0" />
-            <p className="text-white/70 text-sm">{recommendation.insight}</p>
+            <p className="text-[#B8AFA6] text-sm">{recommendation.insight}</p>
           </div>
 
           {/* Recommendation Card */}
-          <div className={`p-4 rounded-xl bg-gradient-to-br ${moduleGradient} border border-white/10`}>
+          <div className={`p-4 rounded-xl bg-gradient-to-br ${moduleGradient} border border-[#F6F1EA]/10`}>
             <div className="flex items-center gap-3 mb-3">
-              <div className="p-2 rounded-lg bg-white/10">
+              <div className="p-2 rounded-lg bg-[#24201C]">
                 {moduleIcon}
               </div>
               <div className="flex-1">
-                <h3 className="text-white font-semibold">{recommendation.exercise}</h3>
-                <p className="text-white/60 text-sm">{recommendation.reason}</p>
+                <h3 className="text-[#F6F1EA] font-semibold">{recommendation.exercise}</h3>
+                <p className="text-[#B8AFA6] text-sm">{recommendation.reason}</p>
               </div>
-              <Badge variant="secondary" className="bg-white/10 text-white/70">
+              <Badge variant="secondary" className="bg-[#24201C] text-[#B8AFA6]">
                 {recommendation.duration} min
               </Badge>
             </div>
-            <Button asChild className="w-full bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600 text-white">
+            <Button asChild className="w-full bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600 text-[#F6F1EA]">
               <Link to={moduleLink}>
                 Start Today's Session
                 <ArrowRight className="ml-2 h-4 w-4" />
@@ -165,12 +165,12 @@ export const TodaysPath = () => {
             <Link
               key={key}
               to={MODULE_LINKS[key]}
-              className={`p-3 rounded-lg bg-gradient-to-br ${MODULE_GRADIENTS[key]} border border-white/10 hover:border-white/20 transition-all flex items-center justify-center gap-2 group`}
+              className={`p-3 rounded-lg bg-gradient-to-br ${MODULE_GRADIENTS[key]} border border-[#F6F1EA]/10 hover:border-white/20 transition-all flex items-center justify-center gap-2 group`}
             >
-              <div className="p-1.5 rounded bg-white/10 group-hover:bg-white/20 transition-colors">
+              <div className="p-1.5 rounded bg-[#24201C] group-hover:bg-[#2C2722] transition-colors">
                 {icon}
               </div>
-              <span className="text-white/70 text-sm capitalize hidden sm:inline">
+              <span className="text-[#B8AFA6] text-sm capitalize hidden sm:inline">
                 {key.replace("-", " ")}
               </span>
             </Link>

@@ -31,8 +31,8 @@ export const SoundscapeStep = ({ onComplete }: { onComplete: () => void }) => {
       </div>
 
       <div>
-        <h3 className="text-xl font-serif text-white mb-1">Nervous System Reset</h3>
-        <p className="text-sm text-white/40 max-w-xs mx-auto">
+        <h3 className="text-xl font-serif text-[#F6F1EA] mb-1">Nervous System Reset</h3>
+        <p className="text-sm text-[#877E75] max-w-xs mx-auto">
           {track.manuscriptTieIn}
         </p>
       </div>
@@ -49,14 +49,14 @@ export const SoundscapeStep = ({ onComplete }: { onComplete: () => void }) => {
         )}
       </Button>
 
-      <p className="text-xs text-white/20">
+      <p className="text-xs text-[#F6F1EA]/20">
         Soundscape continues in background as you navigate
       </p>
 
       <Button
         onClick={onComplete}
         variant="ghost"
-        className="text-white/40 hover:text-white/60 text-sm"
+        className="text-[#877E75] hover:text-[#B8AFA6] text-sm"
       >
         {isThisTrack && isPlaying ? "Continue with sound →" : "Skip this step →"}
       </Button>

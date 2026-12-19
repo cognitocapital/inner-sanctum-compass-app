@@ -58,7 +58,7 @@ export const HRVVisualizer = ({
   };
 
   return (
-    <div className={cn("relative rounded-xl bg-slate-900/60 border border-white/10 overflow-hidden", sizeClasses[size], className)}>
+    <div className={cn("relative rounded-xl bg-[#1D1A17] border border-[#F6F1EA]/10 overflow-hidden", sizeClasses[size], className)}>
       {/* Wave Animation */}
       <svg 
         viewBox="0 0 100 100" 
@@ -140,8 +140,8 @@ export const HRVVisualizer = ({
             />
           </motion.div>
           <div>
-            <div className="text-lg font-bold text-white">{Math.round(hrvValue)}%</div>
-            <div className="text-xs text-white/60">HRV Index</div>
+            <div className="text-lg font-bold text-[#F6F1EA]">{Math.round(hrvValue)}%</div>
+            <div className="text-xs text-[#B8AFA6]">HRV Index</div>
           </div>
         </div>
 
@@ -149,14 +149,14 @@ export const HRVVisualizer = ({
           <div className="text-sm font-semibold" style={{ color: getHrvColor() }}>
             {getHrvLabel()}
           </div>
-          <div className="text-xs text-white/50">Coherence</div>
+          <div className="text-xs text-[#877E75]">Coherence</div>
         </div>
 
         <div className="flex items-center gap-2">
-          <Activity className="w-4 h-4 text-white/60" />
+          <Activity className="w-4 h-4 text-[#B8AFA6]" />
           <div>
-            <div className="text-sm font-bold text-white">{breathsPerMinute}</div>
-            <div className="text-xs text-white/60">BPM</div>
+            <div className="text-sm font-bold text-[#F6F1EA]">{breathsPerMinute}</div>
+            <div className="text-xs text-[#B8AFA6]">BPM</div>
           </div>
         </div>
       </div>

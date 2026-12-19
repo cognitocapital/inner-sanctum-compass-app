@@ -347,15 +347,15 @@ const RetentionBreathing = () => {
             
             <div className="absolute inset-0 flex items-center justify-center">
               <div className="text-center bg-black/40 rounded-lg p-6 backdrop-blur-sm">
-                <div className="text-5xl font-bold text-white mb-2 drop-shadow-lg">
+                <div className="text-5xl font-bold text-[#F6F1EA] mb-2 drop-shadow-lg">
                   {timeLeft}
                 </div>
-                <div className="text-lg uppercase tracking-wide text-white/90 font-medium mb-1">
+                <div className="text-lg uppercase tracking-wide text-[#F6F1EA] font-medium mb-1">
                   {currentPhase === 'hold1' ? 'Hold (Full)' : 
                    currentPhase === 'hold2' ? 'Hold (Empty)' : 
                    currentPhase}
                 </div>
-                <div className="text-sm text-white/70">
+                <div className="text-sm text-[#B8AFA6]">
                   {phaseInstructions[currentPhase]}
                 </div>
               </div>

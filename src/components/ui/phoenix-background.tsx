@@ -5,7 +5,7 @@ interface PhoenixBackgroundProps {
 
 export const PhoenixBackground = ({ children, className = "" }: PhoenixBackgroundProps) => {
   return (
-    <div className={`min-h-screen bg-gradient-to-b from-gray-900 to-orange-900 text-white relative overflow-hidden ${className}`}>
+    <div className={`min-h-screen bg-[#141210] text-[#F6F1EA] relative overflow-hidden ${className}`}>
       {/* Animated background elements inspired by phoenix flames */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
         {/* Primary flame particles */}

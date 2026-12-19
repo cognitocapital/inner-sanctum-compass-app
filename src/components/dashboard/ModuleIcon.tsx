@@ -28,7 +28,7 @@ const BreathIcon = ({ isHovered }: { isHovered: boolean }) => (
       "flex items-center justify-center transition-all duration-500",
       isHovered && "scale-110 rotate-6 shadow-orange-500/50"
     )}>
-      <Wind className="h-9 w-9 text-white drop-shadow-lg" strokeWidth={1.5} />
+      <Wind className="h-9 w-9 text-[#F6F1EA] drop-shadow-lg" strokeWidth={1.5} />
       
       {/* Breath waves */}
       {[...Array(3)].map((_, i) => (
@@ -88,7 +88,7 @@ const IceIcon = ({ isHovered }: { isHovered: boolean }) => (
       "flex items-center justify-center transition-all duration-500 overflow-hidden",
       isHovered ? "scale-110 shadow-cyan-500/60" : "shadow-cyan-500/30"
     )} style={{ clipPath: "polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)" }}>
-      <Thermometer className="h-9 w-9 text-white drop-shadow-lg" strokeWidth={1.5} />
+      <Thermometer className="h-9 w-9 text-[#F6F1EA] drop-shadow-lg" strokeWidth={1.5} />
       
       {/* Ice shimmer effect */}
       <div className={cn(
@@ -169,7 +169,7 @@ const ComputerIcon = ({ isHovered }: { isHovered: boolean }) => (
       "flex items-center justify-center transition-all duration-500",
       isHovered && "scale-105 shadow-indigo-500/60"
     )}>
-      <Brain className="h-8 w-8 text-white drop-shadow-lg" strokeWidth={1.5} />
+      <Brain className="h-8 w-8 text-[#F6F1EA] drop-shadow-lg" strokeWidth={1.5} />
       
       {/* Digital pulse */}
       <div className={cn(
@@ -204,7 +204,7 @@ const MindIcon = ({ isHovered }: { isHovered: boolean }) => (
       "flex items-center justify-center transition-all duration-500 overflow-hidden",
       isHovered && "scale-110 shadow-purple-500/60"
     )}>
-      <Brain className="h-8 w-8 text-white drop-shadow-lg relative z-10" strokeWidth={1.5} />
+      <Brain className="h-8 w-8 text-[#F6F1EA] drop-shadow-lg relative z-10" strokeWidth={1.5} />
       
       {/* Third eye glow */}
       <div className={cn(
@@ -266,7 +266,7 @@ const HeartIcon = ({ isHovered }: { isHovered: boolean }) => (
       isHovered ? "scale-110 shadow-pink-500/60" : "scale-100",
       isHovered && "animate-[pulse_0.8s_ease-in-out_infinite]"
     )}>
-      <Heart className="h-9 w-9 text-white drop-shadow-lg" strokeWidth={1.5} fill="currentColor" />
+      <Heart className="h-9 w-9 text-[#F6F1EA] drop-shadow-lg" strokeWidth={1.5} fill="currentColor" />
       
       {/* Inner glow */}
       <div className={cn(
@@ -321,7 +321,7 @@ const IncogIcon = ({ isHovered }: { isHovered: boolean }) => (
       "flex items-center justify-center transition-all duration-500",
       isHovered && "scale-110 shadow-emerald-500/60"
     )}>
-      <Target className="h-8 w-8 text-white drop-shadow-lg" strokeWidth={1.5} />
+      <Target className="h-8 w-8 text-[#F6F1EA] drop-shadow-lg" strokeWidth={1.5} />
       
       {/* Crosshair overlay */}
       <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
@@ -399,7 +399,7 @@ const CircleIcon = ({ isHovered }: { isHovered: boolean }) => (
       "flex items-center justify-center transition-all duration-500",
       isHovered && "scale-105 shadow-teal-500/60"
     )}>
-      <Users className="h-7 w-7 text-white drop-shadow-lg" strokeWidth={1.5} />
+      <Users className="h-7 w-7 text-[#F6F1EA] drop-shadow-lg" strokeWidth={1.5} />
     </div>
     
     {/* Connection pulse */}

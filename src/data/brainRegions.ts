@@ -142,7 +142,7 @@ export const brainRegions: BrainRegion[] = [
     tbiSequelae:
       "Focal lesions produce contralateral weakness or apraxia; diffuse injury commonly produces subtle slowing in fine motor sequencing.",
     evidenceNote:
-      "INCOG 2.0 (2023, 2025 ext.): graded movement re-training and dual-task gait restore corticospinal efficiency in moderate-severe TBI.",
+      "rehab practice (2023, 2025 ext.): graded movement re-training and dual-task gait restore corticospinal efficiency in moderate-severe TBI.",
     manuscriptLink: "/chapter-8",
     manuscriptLabel: "Chapter 8 — Finding Ground",
     protocolLink: "/cold-exposure",
@@ -180,7 +180,7 @@ export const brainRegions: BrainRegion[] = [
     tbiSequelae:
       "Common impact site in lateral blows — produces word-finding difficulty, auditory overload in noisy rooms, and altered taste/smell.",
     evidenceNote:
-      "INCOG 2.0 (2023, 2025 ext.): graded auditory exposure and language scaffolding restore cortical responsiveness over 6–8 weeks.",
+      "rehab practice (2023, 2025 ext.): graded auditory exposure and language scaffolding restore cortical responsiveness over 6–8 weeks.",
     manuscriptLink: "/chapter-9",
     manuscriptLabel: "Chapter 9 — Sensory Storms",
     protocolLink: "/soundscapes",
@@ -377,7 +377,7 @@ export const brainRegions: BrainRegion[] = [
     tbiSequelae:
       "ECN inefficiency produces the post-TBI experience of starting tasks but losing the thread halfway through.",
     evidenceNote:
-      "INCOG 2.0 (2023, 2025 ext.): structured goal-management training (GMT) yields durable gains in ECN-mediated function.",
+      "rehab practice (2023, 2025 ext.): structured goal-management training (GMT) yields durable gains in ECN-mediated function.",
     manuscriptLink: "/chapter-6",
     manuscriptLabel: "Chapter 6 — The Rollercoaster",
     protocolLink: "/mind",
@@ -667,7 +667,7 @@ export const brainRegions: BrainRegion[] = [
     color: "#a855f7",
     function: "Speech production, syntactic processing, expressive language.",
     tbiSequelae: "Broca injury produces effortful speech, halting syntax, and frustration when words won't come.",
-    evidenceNote: "INCOG 2.0 (2023, 2025 ext.): graded expressive-language scaffolding restores fluency over 6–10 weeks.",
+    evidenceNote: "rehab practice (2023, 2025 ext.): graded expressive-language scaffolding restores fluency over 6–10 weeks.",
     manuscriptLink: "/chapter-9",
     manuscriptLabel: "Chapter 9 — Sensory Storms",
     protocolLink: "/mind",

@@ -13,7 +13,7 @@ import ChapterEndNav from "@/components/book/ChapterEndNav";
 const Chapter19 = () => {
   useEffect(() => { window.scrollTo(0, 0); }, []);
   return (
-    <div className="min-h-screen bg-[#0a0a0f] text-white relative overflow-hidden">
+    <div className="min-h-screen bg-[#141210] text-[#F6F1EA] relative overflow-hidden">
       <PageAudioPlayer audioSrc={chapter19Audio.url} />
       <ChapterNavArrows currentPath="/chapter-19" />
       <SEOHead title="Chapter 19: A New Resource - What a Journey" description="Discovering new resources and support for TBI recovery." path="/chapter-19" />
@@ -24,7 +24,7 @@ const Chapter19 = () => {
 
         {/* Home link, top-left */}
         <div className="absolute top-4 left-4 md:top-6 md:left-6 z-20">
-          <Button asChild variant="ghost" className="text-white/80 hover:text-white hover:bg-white/10 backdrop-blur-sm rounded-full">
+          <Button asChild variant="ghost" className="text-[#F6F1EA]/80 hover:text-[#F6F1EA] hover:bg-[#24201C] backdrop-blur-sm rounded-full">
             <Link to="/">
               <ArrowLeft className="mr-2 h-4 w-4" />
               Home
@@ -38,8 +38,8 @@ const Chapter19 = () => {
           height={1080}
           className="absolute inset-0 w-full h-full object-cover scale-105 animate-fade-in"
         />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_transparent_0%,_rgba(10,10,15,0.55)_55%,_#0a0a0f_100%)]" />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#0a0a0f]/40 via-transparent to-[#0a0a0f]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_transparent_0%,_rgba(20,18,16,0.55)_55%,_#141210_100%)]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#141210]/40 via-transparent to-[#141210]" />
 
         {/* Floating amber motes */}
         <div className="absolute inset-0 pointer-events-none">
@@ -51,7 +51,7 @@ const Chapter19 = () => {
 
         <div className="absolute bottom-0 left-0 right-0 px-6 pb-20 md:pb-28 text-center">
           <p className="text-amber-300/80 tracking-[0.4em] uppercase text-xs md:text-sm mb-4 font-light">Chapter Nineteen</p>
-          <h1 className="font-serif text-5xl md:text-7xl lg:text-8xl font-light tracking-tight text-white leading-[1.05] mb-6">
+          <h1 className="font-serif text-5xl md:text-7xl lg:text-8xl font-light tracking-tight text-[#F6F1EA] leading-[1.05] mb-6">
             A New <span className="italic text-amber-200/90">Resource</span>
           </h1>
           <div className="mx-auto h-px w-24 bg-gradient-to-r from-transparent via-amber-300/60 to-transparent" />
@@ -60,14 +60,14 @@ const Chapter19 = () => {
       </div>
 
       <div className="relative z-10 max-w-3xl mx-auto px-4 md:px-6 -mt-16 md:-mt-24 pb-20">
-        <article className="relative rounded-3xl border border-white/10 bg-white/[0.03] backdrop-blur-xl p-8 md:p-14 shadow-[0_30px_120px_-30px_rgba(0,0,0,0.8)] animate-fade-in">
-          <div className="prose prose-invert prose-lg max-w-none font-light text-white/85 leading-[1.85]">
+        <article className="relative rounded-3xl border border-[#F6F1EA]/10 bg-[#1D1A17] backdrop-blur-xl p-8 md:p-14 shadow-[0_30px_120px_-30px_rgba(0,0,0,0.8)] animate-fade-in">
+          <div className="prose prose-invert prose-lg max-w-none font-light text-[#F6F1EA] leading-[1.85]">
 
-            <p className="italic text-amber-300/70 tracking-[0.3em] uppercase text-xs mb-8 not-prose">
+            <p className="italic text-[#D97742] tracking-[0.3em] uppercase text-xs mb-8 not-prose">
               April 1, 2025
             </p>
 
-            <p className="first-letter:text-6xl first-letter:font-serif first-letter:text-amber-400 first-letter:float-left first-letter:mr-3 first-letter:leading-none first-letter:mt-1">
+            <p className="first-letter:text-6xl first-letter:font-serif first-letter:text-[#D97742] first-letter:float-left first-letter:mr-3 first-letter:leading-none first-letter:mt-1">
               Recovery has a way of catching you off guard, even when you think you've found your footing. On April 1, 2025, I picked up Daniel Amen's Change Your Brain Every Day. It wasn't planned—just a book that landed in my lap and felt like it belonged there, like life giving me a sly nudge. I didn't expect much at first. I've waded through plenty of advice since the accident, some of it gold, some of it noise. But then Amen started talking about brains—battered ones, like those of NFL players he'd studied, scarred by concussions and CTE. That stopped me cold. My skull fractures aren't the same as a linebacker's war wounds, but the language of a scrambled mind? That's a dialect I speak fluently.
             </p>
 
@@ -75,7 +75,7 @@ const Chapter19 = () => {
               What hooked me was his take on neuroplasticity—how our brains can rewire, rebuild, even after the worst hits. It wasn't news to me, not exactly. I've been clinging to that hope since the day my world flipped upside down, when coffee started tasting like rust and regret, and vertigo turned every step into a gamble. But hearing it from a bloke who's mapped thousands of broken brains, who's seen the wreckage of CTE up close, made it real in a new way. He wasn't peddling quick fixes—no kale smoothies or miracle cures—just a quiet insistence that no brain's too far gone.
             </p>
 
-            <blockquote className="my-10 pl-6 border-l-2 border-amber-400/60 italic text-white/90 font-serif text-xl md:text-2xl leading-relaxed not-prose">
+            <blockquote className="my-10 pl-6 border-l-2 border-[#D97742]/50 italic text-[#F6F1EA] font-serif text-xl md:text-2xl leading-relaxed not-prose">
               That's not optimism. That's a lifeline.
             </blockquote>
 

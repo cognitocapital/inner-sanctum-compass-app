@@ -13,7 +13,7 @@ import ChapterEndNav from "@/components/book/ChapterEndNav";
 const Chapter2 = () => {
   useEffect(() => { window.scrollTo(0, 0); }, []);
   return (
-    <div className="min-h-screen bg-[#0a0a0f] text-white relative overflow-hidden">
+    <div className="min-h-screen bg-[#141210] text-[#F6F1EA] relative overflow-hidden">
       <PageAudioPlayer audioSrc={chapter2Audio.url} />
       <ChapterNavArrows currentPath="/chapter-2" />
       <SEOHead title="Chapter 2: Hospital Daze - What a Journey" description="Navigating the early days of hospital recovery after a traumatic brain injury." path="/chapter-2" />
@@ -24,7 +24,7 @@ const Chapter2 = () => {
 
         {/* Home link, top-left */}
         <div className="absolute top-4 left-4 md:top-6 md:left-6 z-20">
-          <Button asChild variant="ghost" className="text-white/80 hover:text-white hover:bg-white/10 backdrop-blur-sm rounded-full">
+          <Button asChild variant="ghost" className="text-[#F6F1EA]/80 hover:text-[#F6F1EA] hover:bg-[#24201C] backdrop-blur-sm rounded-full">
             <Link to="/">
               <ArrowLeft className="mr-2 h-4 w-4" />
               Home
@@ -38,9 +38,9 @@ const Chapter2 = () => {
           height={1080}
           className="absolute inset-0 w-full h-full object-cover scale-105 animate-[fade-in_1.6s_ease-out]"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0f] via-[#0a0a0f]/30 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0a0a0f]/70 via-transparent to-[#0a0a0f]/30" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_30%,rgba(10,10,15,0.55)_100%)]" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#141210] via-[#141210]/30 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#141210]/70 via-transparent to-[#141210]/30" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_30%,rgba(20,18,16,0.55)_100%)]" />
 
         {/* Drifting embers */}
         <div className="absolute inset-0 pointer-events-none overflow-hidden">
@@ -52,17 +52,17 @@ const Chapter2 = () => {
         </div>
 
         <div className="absolute inset-x-0 bottom-0 px-6 pb-16 md:pb-24">
-          <div className="max-w-4xl mx-auto">
+          <div className="max-w-2xl mx-auto">
             <div className="flex items-center gap-3 mb-5 animate-fade-in">
               <div className="h-px w-12 bg-amber-400/60" />
               <p className="text-amber-300/90 text-xs md:text-sm tracking-[0.4em] uppercase font-light">
                 Chapter Two · The First Hours
               </p>
             </div>
-            <h1 className="font-serif text-5xl md:text-7xl lg:text-8xl font-bold text-white drop-shadow-2xl animate-fade-in leading-[1.05]">
+            <h1 className="font-serif text-5xl md:text-7xl lg:text-8xl font-bold text-[#F6F1EA] drop-shadow-2xl animate-fade-in leading-[1.05]">
               Hospital Daze
             </h1>
-            <p className="mt-6 text-lg md:text-2xl text-white/85 italic max-w-2xl animate-fade-in font-serif leading-relaxed">
+            <p className="mt-6 text-lg md:text-2xl text-[#F6F1EA] italic max-w-2xl animate-fade-in font-serif leading-relaxed">
               "What the hell happened?" — A dry rasp, barely audible, even to myself.
             </p>
           </div>
@@ -93,15 +93,15 @@ const Chapter2 = () => {
         <div className="absolute bottom-32 right-1/2 w-0.5 h-6 bg-gradient-to-t from-orange-500/50 to-transparent animate-[float_3s_ease-in-out_infinite_4.5s] opacity-25"></div>
       </div>
       
-      <div className="relative z-10 max-w-4xl mx-auto animate-fade-in px-4 py-12 md:py-20">
+      <div className="relative z-10 max-w-2xl mx-auto animate-fade-in px-4 py-12 md:py-20">
         {/* Glassmorphic editorial card */}
-        <article className="relative rounded-3xl border border-white/10 bg-white/[0.03] backdrop-blur-xl shadow-[0_0_60px_rgba(245,158,11,0.08)] p-8 md:p-14 overflow-hidden">
+        <article className="relative rounded-3xl border border-[#F6F1EA]/10 bg-[#1D1A17] backdrop-blur-xl shadow-[0_0_60px_rgba(245,158,11,0.08)] p-8 md:p-14 overflow-hidden">
           <div className="absolute -top-32 -left-32 w-96 h-96 rounded-full bg-amber-500/10 blur-3xl pointer-events-none" />
           <div className="absolute -bottom-32 -right-32 w-96 h-96 rounded-full bg-orange-600/10 blur-3xl pointer-events-none" />
 
           <div className="relative">
-            <p className="text-amber-300/70 text-xs tracking-[0.4em] uppercase mb-4 text-center">Chapter Two</p>
-            <h2 className="text-3xl md:text-5xl font-serif font-bold text-center text-white mb-3">
+            <p className="text-[#D97742] text-xs tracking-[0.4em] uppercase mb-4 text-center">Chapter Two</p>
+            <h2 className="text-3xl md:text-5xl font-serif font-bold text-center text-[#F6F1EA] mb-3">
               Hospital Daze
             </h2>
             <div className="flex items-center justify-center gap-3 mb-12">
@@ -110,8 +110,8 @@ const Chapter2 = () => {
               <div className="h-px w-8 bg-amber-400/40" />
             </div>
 
-            <div className="prose prose-invert prose-lg max-w-none prose-p:text-white/80 prose-p:leading-[1.85] prose-p:font-light">
-              <p className="first-letter:text-6xl first-letter:font-serif first-letter:font-bold first-letter:text-amber-400 first-letter:float-left first-letter:mr-3 first-letter:leading-[0.9] first-letter:mt-1">
+            <div className="prose prose-invert prose-lg max-w-none prose-p:text-[#F6F1EA]/80 prose-p:leading-[1.85] prose-p:font-light">
+              <p className="first-letter:text-6xl first-letter:font-serif first-letter:font-bold first-letter:text-[#D97742] first-letter:float-left first-letter:mr-3 first-letter:leading-[0.9] first-letter:mt-1">
               My world swam back into focus, not with a gentle sunrise, but with the harsh, insistent beeping of a monitor. My head throbbed, a relentless drum solo that echoed the frantic rhythm of my heart. I was in a bed, in a room that smelled of antiseptic and something else… fear? My own, I realized. Panic clawed its way up my throat. "What the hell happened?" The words were a dry rasp in my throat, barely audible even to myself.
             </p>
 
@@ -123,8 +123,8 @@ const Chapter2 = () => {
               "Post-traumatic amnesia," the doctor called it. A clinical term for a common symptom of traumatic brain injury. It did little to explain the gaping hole in my memory. I had no recollection of the accident, no memory of how I'd ended up here. It was like my brain had hit a reset button, wiping out a crucial chunk of time. They almost sent me home that day. Can you believe it? No tests, no scans, just a pat on the head and a "You'll be right, mate." If it weren't for one doctor, and for Sarah's unwavering insistence, I might have walked out of there with three major skull fractures and multiple minor ones, none the wiser.
             </p>
 
-            <blockquote className="not-prose my-10 border-l-2 border-amber-400/60 pl-6 py-2">
-              <p className="text-xl md:text-2xl font-serif italic text-amber-100/90 leading-relaxed">
+            <blockquote className="not-prose my-10 border-l-2 border-[#D97742]/50 pl-6 py-2">
+              <p className="text-xl md:text-2xl font-serif italic text-[#F6F1EA] leading-relaxed">
                 "Sarah, my rock, she wouldn't back down. She questioned, she pushed, she demanded answers when I was in no condition to string a coherent sentence together."
               </p>
             </blockquote>
@@ -141,7 +141,7 @@ const Chapter2 = () => {
               Those scans, the ones that almost didn't happen, revealed the truth: three major skull fractures, a spiderweb of smaller ones. It was later confirmed that I had suffered a traumatic brain injury (TBI). I was later told by my ENT specialist just how lucky I was. He explained how one of the fractures was dangerously close to a nerve that controlled facial movement. A hair's breadth either way, and my face might have been paralysed. He also confirmed that I was lucky to have retained my hearing, considering the damage to my inner ear. It was a sobering thought.
             </p>
 
-            <p className="text-amber-100/90 italic">
+            <p className="text-[#F6F1EA] italic">
               Looking back, those hazy hospital days feel like a lifetime ago. The fear, the uncertainty, the pain—it's all a blur now. But I'll never forget the one doctor who saw beyond the obvious and the unwavering strength of my wife, who fought for me when I couldn't fight for myself. They are two of the reasons I'm still here today, able to tell this story.
             </p>
             </div>

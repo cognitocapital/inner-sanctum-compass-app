@@ -44,7 +44,7 @@ const initialCards: FlashCard[] = [
   },
   {
     id: '3',
-    question: 'According to INCOG 2.0, what is the recommended approach for memory rehabilitation?',
+    question: 'According to rehab practice, what is the recommended approach for memory rehabilitation?',
     answer: 'Combine internal strategies (mnemonics, visualization) with external aids (calendars, reminders) for optimal compensation.',
     chapter: 'INCOG Guidelines',
     difficulty: 'hard',
@@ -183,7 +183,7 @@ const SpacedRepetition = ({ onComplete }: SpacedRepetitionProps) => {
         <Card className="bg-gradient-to-br from-orange-500/20 to-purple-500/10 border-orange-500/30">
           <CardContent className="pt-8 text-center">
             <Trophy className="w-16 h-16 text-orange-500 mx-auto mb-4" />
-            <h2 className="text-2xl font-bold text-white mb-2">Session Complete!</h2>
+            <h2 className="text-2xl font-bold text-[#F6F1EA] mb-2">Session Complete!</h2>
             <p className="text-muted-foreground mb-6">Great work on your memory training</p>
             
             <div className="grid grid-cols-3 gap-4 mb-6">
@@ -261,7 +261,7 @@ const SpacedRepetition = ({ onComplete }: SpacedRepetitionProps) => {
 
       {/* Current Card */}
       {currentCard && (
-        <Card className="bg-gradient-to-br from-gray-800 to-gray-900 border-orange-500/30 min-h-[300px]">
+        <Card className="bg-gradient-to-br from-gray-800 to-[#141210] border-orange-500/30 min-h-[300px]">
           <CardHeader>
             <div className="flex justify-between items-start">
               <div className="flex gap-2">
@@ -276,7 +276,7 @@ const SpacedRepetition = ({ onComplete }: SpacedRepetitionProps) => {
           <CardContent className="space-y-4">
             <div className="text-center py-4">
               <Sparkles className="w-6 h-6 text-orange-500 mx-auto mb-3" />
-              <p className="text-lg font-medium text-white">{currentCard.question}</p>
+              <p className="text-lg font-medium text-[#F6F1EA]">{currentCard.question}</p>
             </div>
 
             {showAnswer ? (

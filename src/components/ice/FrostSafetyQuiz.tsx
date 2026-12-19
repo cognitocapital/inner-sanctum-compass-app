@@ -104,14 +104,14 @@ export const FrostSafetyQuiz = ({ onComplete, onCancel }: SafetyQuizProps) => {
       exit={{ opacity: 0, scale: 0.95 }}
       className="w-full max-w-md mx-auto"
     >
-      <Card className="backdrop-blur-md bg-slate-900/95 border-cyan-500/30 shadow-2xl shadow-cyan-500/10">
+      <Card className="bg-[#1D1A17] border-[#F6F1EA]/10">
         <CardHeader className="pb-4">
           <div className="flex items-center justify-between">
-            <CardTitle className="text-xl text-cyan-100 flex items-center gap-2">
-              <ShieldCheck className="w-5 h-5 text-cyan-400" />
+            <CardTitle className="text-xl text-[#F6F1EA] flex items-center gap-2">
+              <ShieldCheck className="w-5 h-5 text-[#7FA88C]" />
               Safety Check
             </CardTitle>
-            <button onClick={onCancel} className="text-cyan-400 hover:text-white">
+            <button onClick={onCancel} className="text-[#B8AFA6] hover:text-[#F6F1EA]">
               <X className="w-5 h-5" />
             </button>
           </div>
@@ -123,13 +123,13 @@ export const FrostSafetyQuiz = ({ onComplete, onCancel }: SafetyQuizProps) => {
                 key={i}
                 className={cn(
                   "flex-1 h-1.5 rounded-full transition-all",
-                  i === currentStep ? "bg-cyan-400" :
-                  i < currentStep ? "bg-cyan-600" : "bg-slate-700"
+                  i === currentStep ? "bg-[#D97742]" :
+                  i < currentStep ? "bg-[#7FA88C]" : "bg-[#24201C]"
                 )}
               />
             ))}
           </div>
-          <p className="text-xs text-cyan-300 mt-2">
+          <p className="text-xs text-[#877E75] mt-2">
             Step {currentStep + 1} of {SAFETY_QUESTIONS.length}
           </p>
         </CardHeader>
@@ -157,11 +157,11 @@ export const FrostSafetyQuiz = ({ onComplete, onCancel }: SafetyQuizProps) => {
                   {currentQuestion.icon}
                 </div>
                 
-                <h3 className="text-lg font-semibold text-white">
+                <h3 className="text-lg font-semibold text-[#F6F1EA]">
                   {currentQuestion.question}
                 </h3>
                 
-                <p className="text-sm text-cyan-300">
+                <p className="text-sm text-[#B8AFA6]">
                   {currentQuestion.description}
                 </p>
 
@@ -230,17 +230,17 @@ export const FrostSafetyQuiz = ({ onComplete, onCancel }: SafetyQuizProps) => {
           </AnimatePresence>
 
           {/* Navigation */}
-          <div className="flex justify-between pt-4 border-t border-cyan-500/20">
+          <div className="flex justify-between pt-4 border-t border-[#F6F1EA]/10">
             <Button
               variant="ghost"
               onClick={currentStep > 0 ? goBack : onCancel}
-              className="text-cyan-300 hover:text-white"
+              className="text-[#B8AFA6] hover:text-[#F6F1EA]"
             >
               <ArrowLeft className="w-4 h-4 mr-2" />
               {currentStep > 0 ? 'Back' : 'Cancel'}
             </Button>
-            <span className="text-xs text-cyan-400 self-center">
-              2025 TBI Safety Protocol
+            <span className="text-xs text-[#877E75] self-center">
+              Stop if anything feels wrong
             </span>
           </div>
         </CardContent>

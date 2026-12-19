@@ -92,7 +92,7 @@ const GMTDashboard = ({ onComplete }: GMTDashboardProps) => {
         <Card className="bg-gradient-to-br from-green-500/20 to-emerald-500/10 border-green-500/30">
           <CardContent className="pt-8 text-center">
             <Trophy className="w-16 h-16 text-green-500 mx-auto mb-4" />
-            <h2 className="text-2xl font-bold text-white mb-2">GMT Session Complete!</h2>
+            <h2 className="text-2xl font-bold text-[#F6F1EA] mb-2">GMT Session Complete!</h2>
             <p className="text-muted-foreground mb-4">
               You completed {completedSteps}/{totalSteps} steps through the Plan-Do-Check-Review cycle.
             </p>
@@ -135,7 +135,7 @@ const GMTDashboard = ({ onComplete }: GMTDashboardProps) => {
                   <div
                     className={`flex flex-col items-center p-3 rounded-lg transition-all ${
                       isActive
-                        ? 'bg-orange-500 text-white shadow-lg shadow-orange-500/30'
+                        ? 'bg-orange-500 text-[#F6F1EA] shadow-lg shadow-orange-500/30'
                         : 'bg-muted/50 text-muted-foreground'
                     }`}
                   >

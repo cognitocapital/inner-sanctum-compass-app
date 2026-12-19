@@ -233,7 +233,7 @@ export const DIRECTORY_RESOURCES: DirectoryResource[] = [
     isVerified: true,
   },
   {
-    name: "Wim Hof Method",
+    name: "gentle cool practice",
     category: "toolkit",
     description: "Cold exposure and breathing techniques used in recovery. Scientific evidence for nervous system benefits.",
     url: "https://www.wimhofmethod.com",

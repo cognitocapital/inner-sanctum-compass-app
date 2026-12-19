@@ -45,21 +45,21 @@ export const QuestNode = ({ quest, status, index, onSelect }: QuestNodeProps) =>
           isCompleted
             ? 'bg-orange-500/15 border-orange-500/30 hover:bg-orange-500/20'
             : isAvailable
-            ? 'bg-white/5 border-white/10 hover:bg-white/10 hover:border-orange-500/30 cursor-pointer'
+            ? 'bg-[#1D1A17] border-[#F6F1EA]/10 hover:bg-[#24201C] hover:border-orange-500/30 cursor-pointer'
             : 'bg-white/[0.02] border-white/5 opacity-50 cursor-not-allowed'
         }`}
       >
         <div className="flex items-center gap-2 mb-1">
-          <span className="text-xs px-2 py-0.5 rounded-full bg-white/10 text-white/60 capitalize">
+          <span className="text-xs px-2 py-0.5 rounded-full bg-[#24201C] text-[#B8AFA6] capitalize">
             {quest.type}
           </span>
           <span className="text-xs text-orange-400/80">{quest.xpReward} XP</span>
-          <span className="text-xs text-white/40">~{quest.estimatedMinutes}min</span>
+          <span className="text-xs text-[#877E75]">~{quest.estimatedMinutes}min</span>
         </div>
-        <h4 className={`text-sm font-medium ${isCompleted ? 'text-orange-300' : isAvailable ? 'text-white' : 'text-white/40'}`}>
+        <h4 className={`text-sm font-medium ${isCompleted ? 'text-orange-300' : isAvailable ? 'text-[#F6F1EA]' : 'text-[#877E75]'}`}>
           {quest.title}
         </h4>
-        <p className="text-xs text-white/50 mt-0.5 line-clamp-2">{quest.description}</p>
+        <p className="text-xs text-[#877E75] mt-0.5 line-clamp-2">{quest.description}</p>
       </button>
 
       {/* Node circle on the path line */}
@@ -69,8 +69,8 @@ export const QuestNode = ({ quest, status, index, onSelect }: QuestNodeProps) =>
             isCompleted
               ? 'bg-orange-500 border-orange-400 shadow-lg shadow-orange-500/30'
               : isAvailable
-              ? 'bg-white/10 border-orange-500/50'
-              : 'bg-white/5 border-white/10'
+              ? 'bg-[#24201C] border-orange-500/50'
+              : 'bg-[#1D1A17] border-[#F6F1EA]/10'
           }`}
           animate={isAvailable && !isCompleted ? {
             boxShadow: ['0 0 0px hsl(35, 90%, 55%)', '0 0 12px hsl(35, 90%, 55%)', '0 0 0px hsl(35, 90%, 55%)'],
@@ -78,9 +78,9 @@ export const QuestNode = ({ quest, status, index, onSelect }: QuestNodeProps) =>
           transition={{ duration: 2, repeat: Infinity }}
         >
           {isCompleted ? (
-            <Check className="w-5 h-5 text-white" />
+            <Check className="w-5 h-5 text-[#F6F1EA]" />
           ) : isLocked ? (
-            <Lock className="w-4 h-4 text-white/30" />
+            <Lock className="w-4 h-4 text-[#F6F1EA]/30" />
           ) : (
             <Icon className="w-4 h-4 text-orange-400" />
           )}

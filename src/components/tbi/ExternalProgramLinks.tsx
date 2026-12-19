@@ -203,7 +203,7 @@ const ExternalProgramLinks = ({ activeDomain, className }: ExternalProgramLinksP
         {/* Research note */}
         <div className="p-2 rounded-lg bg-blue-500/10 border border-blue-500/20 mt-4">
           <p className="text-xs text-blue-300">
-            <strong>Research Citations:</strong> PMID 36594858 (INCOG 2.0), 
+            <strong>Research Citations:</strong> PMID 36594858 (rehab practice), 
             Canadian TBI Guidelines 2025, NINDS Biomarker Classification
           </p>
         </div>

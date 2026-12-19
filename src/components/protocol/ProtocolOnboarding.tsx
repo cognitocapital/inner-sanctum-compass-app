@@ -49,7 +49,7 @@ export const ProtocolOnboarding = ({ onComplete }: ProtocolOnboardingProps) => {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="fixed inset-0 z-50 bg-gray-950/95 backdrop-blur-xl flex items-center justify-center p-6"
+      className="fixed inset-0 z-50 bg-[#141210]/95 backdrop-blur-xl flex items-center justify-center p-6"
     >
       <div className="max-w-sm w-full text-center">
         <AnimatePresence mode="wait">
@@ -66,13 +66,13 @@ export const ProtocolOnboarding = ({ onComplete }: ProtocolOnboardingProps) => {
               transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
               className="inline-block"
             >
-              <div className="w-20 h-20 rounded-full bg-white/5 border border-white/10 flex items-center justify-center mx-auto">
+              <div className="w-20 h-20 rounded-full bg-[#1D1A17] border border-[#F6F1EA]/10 flex items-center justify-center mx-auto">
                 {current.icon}
               </div>
             </motion.div>
 
-            <h2 className="text-2xl font-serif text-white">{current.title}</h2>
-            <p className="text-sm text-white/50 leading-relaxed max-w-xs mx-auto">
+            <h2 className="text-2xl font-serif text-[#F6F1EA]">{current.title}</h2>
+            <p className="text-sm text-[#877E75] leading-relaxed max-w-xs mx-auto">
               {current.description}
             </p>
           </motion.div>
@@ -88,7 +88,7 @@ export const ProtocolOnboarding = ({ onComplete }: ProtocolOnboardingProps) => {
         <div className="space-y-3">
           <Button
             onClick={handleNext}
-            className="w-full rounded-full bg-gradient-to-r from-orange-500 to-amber-500 text-white min-h-[56px] text-base font-medium"
+            className="w-full rounded-full bg-gradient-to-r from-orange-500 to-amber-500 text-[#F6F1EA] min-h-[56px] text-base font-medium"
           >
             {step === TOUR_STEPS.length - 1 ? "Begin Protocol 🔥" : "Next"}
           </Button>
@@ -99,7 +99,7 @@ export const ProtocolOnboarding = ({ onComplete }: ProtocolOnboardingProps) => {
                 onComplete();
               }}
               variant="ghost"
-              className="text-white/30 hover:text-white/50 text-xs"
+              className="text-[#F6F1EA]/30 hover:text-[#877E75] text-xs"
             >
               Skip intro
             </Button>

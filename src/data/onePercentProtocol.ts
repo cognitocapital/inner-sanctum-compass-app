@@ -99,7 +99,7 @@ export const ONE_PERCENT_WEEKS: OnePercentWeekData[] = [
     audioPath: "/audio/chapter2.mp3",
     practice: {
       breathing: {
-        name: "Wim Hof Introduction",
+        name: "Gentle cool introduction",
         inhale: 2,
         hold: 0,
         exhale: 2,
@@ -122,7 +122,7 @@ export const ONE_PERCENT_WEEKS: OnePercentWeekData[] = [
       }
     },
     reflection: "How does my breath affect my mental state? What patterns emerge under stress?",
-    scienceNote: "Wim Hof breathing alkalizes the blood and voluntarily activates the sympathetic nervous system.",
+    scienceNote: "Keep the breath slow and comfortable.",
     performancePrompt: "The breath is the remote control for your nervous system."
   },
   {
@@ -275,7 +275,7 @@ export const ONE_PERCENT_WEEKS: OnePercentWeekData[] = [
     audioPath: "/audio/chapter7.mp3",
     practice: {
       breathing: {
-        name: "Aggressive Wim Hof",
+        name: "Skip extreme breathing",
         inhale: 2,
         hold: 0,
         exhale: 2,
@@ -387,7 +387,7 @@ export const ONE_PERCENT_WEEKS: OnePercentWeekData[] = [
         pause: 0,
         duration: 10,
         rounds: 3,
-        performanceNote: "Wim Hof breathing immediately before ice bath. Maximum oxygenation."
+        performanceNote: "Keep breathing easy. Never force the breath."
       },
       challenge: {
         type: 'cold',
@@ -459,7 +459,7 @@ export const ONE_PERCENT_WEEKS: OnePercentWeekData[] = [
       challenge: {
         type: 'flow',
         name: "Integration Day",
-        description: "Morning: Wim Hof + 5 min ice bath. Midday: 90 min deep work. Evening: Reflect.",
+        description: "Morning: Gentle cool splash. Midday: 90 min deep work. Evening: Reflect.",
         duration: "Full day",
         intensity: 'elite',
         performanceMetric: "Total flow time"

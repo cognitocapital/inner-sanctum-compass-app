@@ -107,7 +107,7 @@ const Today = () => {
         path="/today"
       />
 
-      <div className="max-w-2xl mx-auto px-5 pt-8 pb-32 space-y-8">
+      <div className="max-w-3xl mx-auto px-6 lg:px-10 py-8 lg:py-10 space-y-8">
         <section
           aria-label="Where you are"
           className="select-none"

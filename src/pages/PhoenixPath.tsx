@@ -96,7 +96,7 @@ const PhoenixPath = () => {
   ).length;
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-gray-950 via-gray-900 to-gray-950 text-white relative overflow-x-hidden">
+    <div className="min-h-screen bg-[#141210] text-[#F6F1EA] relative overflow-x-hidden">
       <SEOHead
         title="Phoenix Journey Dashboard — TBI Recovery Path"
         description="Your personal Phoenix Journey: track quests, daily check-ins, and recovery milestones across the four-phase TBI rehabilitation path."
@@ -114,7 +114,7 @@ const PhoenixPath = () => {
           style={{ transform: "scale(1.05)" }}
         />
         {/* Atmospheric overlays */}
-        <div className="absolute inset-0 bg-gradient-to-b from-gray-950/40 via-gray-950/55 to-gray-950" />
+        <div className="absolute inset-0 bg-gradient-to-b from-gray-950/40 via-gray-950/55 to-[#141210]" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_transparent_0%,_rgba(0,0,0,0.55)_70%,_rgba(0,0,0,0.95)_100%)]" />
 
         {/* Drifting embers */}
@@ -147,22 +147,22 @@ const PhoenixPath = () => {
         <div className="relative z-20 flex items-center justify-between px-5 pt-5">
           <Link
             to="/"
-            className="w-10 h-10 rounded-full bg-white/[0.08] backdrop-blur-md border border-white/15 flex items-center justify-center text-white/80 hover:bg-white/[0.14] transition"
+            className="w-10 h-10 rounded-full bg-white/[0.08] backdrop-blur-md border border-[#F6F1EA]/12 flex items-center justify-center text-[#F6F1EA]/80 hover:bg-white/[0.14] transition"
             aria-label="Home"
           >
             <Home className="w-4 h-4" />
           </Link>
 
-          <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.06] backdrop-blur-md border border-white/10">
+          <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.06] backdrop-blur-md border border-[#F6F1EA]/10">
             <Flame className="w-3.5 h-3.5 text-orange-300" style={{ filter: "drop-shadow(0 0 6px rgba(251,146,60,0.8))" }} />
-            <span className="text-xs font-medium text-orange-200 tracking-wider">{totalXp} XP</span>
+            <span className="text-xs font-medium text-[#D97742] tracking-wider">Your path</span>
           </div>
 
           {user && !isGuest ? (
             <Link
               to="/settings"
               aria-label="Settings"
-              className="w-10 h-10 rounded-full bg-white/[0.08] backdrop-blur-md border border-white/15 flex items-center justify-center text-white/70 hover:text-white hover:bg-white/[0.14] transition"
+              className="w-10 h-10 rounded-full bg-white/[0.08] backdrop-blur-md border border-[#F6F1EA]/12 flex items-center justify-center text-[#B8AFA6] hover:text-[#F6F1EA] hover:bg-white/[0.14] transition"
             >
               <SettingsIcon className="w-4 h-4" />
             </Link>
@@ -193,7 +193,7 @@ const PhoenixPath = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5, duration: 1.2 }}
-            className="font-serif font-bold text-white text-4xl md:text-6xl leading-[1.05] tracking-tight"
+            className="font-serif font-bold text-[#F6F1EA] text-4xl md:text-6xl leading-[1.05] tracking-tight"
             style={{ textShadow: "0 4px 30px rgba(0,0,0,0.6)" }}
           >
             Phoenix Journey
@@ -210,7 +210,7 @@ const PhoenixPath = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 1.1, duration: 1.2 }}
-            className="font-serif italic text-white/70 text-base md:text-lg max-w-md mx-auto leading-relaxed"
+            className="font-serif italic text-[#B8AFA6] text-base md:text-lg max-w-md mx-auto leading-relaxed"
           >
             {currentPhaseData?.subtitle ?? "Your path to rising"}
           </motion.p>
@@ -232,7 +232,7 @@ const PhoenixPath = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.6, duration: 0.8 }}
-          className="relative rounded-3xl border border-white/10 bg-gradient-to-br from-gray-900/80 via-gray-900/60 to-gray-950/80 backdrop-blur-xl shadow-[0_30px_80px_-30px_rgba(249,115,22,0.35)] p-6 sm:p-8 mb-10"
+          className="relative rounded-3xl border border-[#F6F1EA]/10 bg-gradient-to-br from-[#1D1A17] via-[#1D1A17] to-[#141210]/80 backdrop-blur-xl shadow-[0_30px_80px_-30px_rgba(249,115,22,0.35)] p-6 sm:p-8 mb-10"
         >
           <div className="absolute -top-16 -right-16 w-48 h-48 bg-orange-500/10 rounded-full blur-3xl pointer-events-none" />
           <div className="absolute -bottom-16 -left-16 w-48 h-48 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
@@ -246,7 +246,7 @@ const PhoenixPath = () => {
                 phaseName={currentPhaseData?.name || ""}
               />
             </div>
-            <p className="font-serif italic text-xs text-white/40 mt-4">
+            <p className="font-serif italic text-xs text-[#877E75] mt-4">
               {completedInCurrentPhase} of {currentPhaseQuests.length} quests illuminated
             </p>
           </div>
@@ -273,13 +273,13 @@ const PhoenixPath = () => {
                   <span className="text-[10px] uppercase tracking-[0.35em] text-orange-300/80 font-medium">
                     {nextQuest.type} · quest
                   </span>
-                  <h3 className="text-xl font-serif text-white mt-2 group-hover:text-orange-100 transition-colors leading-snug">
+                  <h3 className="text-xl font-serif text-[#F6F1EA] mt-2 group-hover:text-orange-100 transition-colors leading-snug">
                     {nextQuest.title}
                   </h3>
-                  <p className="text-sm font-serif italic text-white/55 mt-2 line-clamp-2 leading-relaxed">{nextQuest.description}</p>
-                  <div className="flex items-center gap-4 mt-4 text-xs text-white/40">
+                  <p className="text-sm font-serif italic text-[#F6F1EA]/55 mt-2 line-clamp-2 leading-relaxed">{nextQuest.description}</p>
+                  <div className="flex items-center gap-4 mt-4 text-xs text-[#877E75]">
                     <span className="flex items-center gap-1.5 text-orange-300/80">
-                      <Zap className="w-3 h-3" />{nextQuest.xpReward} XP
+                      <Zap className="w-3 h-3" />Next step
                     </span>
                     <span className="w-1 h-1 rounded-full bg-white/20" />
                     <span className="tracking-wider">{nextQuest.estimatedMinutes} MIN</span>
@@ -321,9 +321,9 @@ const PhoenixPath = () => {
                     isNext
                       ? 'border-orange-500/30 bg-orange-500/10'
                       : isCompleted
-                      ? 'border-white/[0.06] bg-white/[0.03]'
+                      ? 'border-white/[0.06] bg-[#1D1A17]'
                       : isAvailable
-                      ? 'border-white/[0.06] bg-white/[0.02] hover:bg-white/[0.05] hover:border-white/10'
+                      ? 'border-white/[0.06] bg-white/[0.02] hover:bg-white/[0.05] hover:border-[#F6F1EA]/10'
                       : 'border-transparent bg-white/[0.01] opacity-30 cursor-not-allowed'
                   }`}
                 >
@@ -333,14 +333,14 @@ const PhoenixPath = () => {
                         <span className="text-[8px] text-orange-300">✓</span>
                       </div>
                     )}
-                    <span className="text-[10px] text-white/30 uppercase tracking-wider capitalize">{quest.type}</span>
+                    <span className="text-[10px] text-[#F6F1EA]/30 uppercase tracking-wider capitalize">{quest.type}</span>
                   </div>
                   <h4 className={`text-xs font-medium leading-tight line-clamp-2 ${
-                    isCompleted ? 'text-white/40' : isAvailable ? 'text-white/80' : 'text-white/20'
+                    isCompleted ? 'text-[#877E75]' : isAvailable ? 'text-[#F6F1EA]/80' : 'text-[#F6F1EA]/20'
                   }`}>
                     {quest.title}
                   </h4>
-                  <span className="text-[10px] text-orange-400/50 mt-1 block">{quest.xpReward} XP</span>
+                  <span className="text-[10px] text-[#877E75] mt-1 block">{quest.estimatedMinutes} min</span>
                 </button>
               );
             })}
@@ -367,11 +367,11 @@ const PhoenixPath = () => {
                   className="w-full text-left px-4 py-3 flex items-center justify-between"
                 >
                   <div>
-                    <h3 className="text-sm font-medium text-white/70">{phase.name}</h3>
-                    <p className="text-[10px] text-white/30">{phase.subtitle} · {completedInPhase}/{phaseQuests.length}</p>
+                    <h3 className="text-sm font-medium text-[#B8AFA6]">{phase.name}</h3>
+                    <p className="text-[10px] text-[#F6F1EA]/30">{phase.subtitle} · {completedInPhase}/{phaseQuests.length}</p>
                   </div>
                   {isUnlocked && (
-                    <ChevronDown className={`w-4 h-4 text-white/20 transition-transform ${isExpanded ? 'rotate-180' : ''}`} />
+                    <ChevronDown className={`w-4 h-4 text-[#F6F1EA]/20 transition-transform ${isExpanded ? 'rotate-180' : ''}`} />
                   )}
                 </button>
 
@@ -396,15 +396,15 @@ const PhoenixPath = () => {
                               disabled={status === 'locked'}
                               className={`text-left rounded-lg p-2.5 transition-all border ${
                                 isCompleted
-                                  ? 'border-white/[0.06] bg-white/[0.03]'
+                                  ? 'border-white/[0.06] bg-[#1D1A17]'
                                   : isAvailable
                                   ? 'border-white/[0.06] bg-white/[0.02] hover:bg-white/[0.05]'
                                   : 'border-transparent opacity-30'
                               }`}
                             >
-                              <span className="text-[10px] text-white/30 capitalize">{quest.type}</span>
+                              <span className="text-[10px] text-[#F6F1EA]/30 capitalize">{quest.type}</span>
                               <h4 className={`text-xs leading-tight line-clamp-2 mt-0.5 ${
-                                isCompleted ? 'text-white/40' : isAvailable ? 'text-white/70' : 'text-white/20'
+                                isCompleted ? 'text-[#877E75]' : isAvailable ? 'text-[#B8AFA6]' : 'text-[#F6F1EA]/20'
                               }`}>
                                 {quest.title}
                               </h4>
@@ -426,7 +426,7 @@ const PhoenixPath = () => {
             asChild
             variant="ghost"
             size="sm"
-            className="flex-1 text-white/30 hover:text-white/60 text-xs"
+            className="flex-1 text-[#F6F1EA]/30 hover:text-[#B8AFA6] text-xs"
           >
             <Link to="/my-chapters">
               <BookHeart className="w-3.5 h-3.5 mr-1.5" />
@@ -437,7 +437,7 @@ const PhoenixPath = () => {
             asChild
             variant="ghost"
             size="sm"
-            className="flex-1 text-white/30 hover:text-white/60 text-xs"
+            className="flex-1 text-[#F6F1EA]/30 hover:text-[#B8AFA6] text-xs"
           >
             <Link to="/directory">
               <ExternalLink className="w-3.5 h-3.5 mr-1.5" />
@@ -478,11 +478,11 @@ const PhoenixPath = () => {
 
           <span className="relative flex items-center justify-center w-8 h-8 rounded-full bg-white/15 backdrop-blur-sm">
             <Flame
-              className="w-4 h-4 text-white"
+              className="w-4 h-4 text-[#F6F1EA]"
               style={{ filter: 'drop-shadow(0 0 4px rgba(255,255,255,0.5))' }}
             />
           </span>
-          <span className="relative text-sm font-medium text-white tracking-wide pr-1">
+          <span className="relative text-sm font-medium text-[#F6F1EA] tracking-wide pr-1">
             Daily Protocol
           </span>
         </Link>
@@ -510,11 +510,11 @@ const PhoenixPath = () => {
 
           <span className="relative flex items-center justify-center w-8 h-8 rounded-full bg-white/15 backdrop-blur-sm">
             <MessageCircle
-              className="w-4 h-4 text-white"
+              className="w-4 h-4 text-[#F6F1EA]"
               style={{ filter: 'drop-shadow(0 0 4px rgba(255,255,255,0.5))' }}
             />
           </span>
-          <span className="relative text-sm font-medium text-white tracking-wide pr-1">
+          <span className="relative text-sm font-medium text-[#F6F1EA] tracking-wide pr-1">
             Talk to Phoenix
           </span>
         </Link>

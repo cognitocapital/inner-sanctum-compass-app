@@ -52,7 +52,7 @@ export const CrisisSupport = ({ variant = "card", className }: CrisisSupportProp
             <a
               key={c.tel}
               href={`tel:${c.tel}`}
-              className="text-white/70 hover:text-amber-200 underline-offset-2 hover:underline transition-colors"
+              className="text-[#B8AFA6] hover:text-amber-200 underline-offset-2 hover:underline transition-colors"
               aria-label={`Call ${c.name} on ${c.number}`}
             >
               {c.name} {c.number}
@@ -80,7 +80,7 @@ export const CrisisSupport = ({ variant = "card", className }: CrisisSupportProp
           <h3 className="text-[15px] font-serif text-amber-100 leading-snug">
             Need support now?
           </h3>
-          <p className="text-[12.5px] text-white/55 leading-relaxed mt-0.5">
+          <p className="text-[12.5px] text-[#F6F1EA]/55 leading-relaxed mt-0.5">
             You're not alone. Free, confidential help is one tap away — anytime, day or night.
           </p>
 
@@ -94,10 +94,10 @@ export const CrisisSupport = ({ variant = "card", className }: CrisisSupportProp
                 >
                   <Phone className="w-4 h-4 text-amber-300/80 shrink-0 group-hover:text-amber-200" aria-hidden="true" />
                   <span className="flex-1 min-w-0">
-                    <span className="block text-[13.5px] text-white/85 font-medium truncate">
+                    <span className="block text-[13.5px] text-[#F6F1EA] font-medium truncate">
                       {c.name}
                     </span>
-                    <span className="block text-[11.5px] text-white/45">{c.detail}</span>
+                    <span className="block text-[11.5px] text-[#877E75]">{c.detail}</span>
                   </span>
                   <span className="text-[13px] tabular-nums text-amber-200/90 font-medium">
                     {c.number}
@@ -107,7 +107,7 @@ export const CrisisSupport = ({ variant = "card", className }: CrisisSupportProp
             ))}
           </ul>
 
-          <p className="mt-3 text-[11px] text-white/35 leading-relaxed">
+          <p className="mt-3 text-[11px] text-[#F6F1EA]/35 leading-relaxed">
             Phoenix is a companion, not a clinician. If you or someone with you is in immediate danger, please call 000.
           </p>
         </div>

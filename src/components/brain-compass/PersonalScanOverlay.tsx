@@ -362,7 +362,7 @@ export const PersonalScanOverlay = ({ onRegionFocus, disabled }: PersonalScanOve
                 tabIndex={0}
                 onClick={(e) => { e.stopPropagation(); removeScan(s.id); }}
                 onKeyDown={(e) => { if (e.key === "Enter") { e.stopPropagation(); removeScan(s.id); } }}
-                className="absolute top-0.5 right-0.5 h-5 w-5 rounded-full bg-slate-950/80 hover:bg-rose-500/80 text-white flex items-center justify-center cursor-pointer"
+                className="absolute top-0.5 right-0.5 h-5 w-5 rounded-full bg-[#1D1A17]/80 hover:bg-rose-500/80 text-[#F6F1EA] flex items-center justify-center cursor-pointer"
                 aria-label="Remove scan"
               >
                 <X className="h-3 w-3" />
@@ -561,7 +561,7 @@ export const PersonalScanOverlay = ({ onRegionFocus, disabled }: PersonalScanOve
 
       {/* AI Suggestions Modal */}
       <Dialog open={!!aiResult} onOpenChange={(open) => !open && setAiResult(null)}>
-        <DialogContent className="max-w-lg max-h-[85vh] overflow-y-auto bg-gradient-to-b from-[#0b0a14] via-[#15101f] to-[#1a1208] border-amber-500/25">
+        <DialogContent className="max-w-lg max-h-[85vh] overflow-y-auto bg-[#141210] border-amber-500/25">
           <DialogHeader>
             <DialogTitle className="text-amber-50 flex items-center gap-2 font-serif">
               <Sparkles className="h-4 w-4" /> Holistic AI synthesis

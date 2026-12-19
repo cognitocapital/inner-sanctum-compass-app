@@ -154,12 +154,12 @@ export function IceBathPanel({
   }
 
   return (
-    <div className="rounded-2xl border border-cyan-300/30 bg-slate-950 p-4 space-y-4 text-white">
+    <div className="rounded-2xl border border-[#F6F1EA]/10 bg-[#1D1A17] p-4 space-y-4 text-[#F6F1EA]">
       <div className="flex items-center justify-between gap-2">
-        <h3 className="text-lg font-serif text-white">Ice Bath</h3>
+        <h3 className="text-lg font-serif text-[#F6F1EA]">Ice Bath</h3>
         <button
           onClick={onClose}
-          className="min-h-[44px] min-w-[72px] rounded-xl border border-white/20 bg-white/[0.08] px-3 text-sm text-white"
+          className="min-h-[44px] min-w-[72px] rounded-xl border border-white/20 bg-white/[0.08] px-3 text-sm text-[#F6F1EA]"
         >
           Close
         </button>
@@ -167,16 +167,16 @@ export function IceBathPanel({
 
       {step === "locked" && (
         <div className="space-y-3">
-          <p className="text-base leading-relaxed text-white">
+          <p className="text-base leading-relaxed text-[#F6F1EA]">
             Cold exposure stays locked until the safety check is done. This is here to keep you safe.
           </p>
           <p className="text-sm leading-relaxed text-cyan-50">
             Please talk with your doctor first. Cold water can be risky after a brain injury.
           </p>
-          <p className="text-sm leading-relaxed text-white/80">{DOCTOR_CHECK_LINE}</p>
+          <p className="text-sm leading-relaxed text-[#F6F1EA]/80">{DOCTOR_CHECK_LINE}</p>
           <Link
             to={COLD_CLEARANCE_PATH}
-            className="flex min-h-[56px] items-center justify-center rounded-xl border border-cyan-300/40 bg-cyan-500/25 text-base text-white"
+            className="flex min-h-[56px] items-center justify-center rounded-xl border border-cyan-300/40 bg-cyan-500/25 text-base text-[#F6F1EA]"
           >
             Open the cold safety check
           </Link>
@@ -185,7 +185,7 @@ export function IceBathPanel({
 
       {step === "skip" && (
         <div className="space-y-3">
-          <p className="text-base leading-relaxed text-white">{SKIP_FOGGY_COPY}</p>
+          <p className="text-base leading-relaxed text-[#F6F1EA]">{SKIP_FOGGY_COPY}</p>
           <button
             onClick={() => {
               const skipped = skipFoggySession({ userId, fogState });
@@ -193,7 +193,7 @@ export function IceBathPanel({
               onBreathe();
               onClose();
             }}
-            className="w-full min-h-[56px] rounded-xl border border-cyan-300/40 bg-cyan-500/25 text-base text-white"
+            className="w-full min-h-[56px] rounded-xl border border-cyan-300/40 bg-cyan-500/25 text-base text-[#F6F1EA]"
           >
             Skip today — breathe instead
           </button>
@@ -212,8 +212,8 @@ export function IceBathPanel({
                 }
                 className={`w-full min-h-[56px] rounded-xl border px-4 py-3 text-left text-sm leading-relaxed ${
                   checked[index]
-                    ? "border-cyan-300/50 bg-cyan-500/25 text-white"
-                    : "border-white/20 bg-white/[0.06] text-white"
+                    ? "border-cyan-300/50 bg-cyan-500/25 text-[#F6F1EA]"
+                    : "border-white/20 bg-white/[0.06] text-[#F6F1EA]"
                 }`}
               >
                 {checked[index] ? "✓ " : ""}
@@ -224,7 +224,7 @@ export function IceBathPanel({
           <button
             onClick={() => setStep("tier")}
             disabled={!allChecked}
-            className="w-full min-h-[56px] rounded-xl border border-cyan-300/40 bg-cyan-500/25 text-base text-white disabled:opacity-40"
+            className="w-full min-h-[56px] rounded-xl border border-cyan-300/40 bg-cyan-500/25 text-base text-[#F6F1EA] disabled:opacity-40"
           >
             Next: pick a gentle step
           </button>
@@ -241,8 +241,8 @@ export function IceBathPanel({
                 onClick={() => setTier(item.id)}
                 className={`w-full min-h-[56px] rounded-xl border px-4 py-3 text-left ${
                   tier === item.id
-                    ? "border-cyan-300/50 bg-cyan-500/25 text-white"
-                    : "border-white/20 bg-white/[0.06] text-white"
+                    ? "border-cyan-300/50 bg-cyan-500/25 text-[#F6F1EA]"
+                    : "border-white/20 bg-white/[0.06] text-[#F6F1EA]"
                 }`}
               >
                 <div className="text-base">{item.title}</div>
@@ -252,7 +252,7 @@ export function IceBathPanel({
           </div>
           {COLD_TIERS.filter((item) => !unlockedTiers(history).some((openTier) => openTier.id === item.id)).length >
             0 && (
-            <p className="text-sm text-white/70">Later steps stay closed until the earlier ones feel steady.</p>
+            <p className="text-sm text-[#B8AFA6]">Later steps stay closed until the earlier ones feel steady.</p>
           )}
           <button
             onClick={() => {
@@ -268,7 +268,7 @@ export function IceBathPanel({
               setElapsed(0);
               setStep("timer");
             }}
-            className="w-full min-h-[56px] rounded-xl border border-cyan-300/40 bg-cyan-500/25 text-base text-white"
+            className="w-full min-h-[56px] rounded-xl border border-cyan-300/40 bg-cyan-500/25 text-base text-[#F6F1EA]"
           >
             Start {capColdSeconds(COLD_TIERS.find((item) => item.id === tier)?.targetSeconds || 30, tier)} seconds
           </button>
@@ -277,7 +277,7 @@ export function IceBathPanel({
 
       {step === "timer" && session && (
         <div className="space-y-4">
-          <p className="text-center text-5xl font-serif text-white" aria-live="polite">
+          <p className="text-center text-5xl font-serif text-[#F6F1EA]" aria-live="polite">
             {remaining}s
           </p>
           <p className="text-center text-base text-cyan-50">{BREATHING_CUE}</p>
@@ -289,7 +289,7 @@ export function IceBathPanel({
           </button>
           <button
             onClick={() => finishStop("symptom", "dizziness")}
-            className="w-full min-h-[64px] rounded-xl border border-red-300 bg-red-600 text-lg font-semibold text-white"
+            className="w-full min-h-[64px] rounded-xl border border-red-300 bg-red-600 text-lg font-semibold text-[#F6F1EA]"
           >
             I feel dizzy or off
           </button>
@@ -298,16 +298,16 @@ export function IceBathPanel({
 
       {step === "aborted" && (
         <div className="space-y-3">
-          <p className="text-base leading-relaxed text-white">{SYMPTOM_ABORT_COPY}</p>
+          <p className="text-base leading-relaxed text-[#F6F1EA]">{SYMPTOM_ABORT_COPY}</p>
           <a
             href="tel:000"
-            className="flex min-h-[56px] items-center justify-center rounded-xl border border-red-300 bg-red-600 text-base text-white"
+            className="flex min-h-[56px] items-center justify-center rounded-xl border border-red-300 bg-red-600 text-base text-[#F6F1EA]"
           >
             Call 000
           </a>
           <button
             onClick={onClose}
-            className="w-full min-h-[56px] rounded-xl border border-white/20 bg-white/[0.08] text-base text-white"
+            className="w-full min-h-[56px] rounded-xl border border-white/20 bg-white/[0.08] text-base text-[#F6F1EA]"
           >
             I'm sitting down
           </button>
@@ -316,14 +316,14 @@ export function IceBathPanel({
 
       {step === "warmup" && session && (
         <div className="space-y-3">
-          <p className="text-base leading-relaxed text-white">{WARMUP_COPY}</p>
+          <p className="text-base leading-relaxed text-[#F6F1EA]">{WARMUP_COPY}</p>
           <button
             onClick={() => {
               const warmed = confirmWarmup(session);
               setSession(warmed);
               onPersist(warmed);
             }}
-            className="w-full min-h-[56px] rounded-xl border border-cyan-300/40 bg-cyan-500/25 text-base text-white"
+            className="w-full min-h-[56px] rounded-xl border border-cyan-300/40 bg-cyan-500/25 text-base text-[#F6F1EA]"
           >
             {session.warmupConfirmed ? "Warm-up noted" : "I've started warming up"}
           </button>
@@ -332,7 +332,7 @@ export function IceBathPanel({
             value={takeawayDraft}
             onChange={(e) => setTakeawayDraft(e.target.value)}
             placeholder="Optional one-line takeaway"
-            className="w-full min-h-[52px] rounded-xl border border-white/20 bg-white/[0.08] px-3 py-3 text-sm text-white"
+            className="w-full min-h-[52px] rounded-xl border border-white/20 bg-white/[0.08] px-3 py-3 text-sm text-[#F6F1EA]"
           />
           <div className="grid grid-cols-2 gap-2">
             <button
@@ -345,13 +345,13 @@ export function IceBathPanel({
                 setTakeawaySaved(true);
               }}
               disabled={!takeawayDraft.trim() || takeawaySaved}
-              className="min-h-[52px] rounded-xl border border-cyan-300/40 bg-cyan-500/25 text-sm text-white disabled:opacity-40"
+              className="min-h-[52px] rounded-xl border border-cyan-300/40 bg-cyan-500/25 text-sm text-[#F6F1EA] disabled:opacity-40"
             >
               {takeawaySaved ? "Saved" : "Save my line"}
             </button>
             <button
               onClick={onClose}
-              className="min-h-[52px] rounded-xl border border-white/20 bg-white/[0.08] text-sm text-white"
+              className="min-h-[52px] rounded-xl border border-white/20 bg-white/[0.08] text-sm text-[#F6F1EA]"
             >
               No thanks
             </button>

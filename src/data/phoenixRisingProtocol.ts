@@ -574,7 +574,7 @@ export const PHOENIX_RISING_WEEKS: PhoenixWeekData[] = [
     chapterPath: "/chapter-17",
     practice: {
       breathing: {
-        name: "Wim Hof Adapted",
+        name: "Gentle cool practice",
         inhale: 2,
         hold: 0,
         exhale: 2,

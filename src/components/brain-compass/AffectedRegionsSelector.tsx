@@ -320,7 +320,7 @@ export const AffectedRegionsSelector = ({ onRegionFocus }: AffectedRegionsSelect
       <Sheet open={picking} onOpenChange={setPicking}>
         <SheetContent
           side="bottom"
-          className="h-[92vh] sm:h-[80vh] bg-gradient-to-b from-[#0b0a14] via-[#15101f] to-[#1a1208] border-t border-amber-500/25 text-amber-50 p-0 flex flex-col"
+          className="h-[92vh] sm:h-[80vh] bg-[#141210] border-t border-amber-500/25 text-amber-50 p-0 flex flex-col"
         >
           <SheetHeader className="px-4 pt-5 pb-3 border-b border-amber-500/20 text-left">
             <SheetTitle className="font-serif text-amber-50 flex items-center gap-2 text-base">

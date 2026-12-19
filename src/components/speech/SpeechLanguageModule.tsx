@@ -222,12 +222,12 @@ const SpeechLanguageModule = ({ onComplete }: SpeechLanguageModuleProps) => {
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
           <MessageSquare className="w-5 h-5 text-emerald-400" />
-          <span className="font-medium text-white">Speech & Language Therapy</span>
+          <span className="font-medium text-[#F6F1EA]">Speech & Language Therapy</span>
         </div>
         <EvidenceBadge 
           level="A" 
           domain="Cognitive-Communication"
-          description="INCOG 2.0 Level A/B for cognitive-communication interventions. ASHA TBI guidelines align with evidence-based practices."
+          description="Supported practice/B for cognitive-communication interventions. ASHA TBI guidelines align with evidence-based practices."
         />
       </div>
 
@@ -242,7 +242,7 @@ const SpeechLanguageModule = ({ onComplete }: SpeechLanguageModuleProps) => {
       </Card>
 
       <Tabs value={activeTab} onValueChange={setActiveTab}>
-        <TabsList className="grid grid-cols-3 bg-slate-800/50">
+        <TabsList className="grid grid-cols-3 bg-[#24201C]">
           <TabsTrigger value="pragmatics" className="text-xs">
             <Users className="w-3 h-3 mr-1" />
             Pragmatics
@@ -259,7 +259,7 @@ const SpeechLanguageModule = ({ onComplete }: SpeechLanguageModuleProps) => {
 
         {/* Pragmatics Tab */}
         <TabsContent value="pragmatics" className="space-y-4">
-          <Card className="bg-slate-900/60 border-emerald-500/20">
+          <Card className="bg-[#1D1A17] border-emerald-500/20">
             <CardHeader className="pb-2">
               <div className="flex items-center justify-between">
                 <CardTitle className="text-sm text-emerald-300">{scenario?.title}</CardTitle>
@@ -269,7 +269,7 @@ const SpeechLanguageModule = ({ onComplete }: SpeechLanguageModuleProps) => {
               </div>
             </CardHeader>
             <CardContent className="space-y-4">
-              <div className="p-3 bg-white/5 rounded-lg">
+              <div className="p-3 bg-[#1D1A17] rounded-lg">
                 <p className="text-sm text-gray-300">{scenario?.context}</p>
               </div>
 
@@ -342,7 +342,7 @@ const SpeechLanguageModule = ({ onComplete }: SpeechLanguageModuleProps) => {
 
         {/* Emotion Recognition Tab */}
         <TabsContent value="emotion" className="space-y-4">
-          <Card className="bg-slate-900/60 border-emerald-500/20">
+          <Card className="bg-[#1D1A17] border-emerald-500/20">
             <CardHeader className="pb-2">
               <div className="flex items-center justify-between">
                 <CardTitle className="text-sm text-emerald-300">Emotion Recognition</CardTitle>
@@ -404,15 +404,15 @@ const SpeechLanguageModule = ({ onComplete }: SpeechLanguageModuleProps) => {
 
         {/* Voice Exercises Tab */}
         <TabsContent value="voice" className="space-y-4">
-          <Card className="bg-slate-900/60 border-emerald-500/20">
+          <Card className="bg-[#1D1A17] border-emerald-500/20">
             <CardHeader className="pb-2">
               <CardTitle className="text-sm text-emerald-300">Voice & Prosody Training</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
               {!voiceSessionComplete ? (
                 <>
-                  <div className="p-4 bg-white/5 rounded-lg text-center">
-                    <h3 className="text-lg font-medium text-white mb-2">
+                  <div className="p-4 bg-[#1D1A17] rounded-lg text-center">
+                    <h3 className="text-lg font-medium text-[#F6F1EA] mb-2">
                       {voiceExercises[currentVoiceExercise]?.name}
                     </h3>
                     <p className="text-sm text-gray-400">
@@ -489,7 +489,7 @@ const SpeechLanguageModule = ({ onComplete }: SpeechLanguageModuleProps) => {
               ) : (
                 <div className="text-center py-8">
                   <CheckCircle2 className="w-16 h-16 text-emerald-400 mx-auto mb-4" />
-                  <h3 className="text-xl font-medium text-white mb-2">Voice Training Complete!</h3>
+                  <h3 className="text-xl font-medium text-[#F6F1EA] mb-2">Voice Training Complete!</h3>
                   <p className="text-sm text-gray-400">
                     You've completed all {voiceExercises.length} voice exercises.
                   </p>
@@ -509,7 +509,7 @@ const SpeechLanguageModule = ({ onComplete }: SpeechLanguageModuleProps) => {
           </Card>
 
           {/* Tips Card */}
-          <Card className="bg-white/5 border-gray-500/20">
+          <Card className="bg-[#1D1A17] border-gray-500/20">
             <CardContent className="p-4">
               <h4 className="text-sm font-medium text-gray-300 mb-2">Voice Therapy Tips</h4>
               <ul className="text-xs text-gray-400 space-y-1">

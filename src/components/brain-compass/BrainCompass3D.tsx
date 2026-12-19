@@ -340,7 +340,7 @@ const RegionMarker = ({ region, isSelected, isDimmed, deepView, affected, onSele
           center
           style={{ pointerEvents: "none" }}
         >
-          <div className="px-2.5 py-1 rounded-md bg-slate-950/95 border border-blue-400/40 text-blue-100 text-xs whitespace-nowrap shadow-lg backdrop-blur-sm flex items-center gap-1.5">
+          <div className="px-2.5 py-1 rounded-md bg-[#1D1A17]/95 border border-blue-400/40 text-blue-100 text-xs whitespace-nowrap shadow-lg backdrop-blur-sm flex items-center gap-1.5">
             {affectedColor && (
               <span
                 className="inline-block h-1.5 w-1.5 rounded-full"

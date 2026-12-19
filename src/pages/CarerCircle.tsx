@@ -308,7 +308,7 @@ const CarerCircle = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-gray-950 via-gray-900 to-orange-950/30 text-white relative overflow-hidden">
+    <div className="min-h-screen bg-[#141210] text-[#F6F1EA] relative overflow-hidden">
       <SEOHead
         title="The Carer Circle — What a Journey"
         description="A field guide and community for the people who carry TBI survivors — partners, parents, friends and quiet allies."
@@ -328,7 +328,7 @@ const CarerCircle = () => {
 
         {/* Atmospheric overlays */}
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_transparent_0%,_rgba(0,0,0,0.55)_70%,_rgba(0,0,0,0.92)_100%)]" />
-        <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-b from-transparent via-gray-950/70 to-gray-950" />
+        <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-b from-transparent via-gray-950/70 to-[#141210]" />
         <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black/60 to-transparent" />
 
         {/* Drifting embers */}
@@ -342,7 +342,7 @@ const CarerCircle = () => {
         {/* Back button */}
         <button
           onClick={() => (window.history.length > 1 ? navigate(-1) : navigate("/resources"))}
-          className="absolute top-5 left-5 z-20 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/15 flex items-center justify-center text-white transition-all duration-300 hover:scale-110"
+          className="absolute top-5 left-5 z-20 w-10 h-10 rounded-full bg-[#24201C] hover:bg-[#2C2722] backdrop-blur-sm border border-[#F6F1EA]/12 flex items-center justify-center text-[#F6F1EA] transition-all duration-300 hover:scale-110"
           aria-label="Back"
         >
           <ArrowLeft className="h-5 w-5" />
@@ -355,10 +355,10 @@ const CarerCircle = () => {
               <Flame className="h-3.5 w-3.5" style={{ filter: "drop-shadow(0 0 6px rgba(251,146,60,0.8))" }} />
               For the people who carry us
             </p>
-            <h1 className="font-serif font-bold text-white text-5xl md:text-7xl leading-[1.02] tracking-tight drop-shadow-[0_4px_24px_rgba(0,0,0,0.8)]">
+            <h1 className="font-serif font-bold text-[#F6F1EA] text-5xl md:text-7xl leading-[1.02] tracking-tight drop-shadow-[0_4px_24px_rgba(0,0,0,0.8)]">
               The Carer Circle
             </h1>
-            <p className="mt-6 text-white/80 text-base md:text-lg max-w-2xl font-light italic leading-relaxed mx-auto md:mx-0">
+            <p className="mt-6 text-[#F6F1EA]/80 text-base md:text-lg max-w-2xl font-light italic leading-relaxed mx-auto md:mx-0">
               You hold the lantern when they can't. This space is for partners, parents, children, friends and quiet allies — the unseen scaffolding of every recovery.
             </p>
           </div>
@@ -366,7 +366,7 @@ const CarerCircle = () => {
 
         {/* Scroll cue */}
         <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-10 animate-[float_2.5s_ease-in-out_infinite]">
-          <ChevronDown className="h-6 w-6 text-white/60" />
+          <ChevronDown className="h-6 w-6 text-[#B8AFA6]" />
         </div>
       </section>
       {/* ============ END HERO ============ */}
@@ -378,7 +378,7 @@ const CarerCircle = () => {
             <div className="absolute -top-20 -right-20 w-56 h-56 bg-orange-500/15 rounded-full blur-3xl pointer-events-none" />
             <div className="relative">
               <Heart className="w-7 h-7 text-orange-300 mx-auto mb-5" />
-              <blockquote className="font-serif text-xl md:text-2xl text-white/90 italic leading-relaxed">
+              <blockquote className="font-serif text-xl md:text-2xl text-[#F6F1EA] italic leading-relaxed">
                 "Brain injury doesn't only happen to one person — it happens to everyone who loves them. If you're reading this, you are part of the recovery. You always have been."
               </blockquote>
               <figcaption className="mt-6 text-xs tracking-[0.3em] uppercase text-orange-300/70">
@@ -395,9 +395,9 @@ const CarerCircle = () => {
               <Compass className="h-3.5 w-3.5" />
               The Field Guide
             </p>
-            <h2 className="font-serif text-3xl md:text-4xl text-white font-bold">What no one tells you</h2>
+            <h2 className="font-serif text-3xl md:text-4xl text-[#F6F1EA] font-bold">What no one tells you</h2>
             <div className="mt-4 mx-auto w-16 h-px bg-gradient-to-r from-transparent via-orange-400/60 to-transparent" />
-            <p className="mt-4 text-white/60 max-w-2xl mx-auto leading-relaxed">
+            <p className="mt-4 text-[#B8AFA6] max-w-2xl mx-auto leading-relaxed">
               Honest, practical guidance written by survivors and the people who walked beside them.
             </p>
           </div>
@@ -417,8 +417,8 @@ const CarerCircle = () => {
                   }}
                   className={`group inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs md:text-sm tracking-wide transition-all duration-300 border ${
                     active
-                      ? "bg-orange-500/20 border-orange-400/60 text-white shadow-lg shadow-orange-500/10"
-                      : "bg-white/[0.03] border-white/10 text-white/70 hover:border-orange-400/30 hover:text-white"
+                      ? "bg-orange-500/20 border-orange-400/60 text-[#F6F1EA] shadow-lg shadow-orange-500/10"
+                      : "bg-[#1D1A17] border-[#F6F1EA]/10 text-[#B8AFA6] hover:border-orange-400/30 hover:text-[#F6F1EA]"
                   }`}
                 >
                   <g.icon className="w-3.5 h-3.5" />
@@ -436,7 +436,7 @@ const CarerCircle = () => {
                 <article
                   key={g.id}
                   id={`guide-${g.id}`}
-                  className="group relative rounded-3xl border border-white/10 bg-white/[0.03] backdrop-blur-xl overflow-hidden hover:border-orange-400/30 transition-all duration-500"
+                  className="group relative rounded-3xl border border-[#F6F1EA]/10 bg-[#1D1A17] backdrop-blur-xl overflow-hidden hover:border-orange-400/30 transition-all duration-500"
                 >
                   {/* Atmospheric glow */}
                   <div className="absolute -top-24 -right-24 w-72 h-72 bg-orange-500/10 rounded-full blur-3xl pointer-events-none" />
@@ -452,11 +452,11 @@ const CarerCircle = () => {
                     </div>
                     <div className="flex-1 min-w-0">
                       <p className="text-[10px] md:text-xs tracking-[0.3em] uppercase text-orange-300/70 font-medium mb-1.5">{g.tag}</p>
-                      <h3 className="font-serif text-2xl md:text-3xl text-white font-bold leading-tight">{g.title}</h3>
-                      <p className="text-sm md:text-base text-white/65 mt-2 italic font-light">{g.subtitle}</p>
+                      <h3 className="font-serif text-2xl md:text-3xl text-[#F6F1EA] font-bold leading-tight">{g.title}</h3>
+                      <p className="text-sm md:text-base text-[#B8AFA6] mt-2 italic font-light">{g.subtitle}</p>
                     </div>
                     <ChevronDown
-                      className={`flex-shrink-0 w-5 h-5 text-white/50 mt-2 transition-transform duration-500 ${open ? "rotate-180 text-orange-300" : ""}`}
+                      className={`flex-shrink-0 w-5 h-5 text-[#877E75] mt-2 transition-transform duration-500 ${open ? "rotate-180 text-orange-300" : ""}`}
                     />
                   </button>
 
@@ -466,7 +466,7 @@ const CarerCircle = () => {
                       <div className="md:ml-[76px] max-w-3xl">
                         {/* Intro */}
                         <div className="border-l-2 border-orange-400/40 pl-5 mb-8">
-                          <p className="text-white/80 leading-relaxed text-base md:text-lg font-light">{g.intro}</p>
+                          <p className="text-[#F6F1EA]/80 leading-relaxed text-base md:text-lg font-light">{g.intro}</p>
                         </div>
 
                         {/* Sections */}
@@ -474,17 +474,17 @@ const CarerCircle = () => {
                           {g.sections.map((sec, i) => (
                             <div key={sec.heading}>
                               <div className="flex items-center gap-3 mb-3">
-                                <div className="w-9 h-9 rounded-lg bg-white/5 border border-orange-400/20 flex items-center justify-center">
+                                <div className="w-9 h-9 rounded-lg bg-[#1D1A17] border border-orange-400/20 flex items-center justify-center">
                                   <sec.icon className="w-4 h-4 text-orange-300" />
                                 </div>
                                 <span className="text-[10px] tracking-[0.3em] uppercase text-orange-300/60 font-medium">
                                   Chapter {String(i + 1).padStart(2, "0")}
                                 </span>
                               </div>
-                              <h4 className="font-serif text-xl md:text-2xl text-white font-semibold mb-3 leading-snug">
+                              <h4 className="font-serif text-xl md:text-2xl text-[#F6F1EA] font-semibold mb-3 leading-snug">
                                 {sec.heading}
                               </h4>
-                              <p className="text-white/70 leading-relaxed mb-5">{sec.body}</p>
+                              <p className="text-[#B8AFA6] leading-relaxed mb-5">{sec.body}</p>
                               {sec.bullets && (
                                 <ul className="space-y-3">
                                   {sec.bullets.map((b) => (
@@ -493,7 +493,7 @@ const CarerCircle = () => {
                                       className="rounded-xl border border-white/[0.06] bg-white/[0.02] p-4 hover:border-orange-400/20 transition-colors"
                                     >
                                       <p className="text-sm font-semibold text-orange-200 mb-1">{b.label}</p>
-                                      <p className="text-sm text-white/65 leading-relaxed">{b.detail}</p>
+                                      <p className="text-sm text-[#B8AFA6] leading-relaxed">{b.detail}</p>
                                     </li>
                                   ))}
                                 </ul>
@@ -513,7 +513,7 @@ const CarerCircle = () => {
                             </div>
                             <ul className="space-y-2">
                               {g.redFlags.map((rf) => (
-                                <li key={rf} className="flex gap-2 text-sm text-white/75 leading-relaxed">
+                                <li key={rf} className="flex gap-2 text-sm text-[#B8AFA6] leading-relaxed">
                                   <span className="text-red-400 mt-1.5 flex-shrink-0">•</span>
                                   <span>{rf}</span>
                                 </li>
@@ -523,8 +523,8 @@ const CarerCircle = () => {
                         )}
 
                         {/* Closing */}
-                        <figure className="mt-10 border-t border-white/10 pt-6">
-                          <blockquote className="font-serif text-lg md:text-xl text-white/85 italic leading-relaxed">
+                        <figure className="mt-10 border-t border-[#F6F1EA]/10 pt-6">
+                          <blockquote className="font-serif text-lg md:text-xl text-[#F6F1EA] italic leading-relaxed">
                             "{g.closing}"
                           </blockquote>
                         </figure>
@@ -544,7 +544,7 @@ const CarerCircle = () => {
               <HandHeart className="h-3.5 w-3.5" />
               Stand Under the Torch
             </p>
-            <h2 className="font-serif text-3xl md:text-4xl text-white font-bold">You don't carry this alone</h2>
+            <h2 className="font-serif text-3xl md:text-4xl text-[#F6F1EA] font-bold">You don't carry this alone</h2>
             <div className="mt-4 mx-auto w-16 h-px bg-gradient-to-r from-transparent via-orange-400/60 to-transparent" />
           </div>
 
@@ -554,11 +554,11 @@ const CarerCircle = () => {
                 <div className="relative h-full">
                   <div className="absolute -top-12 -right-12 w-32 h-32 bg-orange-500/15 rounded-full blur-2xl pointer-events-none group-hover:bg-orange-500/30 transition-colors duration-700" />
                   <div className="relative">
-                    <div className="w-11 h-11 rounded-xl bg-white/10 border border-orange-400/30 flex items-center justify-center mb-4">
+                    <div className="w-11 h-11 rounded-xl bg-[#24201C] border border-orange-400/30 flex items-center justify-center mb-4">
                       <s.icon className="w-5 h-5 text-orange-300" />
                     </div>
-                    <h3 className="font-serif text-xl text-white font-semibold mb-2">{s.title}</h3>
-                    <p className="text-sm text-white/65 leading-relaxed">{s.description}</p>
+                    <h3 className="font-serif text-xl text-[#F6F1EA] font-semibold mb-2">{s.title}</h3>
+                    <p className="text-sm text-[#B8AFA6] leading-relaxed">{s.description}</p>
                     <div className="mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-orange-200 group-hover:text-orange-100 tracking-wider uppercase">
                       {s.cta} {s.external ? <ExternalLink className="w-3 h-3" /> : <Sparkles className="w-3 h-3" />}
                     </div>
@@ -587,7 +587,7 @@ const CarerCircle = () => {
               <ShieldCheck className="h-3.5 w-3.5" />
               Lifelines
             </p>
-            <h2 className="font-serif text-3xl md:text-4xl text-white font-bold">Trusted carer organisations</h2>
+            <h2 className="font-serif text-3xl md:text-4xl text-[#F6F1EA] font-bold">Trusted carer organisations</h2>
             <div className="mt-4 mx-auto w-16 h-px bg-gradient-to-r from-transparent via-orange-400/60 to-transparent" />
           </div>
 
@@ -598,14 +598,14 @@ const CarerCircle = () => {
                 href={l.website}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group relative block rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-xl p-6 hover:border-orange-400/40 hover:bg-white/[0.06] transition-all duration-500 hover:-translate-y-1"
+                className="group relative block rounded-2xl border border-[#F6F1EA]/10 bg-[#1D1A17] backdrop-blur-xl p-6 hover:border-orange-400/40 hover:bg-white/[0.06] transition-all duration-500 hover:-translate-y-1"
               >
                 <div className="flex items-start justify-between gap-4">
                   <div className="flex-1">
-                    <h3 className="font-serif text-lg text-white font-semibold">{l.name}</h3>
+                    <h3 className="font-serif text-lg text-[#F6F1EA] font-semibold">{l.name}</h3>
                     <p className="text-xs text-orange-300/80 mt-1 tracking-wide">{l.focus}</p>
                   </div>
-                  <ExternalLink className="w-4 h-4 text-white/40 group-hover:text-orange-300 transition-colors flex-shrink-0 mt-1" />
+                  <ExternalLink className="w-4 h-4 text-[#877E75] group-hover:text-orange-300 transition-colors flex-shrink-0 mt-1" />
                 </div>
               </a>
             ))}
@@ -622,18 +622,18 @@ const CarerCircle = () => {
           >
             <div className="absolute -top-24 -right-24 w-72 h-72 bg-orange-500/20 rounded-full blur-3xl pointer-events-none" />
             <div className="relative flex flex-col md:flex-row md:items-center gap-6 p-8 md:p-10">
-              <div className="flex-shrink-0 h-14 w-14 rounded-2xl bg-white/10 border border-orange-400/40 flex items-center justify-center">
+              <div className="flex-shrink-0 h-14 w-14 rounded-2xl bg-[#24201C] border border-orange-400/40 flex items-center justify-center">
                 <XIcon className="h-6 w-6 text-orange-300" />
               </div>
               <div className="flex-1">
                 <p className="text-orange-300/80 tracking-[0.3em] text-xs font-light uppercase mb-2">The Torch Circle on X</p>
-                <h3 className="font-serif text-2xl md:text-3xl text-white font-bold">@WhatajourneyTBI</h3>
-                <p className="text-white/70 text-sm md:text-base mt-2 max-w-2xl leading-relaxed">
+                <h3 className="font-serif text-2xl md:text-3xl text-[#F6F1EA] font-bold">@WhatajourneyTBI</h3>
+                <p className="text-[#B8AFA6] text-sm md:text-base mt-2 max-w-2xl leading-relaxed">
                   Carers, survivors, clinicians and quiet allies — sharing the daily reality, the wins, and the small protocols that actually work.
                 </p>
               </div>
               <div className="flex-shrink-0">
-                <span className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-orange-500 group-hover:bg-orange-400 text-white font-semibold shadow-lg shadow-orange-500/30 transition-all group-hover:scale-105">
+                <span className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-orange-500 group-hover:bg-orange-400 text-[#F6F1EA] font-semibold shadow-lg shadow-orange-500/30 transition-all group-hover:scale-105">
                   Follow & Join <ExternalLink className="h-4 w-4" />
                 </span>
               </div>
@@ -645,7 +645,7 @@ const CarerCircle = () => {
         <section className="pb-12">
           <div className="max-w-3xl mx-auto rounded-2xl border border-amber-400/20 bg-amber-500/[0.04] backdrop-blur-xl p-6 text-center">
             <p className="text-[10px] tracking-[0.4em] uppercase text-amber-300/80 mb-3 font-medium">Beta Prototype</p>
-            <p className="text-sm text-white/60 leading-relaxed">
+            <p className="text-sm text-[#B8AFA6] leading-relaxed">
               The Carer Circle is in active beta with intentionally public demonstration content. It is a peer-support and educational resource — not a substitute for medical advice or professional caregiver counselling. If you or your loved one are in crisis, please contact a local emergency line or your healthcare team.
             </p>
           </div>

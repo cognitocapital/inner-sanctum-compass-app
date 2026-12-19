@@ -40,7 +40,7 @@ const ClinicalDisclaimer: React.FC<ClinicalDisclaimerProps> = ({
       <div className="flex items-start gap-3">
         <Icon className={`w-5 h-5 ${iconColor} flex-shrink-0 mt-0.5`} />
         <AlertDescription className="text-sm">
-          {title && <p className="font-medium text-white mb-1">{title}</p>}
+          {title && <p className="font-medium text-[#F6F1EA] mb-1">{title}</p>}
           <div className="text-muted-foreground">{children}</div>
         </AlertDescription>
       </div>

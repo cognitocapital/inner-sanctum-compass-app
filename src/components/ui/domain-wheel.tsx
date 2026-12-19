@@ -142,7 +142,7 @@ export const DomainWheel = ({
   );
 };
 
-// INCOG 2.0 domain configuration
+// rehab practice domain configuration
 export const createINCOGDomains = (progress: Record<string, number>): DomainSegment[] => [
   {
     id: 'attention',

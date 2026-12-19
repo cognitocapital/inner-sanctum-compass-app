@@ -12,18 +12,18 @@ type Item = { to: string; label: string; desc: string; Icon: typeof LineChart };
 const ITEMS: Item[] = [
   { to: "/insights",      label: "Insights",      desc: "Trends from your check-ins and sessions", Icon: LineChart },
   { to: "/brain-compass", label: "Brain Compass", desc: "Affected regions, personal scan",          Icon: Compass },
-  { to: "/incog",         label: "Neuro-Rehab",   desc: "Evidence-based rehab modules (INCOG)",     Icon: Stethoscope },
+  { to: "/incog",         label: "Neuro-Rehab",   desc: "Gentle practice for memory, speech, and daily tasks",     Icon: Stethoscope },
 ];
 
 const ProgressRoom = () => {
   return (
-    <div className="min-h-screen bg-canvas text-cream pb-36 px-4 pt-8">
+    <div className="min-h-screen bg-canvas text-cream">
       <SEOHead
         title="Progress — What a Journey"
-        description="Your clinical view: assessments, trends, brain compass, and rehab."
+        description="Your view of trends, brain compass, and rehab practice."
         path="/progress"
       />
-      <div className="max-w-2xl mx-auto space-y-7">
+      <div className="max-w-3xl mx-auto px-6 lg:px-10 py-8 lg:py-10 space-y-7">
         <header className="space-y-2">
           <h1 className="text-3xl font-serif text-cream">Progress</h1>
           <p className="text-base text-cream-muted">Where you've been. Where to focus next.</p>

@@ -164,7 +164,7 @@ export const PhoenixLevelBadge = ({ level, xp, xpToNextLevel, size = 'md', showP
   return (
     <div className="flex items-center gap-3">
       <div className={cn(
-        "relative rounded-full bg-gradient-to-br from-amber-400 via-orange-500 to-red-600 flex items-center justify-center font-bold text-white shadow-lg",
+        "relative rounded-full bg-gradient-to-br from-amber-400 via-orange-500 to-red-600 flex items-center justify-center font-bold text-[#F6F1EA] shadow-lg",
         sizeClasses[size]
       )}>
         <Flame className="absolute -top-1 -right-1 w-4 h-4 text-yellow-300 animate-pulse" />
@@ -199,7 +199,7 @@ export const AchievementCard = ({ achievement, compact = false }: AchievementCar
         className={cn(
           "flex items-center gap-1.5 px-2 py-1",
           achievement.unlocked 
-            ? `bg-gradient-to-r ${gradient} text-white border-0` 
+            ? `bg-gradient-to-r ${gradient} text-[#F6F1EA] border-0` 
             : "opacity-50 grayscale"
         )}
       >
@@ -213,7 +213,7 @@ export const AchievementCard = ({ achievement, compact = false }: AchievementCar
     <div className={cn(
       "relative p-4 rounded-xl border transition-all duration-300",
       achievement.unlocked 
-        ? `bg-gradient-to-br ${gradient} text-white shadow-lg` 
+        ? `bg-gradient-to-br ${gradient} text-[#F6F1EA] shadow-lg` 
         : "bg-muted/50 opacity-60 grayscale"
     )}>
       <div className="flex items-start gap-3">
@@ -240,7 +240,7 @@ export const AchievementCard = ({ achievement, compact = false }: AchievementCar
       </div>
       {!achievement.unlocked && (
         <div className="absolute inset-0 flex items-center justify-center bg-black/40 rounded-xl">
-          <Shield className="w-8 h-8 text-white/60" />
+          <Shield className="w-8 h-8 text-[#B8AFA6]" />
         </div>
       )}
     </div>

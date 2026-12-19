@@ -13,7 +13,7 @@ import ChapterEndNav from "@/components/book/ChapterEndNav";
 const Chapter8 = () => {
   useEffect(() => { window.scrollTo(0, 0); }, []);
   return (
-    <div className="min-h-screen bg-[#0a0a0f] text-white relative overflow-hidden">
+    <div className="min-h-screen bg-[#141210] text-[#F6F1EA] relative overflow-hidden">
       <PageAudioPlayer audioSrc={[chapter8Audio.url, "/audio/chapter8-part2.mp3"]} />
       <ChapterNavArrows currentPath="/chapter-8" />
       <SEOHead title="Chapter 8: Nourishing the Body - What a Journey" description="The role of nutrition and physical care in TBI recovery." path="/chapter-8" />
@@ -24,7 +24,7 @@ const Chapter8 = () => {
 
         {/* Home link, top-left */}
         <div className="absolute top-4 left-4 md:top-6 md:left-6 z-20">
-          <Button asChild variant="ghost" className="text-white/80 hover:text-white hover:bg-white/10 backdrop-blur-sm rounded-full">
+          <Button asChild variant="ghost" className="text-[#F6F1EA]/80 hover:text-[#F6F1EA] hover:bg-[#24201C] backdrop-blur-sm rounded-full">
             <Link to="/">
               <ArrowLeft className="mr-2 h-4 w-4" />
               Home
@@ -38,8 +38,8 @@ const Chapter8 = () => {
           height={1080}
           className="absolute inset-0 w-full h-full object-cover scale-105 animate-[fade-in_1.6s_ease-out]"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0f] via-[#0a0a0f]/40 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0a0a0f]/70 via-transparent to-[#0a0a0f]/70" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#141210] via-[#141210]/40 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#141210]/70 via-transparent to-[#141210]/70" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_transparent_30%,_rgba(10,10,15,0.7)_100%)]" />
 
         <div className="absolute inset-0 pointer-events-none overflow-hidden">
@@ -55,10 +55,10 @@ const Chapter8 = () => {
             <p className="text-amber-400/80 tracking-[0.3em] text-xs md:text-sm uppercase mb-4 animate-[fade-in_1.2s_ease-out_0.3s_both]">
               Chapter Eight
             </p>
-            <h1 className="font-serif text-5xl md:text-7xl lg:text-8xl font-bold text-white leading-[1.05] mb-4 animate-[fade-in_1.4s_ease-out_0.5s_both] drop-shadow[0_4px_30px_rgba(0,0,0,0.8)]">
+            <h1 className="font-serif text-5xl md:text-7xl lg:text-8xl font-bold text-[#F6F1EA] leading-[1.05] mb-4 animate-[fade-in_1.4s_ease-out_0.5s_both] drop-shadow[0_4px_30px_rgba(0,0,0,0.8)]">
               Nourishing the Body
             </h1>
-            <p className="text-white/60 text-base md:text-lg max-w-2xl font-light italic animate-[fade-in_1.6s_ease-out_0.7s_both]">
+            <p className="text-[#B8AFA6] text-base md:text-lg max-w-2xl font-light italic animate-[fade-in_1.6s_ease-out_0.7s_both]">
               A roulette of taste, a war with food, and the slow, blended return to fuel.
             </p>
           </div>
@@ -68,12 +68,12 @@ const Chapter8 = () => {
 
       {/* Editorial article */}
       <div className="relative z-10 max-w-3xl mx-auto px-6 md:px-10 py-16 md:py-24">
-        <article className="relative rounded-3xl border border-white/10 bg-white/[0.03] backdrop-blur-xl p-8 md:p-14 shadow-[0_30px_120px_-30px_rgba(0,0,0,0.8)] animate-[fade-in_0.8s_ease-out]">
+        <article className="relative rounded-3xl border border-[#F6F1EA]/10 bg-[#1D1A17] backdrop-blur-xl p-8 md:p-14 shadow-[0_30px_120px_-30px_rgba(0,0,0,0.8)] animate-[fade-in_0.8s_ease-out]">
           <div className="absolute -top-px left-1/2 -translate-x-1/2 w-32 h-px bg-gradient-to-r from-transparent via-amber-400/60 to-transparent" />
 
-          <div className="prose prose-invert prose-lg max-w-none prose-p:text-white/80 prose-p:leading-relaxed prose-p:font-light">
+          <div className="prose prose-invert prose-lg max-w-none prose-p:text-[#F6F1EA]/80 prose-p:leading-relaxed prose-p:font-light">
 
-            <p className="text-lg leading-relaxed mb-6 first-letter:text-6xl first-letter:font-serif first-letter:text-amber-400 first-letter:float-left first-letter:mr-3 first-letter:leading-none first-letter:mt-1">
+            <p className="text-lg leading-relaxed mb-6 first-letter:text-6xl first-letter:font-serif first-letter:text-[#D97742] first-letter:float-left first-letter:mr-3 first-letter:leading-none first-letter:mt-1">
               They say you are what you eat. Well, after my accident, I wasn't sure what I was, let alone what I was eating. My sense of taste was like a roulette wheel gone haywire—every spin landed on a different shade of awful. Imagine biting into a banana and tasting rancid chicken or sipping milk that tasted like it had been curdled in the sun for a week. That was my reality.
             </p>
 
@@ -85,7 +85,7 @@ const Chapter8 = () => {
               Gradually, after about eight months, my sense of taste started to crawl back from the abyss, and I was able to introduce more solid foods into my diet. But it was a slow, agonizing process, filled with trial and error. I'd take a bite of something, hoping for a hint of familiarity, only to be met with a flavour that made my stomach churn. Herbs and spices became my weapons in this culinary war—not for flavour, but for camouflage. I'd drown my food in garlic, chili, anything to mask the off-putting tastes that still lingered like unwelcome guests.
             </p>
 
-            <blockquote className="my-10 pl-6 border-l-2 border-amber-400/60 italic text-white/90 font-serif text-xl leading-relaxed">
+            <blockquote className="my-10 pl-6 border-l-2 border-[#D97742]/50 italic text-[#F6F1EA] font-serif text-xl leading-relaxed">
               Eating became a bloody science project. I had to pay close attention to how different foods made me feel, both physically and mentally. Some days, a simple piece of toast would send my head spinning. Other days, a plate of scrambled eggs would be my brain's best friend. It was a constant game of detective, trying to decipher the cryptic messages my body was sending me. But through it all, I learned a valuable lesson. Nourishing my body wasn't just about physical healing; it was about mental and emotional well-being too. It was about finding a way to fuel my recovery, even when the very act of eating felt like a battle. It was about taking control, one blended concoction or spice-laden meal at a time.
             </blockquote>
 

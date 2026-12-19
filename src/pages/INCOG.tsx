@@ -25,7 +25,6 @@ import { NeuralNetworkViz, createBrainNetwork } from "@/components/ui/neural-net
 import { DomainQuiz, DomainQuizResults } from "@/components/incog/DomainQuiz";
 import { CaregiverView } from "@/components/incog/CaregiverView";
 import { GOSEAssessment } from "@/components/clinical/GOSEAssessment";
-import EvidenceBadge from "@/components/clinical/EvidenceBadge";
 import { cn } from "@/lib/utils";
 import { useToast } from "@/hooks/use-toast";
 import { useAuth } from "@/contexts/AuthContext";
@@ -132,7 +131,7 @@ const domainQuanta: Record<string, { quote: string; chapter: string }> = {
   },
 };
 
-// INCOG 2.0 Quest definitions
+// rehab practice Quest definitions
 const incogQuests = [
   { id: 'complete_quiz', name: 'Domain Explorer', description: 'Complete the domain assessment', xp: 50, icon: 'target' },
   { id: 'gmt_session', name: 'Goal Setter', description: 'Complete a GMT session', xp: 75, icon: 'target' },
@@ -344,7 +343,7 @@ const INCOG = () => {
 
     toast({
       title: `${module.title} Complete! 🧠`,
-      description: `+${xpEarned || module.xpReward} XP earned`,
+      description: "Practice logged. One step is enough.",
     });
   };
 
@@ -430,9 +429,9 @@ const INCOG = () => {
   };
 
   return (
-    <MobilePageContainer className="bg-gradient-to-b from-slate-900 via-blue-950 to-purple-950">
+    <MobilePageContainer className="bg-[#141210]">
       {/* Header */}
-      <div className="sticky top-0 z-40 bg-slate-900/95 backdrop-blur border-b border-blue-500/20">
+      <div className="sticky top-0 z-40 bg-[#1D1A17] backdrop-blur border-b border-blue-500/20">
         <div className="px-4 py-3">
           <div className="flex items-center justify-between">
             <Link to="/today">
@@ -442,10 +441,7 @@ const INCOG = () => {
             </Link>
             <div className="flex items-center gap-2">
               <Brain className="w-5 h-5 text-blue-400" />
-              <span className="font-semibold text-white text-sm">Neurotech Arsenal</span>
-              <Badge variant="outline" className="text-xs border-blue-500/50 text-blue-400">
-                INCOG 2.0
-              </Badge>
+              <span className="font-semibold text-[#F6F1EA] text-sm">Neuro-Rehab</span>
             </div>
             <div className="flex items-center gap-1">
               <Button
@@ -456,10 +452,6 @@ const INCOG = () => {
               >
                 <Volume2 className="w-4 h-4 text-blue-300" />
               </Button>
-              {/* Level Badge */}
-              <div className="flex items-center gap-1 px-2 py-1 bg-gradient-to-r from-amber-500/20 to-orange-500/20 rounded-full">
-                <span className="text-xs font-bold text-amber-400">Lv.{level}</span>
-              </div>
             </div>
           </div>
         </div>
@@ -504,24 +496,16 @@ const INCOG = () => {
             {/* Hero Section */}
             <div className="px-4 py-4">
               <div className="text-center mb-4">
-                <h1 className="text-xl font-bold text-white mb-1">
-                  Neurotech Arsenal
+                <h1 className="font-serif text-3xl text-[#F6F1EA] mb-1">
+                  Neuro-Rehab
                 </h1>
-                <p className="text-xs text-gray-400">
-                  Evidence-based interventions • INCOG 2.0 Guidelines
+                <p className="text-sm text-[#B8AFA6]">
+                  Gentle practice for memory, speech, and daily tasks
                 </p>
-                <div className="mt-2">
-                  <EvidenceBadge
-                    level="A"
-                    domain="INCOG 2.0"
-                    description="International guidelines for TBI cognitive rehabilitation (2023)"
-                    pubmedId="36594858"
-                  />
-                </div>
               </div>
 
               {/* Progress Summary */}
-              <Card className="bg-slate-900/60 border-blue-500/20 mb-4">
+              <Card className="bg-[#1D1A17] border-blue-500/20 mb-4">
                 <CardContent className="p-3">
                   <div className="flex justify-between items-center mb-2">
                     <span className="text-xs text-blue-300">Overall Progress</span>
@@ -529,8 +513,8 @@ const INCOG = () => {
                   </div>
                   <Progress value={(xp % xpToNextLevel) / xpToNextLevel * 100} className="h-2" />
                   <div className="flex justify-between mt-1">
-                    <span className="text-[10px] text-gray-400">{xp} XP</span>
-                    <span className="text-[10px] text-gray-400">{xpToNextLevel} to Lv.{level + 1}</span>
+                    <span className="text-[10px] text-[#877E75]">{moduleProgress.totalSessions} practices logged</span>
+                    <span className="text-[10px] text-[#877E75]">Keep going gently</span>
                   </div>
                 </CardContent>
               </Card>
@@ -542,8 +526,8 @@ const INCOG = () => {
                     <div className="flex items-center gap-2">
                       <Sparkles className="w-5 h-5 text-amber-400" />
                       <div>
-                        <p className="text-sm font-medium text-white">Personalize Your Protocol</p>
-                        <p className="text-xs text-blue-300/70">Take the domain assessment</p>
+                        <p className="text-sm font-medium text-[#F6F1EA]">Customise your practice</p>
+                        <p className="text-xs text-[#B8AFA6]">A short check-in to choose a focus</p>
                       </div>
                     </div>
                     <Button
@@ -559,7 +543,7 @@ const INCOG = () => {
 
               {/* Domain Wheel & Brain Viz */}
               <div className="grid grid-cols-2 gap-3 mb-4">
-                <Card className="bg-slate-900/60 border-blue-500/20">
+                <Card className="bg-[#1D1A17] border-blue-500/20">
                   <CardContent className="p-3 flex flex-col items-center">
                     <p className="text-xs text-blue-300 mb-2">Domain Progress</p>
                     <AnimatedDomainWheel
@@ -574,7 +558,7 @@ const INCOG = () => {
                   </CardContent>
                 </Card>
 
-                <Card className="bg-slate-900/60 border-blue-500/20">
+                <Card className="bg-[#1D1A17] border-blue-500/20">
                   <CardContent className="p-3 flex flex-col items-center">
                     <p className="text-xs text-blue-300 mb-2">Active Regions</p>
                     <NeuralNetworkViz
@@ -590,7 +574,7 @@ const INCOG = () => {
 
               {/* Current Quanta */}
               {currentModule && domainQuanta[currentModule.domain] && (
-                <Card className="bg-white/5 border-blue-500/10 mb-4">
+                <Card className="bg-[#1D1A17] border-blue-500/10 mb-4">
                   <CardContent className="p-3">
                     <div className="flex items-start gap-2">
                       <Sparkles className="w-4 h-4 text-purple-400 mt-0.5 flex-shrink-0" />
@@ -609,7 +593,7 @@ const INCOG = () => {
             </div>
 
             <Tabs value={activeTab} onValueChange={setActiveTab} className="px-4 pb-24">
-              <TabsList className="grid w-full grid-cols-4 bg-slate-800/50 mb-4">
+              <TabsList className="grid w-full grid-cols-4 bg-[#24201C] mb-4">
                 <TabsTrigger value="modules" className="text-xs">Modules</TabsTrigger>
                 <TabsTrigger value="exercises" className="text-xs">Exercises</TabsTrigger>
                 <TabsTrigger value="programs" className="text-xs">Programs</TabsTrigger>
@@ -652,7 +636,7 @@ const INCOG = () => {
                       >
                         <Card 
                           className={cn(
-                            "cursor-pointer border-blue-500/20 bg-slate-900/80 transition-all",
+                            "cursor-pointer border-blue-500/20 bg-[#1D1A17] transition-all",
                             activeModule === module.id && "ring-2 ring-blue-500",
                             isPriority && "border-purple-500/40"
                           )}
@@ -674,7 +658,7 @@ const INCOG = () => {
                               </div>
                               <div className="flex-1">
                                 <div className="flex items-center gap-2">
-                                  <span className="font-semibold text-white">{module.title}</span>
+                                  <span className="font-semibold text-[#F6F1EA]">{module.title}</span>
                                   {isPriority && (
                                     <Badge className="text-[10px] bg-purple-500/20 text-purple-300">
                                       Priority
@@ -683,14 +667,8 @@ const INCOG = () => {
                                 </div>
                                 <p className="text-xs text-gray-400">{module.description}</p>
                                 <div className="flex items-center gap-2 mt-1">
-                                  <Badge variant="outline" className="text-[10px] border-green-500/50 text-green-400">
-                                    Level {module.evidenceLevel}
-                                  </Badge>
-                                  <Badge variant="secondary" className="text-[10px]">
-                                    +{module.xpReward} XP
-                                  </Badge>
-                                  <Badge variant="outline" className={cn("text-[10px]", getCogLoadColor(module.cogLoad))}>
-                                    {module.cogLoad} load
+                                  <Badge variant="outline" className="text-[10px] border-[#F6F1EA]/12 text-[#B8AFA6]">
+                                    {module.cogLoad} pace
                                   </Badge>
                                 </div>
                               </div>
@@ -705,7 +683,7 @@ const INCOG = () => {
 
               <TabsContent value="exercises" className="space-y-4">
                 {/* Interactive Brain Map */}
-                <Card className="bg-slate-900/60 border-blue-500/20">
+                <Card className="bg-[#1D1A17] border-blue-500/20">
                   <CardContent className="p-4">
                     <InteractiveBrainMap
                       activeDomain={activeDomain}
@@ -746,9 +724,9 @@ const INCOG = () => {
 
               <TabsContent value="progress" className="space-y-4">
                 {/* GOSE Assessment */}
-                <Card className="bg-slate-900/60 border-cyan-500/20">
+                <Card className="bg-[#1D1A17] border-cyan-500/20">
                   <CardHeader className="pb-2">
-                    <CardTitle className="text-sm flex items-center gap-2 text-white">
+                    <CardTitle className="text-sm flex items-center gap-2 text-[#F6F1EA]">
                       <Target className="w-4 h-4 text-cyan-400" />
                       Clinical Outcome Tracking
                     </CardTitle>
@@ -781,24 +759,24 @@ const INCOG = () => {
                 />
 
                 {/* Quests Section */}
-                <Card className="bg-slate-900/60 border-blue-500/20">
+                <Card className="bg-[#1D1A17] border-blue-500/20">
                   <CardHeader className="pb-2">
-                    <CardTitle className="text-sm flex items-center gap-2 text-white">
+                    <CardTitle className="text-sm flex items-center gap-2 text-[#F6F1EA]">
                       <Trophy className="w-4 h-4 text-amber-400" />
                       Quests & Achievements
                     </CardTitle>
                   </CardHeader>
                   <CardContent className="space-y-2">
                     {incogQuests.slice(0, 3).map((quest) => (
-                      <div key={quest.id} className="flex items-center justify-between p-2 bg-slate-800/50 rounded-lg">
+                      <div key={quest.id} className="flex items-center justify-between p-2 bg-[#24201C] rounded-lg">
                         <div className="flex items-center gap-2">
                           <Trophy className="w-4 h-4 text-amber-400" />
                           <div>
-                            <p className="font-medium text-white text-xs">{quest.name}</p>
+                            <p className="font-medium text-[#F6F1EA] text-xs">{quest.name}</p>
                             <p className="text-[10px] text-gray-400">{quest.description}</p>
                           </div>
                         </div>
-                        <Badge variant="secondary" className="text-[10px]">+{quest.xp} XP</Badge>
+                        <Badge variant="secondary" className="text-[10px]">Practice</Badge>
                       </div>
                     ))}
                   </CardContent>
@@ -824,20 +802,16 @@ const INCOG = () => {
         title={selectedModule?.title || 'Module'}
         accentColor="blue"
       >
-        <div className="p-4 text-white">
+        <div className="p-4 text-[#F6F1EA]">
           {selectedModule && (
             <>
               <div className="flex items-center gap-2 mb-4">
-                <Badge variant="outline" className="border-green-500/50 text-green-400">
-                  INCOG Level {selectedModule.evidenceLevel}
-                </Badge>
-                <Badge variant="secondary">+{selectedModule.xpReward} XP</Badge>
-                <Badge variant="outline" className={getCogLoadColor(selectedModule.cogLoad)}>
-                  {selectedModule.cogLoad} cognitive load
+                <Badge variant="outline" className="border-[#F6F1EA]/12 text-[#B8AFA6]">
+                  {selectedModule.cogLoad} pace
                 </Badge>
               </div>
               {domainQuanta[selectedModule.domain] && (
-                <Card className="bg-white/5 border-blue-500/10 mb-4">
+                <Card className="bg-[#1D1A17] border-blue-500/10 mb-4">
                   <CardContent className="p-3">
                     <p className="text-xs text-blue-200/80 italic">
                       "{domainQuanta[selectedModule.domain].quote}"
