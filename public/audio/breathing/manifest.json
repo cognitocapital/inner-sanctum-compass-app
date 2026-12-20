@@ -1,0 +1,34 @@
+{
+  "voice": "Joseph V3 (Artlist · ElevenLabs Multilingual v2 · PRO_STUDIO)",
+  "locale": "en-AU",
+  "format": "48 kHz stereo, 192 kbps MP3, EBU R128 -18 LUFS (TP <= -1.5 dBTP)",
+  "cues": [
+    {
+      "key": "breathe-in",
+      "filename": "breathe-in.mp3",
+      "script": "Breathe in"
+    },
+    {
+      "key": "hold-gently",
+      "filename": "hold-gently.mp3",
+      "script": "Hold gently"
+    },
+    {
+      "key": "breathe-out",
+      "filename": "breathe-out.mp3",
+      "script": "Breathe out"
+    },
+    {
+      "key": "rest",
+      "filename": "rest.mp3",
+      "script": "Rest"
+    }
+  ],
+  "tones": [
+    {
+      "key": "phase-chime",
+      "filename": "phase-chime.mp3",
+      "script": "Soft singing-bowl marker (optional, not wired by default)."
+    }
+  ]
+}

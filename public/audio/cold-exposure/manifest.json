@@ -1,8 +1,10 @@
 {
-  "voice": "en-AU-WilliamNeural",
+  "voice": "Joseph V3 (Artlist · ElevenLabs Multilingual v2 · PRO_STUDIO)",
   "locale": "en-AU",
-  "rate": "-10%",
-  "pitch": "-2Hz",
+  "speed": "0.9",
+  "stability": 0.6,
+  "format": "48 kHz stereo, 192 kbps MP3, EBU R128 -18 LUFS (TP <= -1.5 dBTP)",
+  "soundDesign": "Artlist Lyria 3 studio instrumental recordings (Tibetan singing bowls, organic air-tone breath swells, warm sanctuary ambient bed), edited and mastered at 48 kHz stereo 192 kbps — zero synthetic sine waves.",
   "cues": [
     {
       "key": "stage1-intro",

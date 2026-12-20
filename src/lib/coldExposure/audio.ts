@@ -210,6 +210,9 @@ export function playBreathRhythmTone(
 ): void {
   if (!options.enabled) return;
   const key: ColdToneKey = phase === "inhale" ? "breath-inhale" : "breath-exhale";
+  // Studio breath swells ring longer than a fast breath; release the opposite swell so they never stack.
+  const opposite = tonePlayers.get(phase === "inhale" ? "breath-exhale" : "breath-inhale");
+  if (opposite) safePause(opposite, true);
   void playTone(key, { volume: options.ducked ? 0.28 : 0.72 }).then((played) => {
     if (!played) playWebAudioChime("soft");
   });

@@ -1,0 +1,68 @@
+{
+  "voice": "Joseph V3 (Artlist · ElevenLabs Multilingual v2 · PRO_STUDIO)",
+  "locale": "en-AU",
+  "format": "48 kHz stereo, 192 kbps MP3, EBU R128 -18 LUFS (TP <= -1.5 dBTP)",
+  "note": "Scripts match the on-screen Fog Day region text. Spoken versions expand symbols only (for example '&' read as 'and', 'CA1–CA3' read as 'CA1 to CA3').",
+  "cues": [
+    {
+      "key": "dlpfc",
+      "filename": "dlpfc.mp3",
+      "script": "Dorsolateral Prefrontal Cortex. Executive function, working memory, top-down attentional control. Disruption produces post-concussion executive dysfunction — difficulty planning, prioritising, and holding information in mind under load."
+    },
+    {
+      "key": "ofc",
+      "filename": "ofc.mp3",
+      "script": "Orbitofrontal Cortex. Emotional regulation, impulse control, reward valuation. Highly vulnerable to coup-contrecoup against the orbital plate — closely linked to the 'short fuse' and emotional lability many TBI survivors describe."
+    },
+    {
+      "key": "acc",
+      "filename": "acc.mp3",
+      "script": "Anterior Cingulate Cortex. Conflict monitoring, error detection, pain–emotion integration. ACC dysregulation underlies persistent rumination, heightened error sensitivity, and the merged experience of physical pain and emotional distress."
+    },
+    {
+      "key": "insula",
+      "filename": "insula.mp3",
+      "script": "Insular Cortex. Interoception, body awareness, autonomic-emotional integration. Damaged insular processing produces poor interoception — survivors miss early fatigue and overwhelm signals until they crash."
+    },
+    {
+      "key": "amygdala",
+      "filename": "amygdala.mp3",
+      "script": "Amygdala. Threat detection, fear conditioning, emotional salience. Hyper-reactive amygdala produces post-TBI hypervigilance, startle, and threat sensitivity in ordinary environments (the 'Kmart meltdown' pattern)."
+    },
+    {
+      "key": "hippocampus",
+      "filename": "hippocampus.mp3",
+      "script": "Hippocampus (CA1–CA3, Subiculum). Episodic memory consolidation, spatial learning, novelty detection. Vulnerable to diffuse axonal injury and hypoxia — produces patchy short-term memory and the 'where did I just put that?' experience."
+    },
+    {
+      "key": "thalamus",
+      "filename": "thalamus.mp3",
+      "script": "Thalamus. Sensory and motor relay; gating of cortical arousal. Thalamic disruption produces sensory overload, attention gating failure, and the persistent post-concussion 'everything is too loud' state."
+    },
+    {
+      "key": "dmn",
+      "filename": "dmn.mp3",
+      "script": "Default Mode Network. Self-referential thinking, identity, autobiographical memory. DMN dysregulation underlies the 'I don't recognise myself' experience — rumination loops and a fractured sense of continuity."
+    },
+    {
+      "key": "vestibular",
+      "filename": "vestibular.mp3",
+      "script": "Vestibular Nuclei. Balance, gaze stabilisation, spatial orientation. Vestibular dysfunction produces persistent dizziness, motion intolerance, and the 'walking on a boat' feeling."
+    },
+    {
+      "key": "cerebellum",
+      "filename": "cerebellum.mp3",
+      "script": "Cerebellum. Motor coordination, timing, cognitive sequencing, prediction. Cerebellar damage produces clumsiness, dysmetria, and the lesser-known 'cognitive cerebellar syndrome' — slowed thought sequencing."
+    },
+    {
+      "key": "brainstem",
+      "filename": "brainstem.mp3",
+      "script": "Brainstem (Pons & Medulla). Arousal, autonomic regulation (heart rate, breathing), reticular activating system. Brainstem strain underlies persistent autonomic dysregulation, sleep–wake disruption, and the 'wired and tired' state."
+    },
+    {
+      "key": "occipital",
+      "filename": "occipital.mp3",
+      "script": "Occipital & Visual Association. Visual processing, contrast and motion perception. Coup-contrecoup commonly disturbs posterior visual networks — produces visual snow, photophobia, and screen fatigue."
+    }
+  ]
+}

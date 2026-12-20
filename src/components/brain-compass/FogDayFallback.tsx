@@ -1,7 +1,16 @@
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Volume2, VolumeX, Cloud } from "lucide-react";
 import { brainRegions, type BrainRegion } from "@/data/brainRegions";
 import { Button } from "@/components/ui/button";
+import {
+  BRAIN_COMPASS_STUDIO_REGION_IDS,
+  brainCompassRegionSrc,
+  cancelFallbackSpeech,
+  createStudioClipPlayer,
+  hasBrainCompassStudioClip,
+  speakFallback,
+  type StudioClipPlayer,
+} from "@/lib/studioAudio";
 
 interface FogDayFallbackProps {
   selectedId: string | null;
@@ -9,20 +18,7 @@ interface FogDayFallbackProps {
 }
 
 // Curated 12 highest-impact regions for Fog Day — keeps cognitive load low.
-const FOG_DAY_REGION_IDS = [
-  "dlpfc",
-  "ofc",
-  "acc",
-  "insula",
-  "amygdala",
-  "hippocampus",
-  "thalamus",
-  "dmn",
-  "vestibular",
-  "cerebellum",
-  "brainstem",
-  "occipital",
-];
+const FOG_DAY_REGION_IDS = [...BRAIN_COMPASS_STUDIO_REGION_IDS];
 
 interface View {
   id: "sagittal" | "coronal";
@@ -57,6 +53,7 @@ function project(region: BrainRegion, view: View["id"]) {
 export const FogDayFallback = ({ selectedId, onSelect }: FogDayFallbackProps) => {
   const [speaking, setSpeaking] = useState(false);
   const [view, setView] = useState<View["id"]>("sagittal");
+  const studioVoice = useRef<StudioClipPlayer | null>(null);
 
   const regions = useMemo(
     () =>
@@ -66,34 +63,46 @@ export const FogDayFallback = ({ selectedId, onSelect }: FogDayFallbackProps) =>
     []
   );
 
-  useEffect(
-    () => () => {
-      if (typeof window !== "undefined" && "speechSynthesis" in window) {
-        window.speechSynthesis.cancel();
-      }
-    },
-    []
-  );
+  const stopSpeaking = useCallback(() => {
+    studioVoice.current?.stop();
+    cancelFallbackSpeech();
+    setSpeaking(false);
+  }, []);
+
+  useEffect(() => () => stopSpeaking(), [stopSpeaking]);
+
+  useEffect(() => {
+    stopSpeaking();
+  }, [selectedId, stopSpeaking]);
 
   const speak = (region: BrainRegion) => {
-    if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
-    window.speechSynthesis.cancel();
-    const utter = new SpeechSynthesisUtterance(
-      `${region.label}. ${region.function} ${region.tbiSequelae}`
-    );
-    utter.rate = 0.9;
-    utter.pitch = 1;
-    utter.onstart = () => setSpeaking(true);
-    utter.onend = () => setSpeaking(false);
-    utter.onerror = () => setSpeaking(false);
-    window.speechSynthesis.speak(utter);
-  };
+    stopSpeaking();
+    const fallbackText = `${region.label}. ${region.function} ${region.tbiSequelae}`;
+    const runFallback = () => {
+      const started = speakFallback(fallbackText, {
+        rate: 0.9,
+        onStart: () => setSpeaking(true),
+        onEnd: () => setSpeaking(false),
+      });
+      if (!started) setSpeaking(false);
+    };
 
-  const stopSpeaking = () => {
-    if (typeof window !== "undefined" && "speechSynthesis" in window) {
-      window.speechSynthesis.cancel();
-      setSpeaking(false);
+    if (!hasBrainCompassStudioClip(region.id)) {
+      runFallback();
+      return;
     }
+
+    if (!studioVoice.current) {
+      studioVoice.current = createStudioClipPlayer();
+    }
+    setSpeaking(true);
+    void studioVoice.current
+      .play(brainCompassRegionSrc(region.id), {
+        onEnded: () => setSpeaking(false),
+      })
+      .then((played) => {
+        if (!played) runFallback();
+      });
   };
 
   const selected = brainRegions.find((r) => r.id === selectedId) ?? null;

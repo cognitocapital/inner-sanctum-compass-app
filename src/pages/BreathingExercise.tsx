@@ -8,6 +8,14 @@ import { ShareMomentButton } from "@/components/share/ShareMomentButton";
 import SEOHead from "@/components/seo/SEOHead";
 import { PageFrame } from "@/components/layout/PageFrame";
 import { cn } from "@/lib/utils";
+import {
+  BREATHING_PHASE_FILES,
+  breathingPhaseSrc,
+  cancelFallbackSpeech,
+  createStudioClipPlayer,
+  speakFallback,
+  type StudioClipPlayer,
+} from "@/lib/studioAudio";
 
 type Phase = "inhale" | "hold" | "exhale" | "pause";
 
@@ -49,6 +57,7 @@ const BreathingExercise = () => {
   const [sessions, setSessions] = useState(0);
   const [minutes, setMinutes] = useState(0);
   const startedAt = useRef<number | null>(null);
+  const studioVoice = useRef<StudioClipPlayer | null>(null);
 
   const current = custom || selected;
 
@@ -59,13 +68,34 @@ const BreathingExercise = () => {
     if (savedMinutes) setMinutes(parseInt(savedMinutes, 10) || 0);
   }, []);
 
-  const speak = useCallback((text: string) => {
-    if (voiceEnabled && "speechSynthesis" in window) {
-      const utterance = new SpeechSynthesisUtterance(text);
-      utterance.rate = 0.85;
-      speechSynthesis.speak(utterance);
+  const getStudioVoice = useCallback(() => {
+    if (!studioVoice.current) {
+      studioVoice.current = createStudioClipPlayer();
+      studioVoice.current.preload(PHASES.map((p) => breathingPhaseSrc(p)));
     }
-  }, [voiceEnabled]);
+    return studioVoice.current;
+  }, []);
+
+  const stopVoice = useCallback(() => {
+    studioVoice.current?.stop();
+    cancelFallbackSpeech();
+  }, []);
+
+  // Studio MP3 first (Joseph V3, mastered). Browser speech only if the MP3 cannot play.
+  const speak = useCallback((phaseToSay: Phase) => {
+    if (!voiceEnabled) return;
+    void getStudioVoice()
+      .play(breathingPhaseSrc(phaseToSay))
+      .then((played) => {
+        if (!played) speakFallback(PHASE_COPY[phaseToSay], { rate: 0.85 });
+      });
+  }, [getStudioVoice, voiceEnabled]);
+
+  useEffect(() => () => stopVoice(), [stopVoice]);
+
+  useEffect(() => {
+    if (!voiceEnabled) stopVoice();
+  }, [stopVoice, voiceEnabled]);
 
   const nextPhase = useCallback((from: Phase, pattern: Pattern["pattern"]): Phase => {
     let index = PHASES.indexOf(from);
@@ -79,6 +109,7 @@ const BreathingExercise = () => {
 
   const completeSession = useCallback(() => {
     setIsActive(false);
+    stopVoice();
     const elapsedMs = startedAt.current ? Date.now() - startedAt.current : 0;
     const addedMinutes = Math.max(1, Math.round(elapsedMs / 60000));
     const nextSessions = sessions + 1;
@@ -89,7 +120,7 @@ const BreathingExercise = () => {
     localStorage.setItem("breathingMinutes", String(nextMinutes));
     startedAt.current = null;
     toast({ title: "Session complete", description: "A few quiet minutes. That is enough." });
-  }, [minutes, sessions, toast]);
+  }, [minutes, sessions, stopVoice, toast]);
 
   useEffect(() => {
     if (!isActive) return;
@@ -107,12 +138,13 @@ const BreathingExercise = () => {
         return;
       }
     }
-    speak(PHASE_COPY[upcoming]);
+    speak(upcoming);
     setPhase(upcoming);
     setTimeLeft(current.pattern[upcoming]);
   }, [completeSession, current, cycleCount, isActive, nextPhase, phase, speak, timeLeft]);
 
   const reset = () => {
+    stopVoice();
     setIsActive(false);
     setPhase("inhale");
     setCycleCount(0);
@@ -121,6 +153,7 @@ const BreathingExercise = () => {
   };
 
   const choosePattern = (pattern: Pattern) => {
+    stopVoice();
     setSelected(pattern);
     setCustom(null);
     setIsActive(false);
@@ -148,9 +181,24 @@ const BreathingExercise = () => {
   };
 
   const startPause = () => {
-    if (!isActive && !startedAt.current) startedAt.current = Date.now();
-    setIsActive((value) => !value);
-    if (!isActive) speak(PHASE_COPY[phase]);
+    if (isActive) {
+      stopVoice();
+      setIsActive(false);
+      return;
+    }
+    if (!startedAt.current) startedAt.current = Date.now();
+    if (voiceEnabled) getStudioVoice().unlock();
+    setIsActive(true);
+    speak(phase);
+  };
+
+  const toggleVoice = () => {
+    setVoiceEnabled((value) => {
+      const next = !value;
+      // Unlock inside the tap so iPhone allows the studio clips to play later.
+      if (next) getStudioVoice().unlock();
+      return next;
+    });
   };
 
   const scale = useMemo(() => {
@@ -282,9 +330,12 @@ const BreathingExercise = () => {
               <Button
                 variant="ghost"
                 size="icon"
-                onClick={() => setVoiceEnabled((value) => !value)}
+                onClick={toggleVoice}
                 className="text-[#B8AFA6] hover:text-[#F6F1EA] hover:bg-[#24201C]"
                 aria-label={voiceEnabled ? "Turn voice off" : "Turn voice on"}
+                aria-pressed={voiceEnabled}
+                data-testid="breathing-voice-toggle"
+                data-studio-voice={Object.values(BREATHING_PHASE_FILES).join(",")}
               >
                 {voiceEnabled ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
               </Button>
