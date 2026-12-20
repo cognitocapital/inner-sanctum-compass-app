@@ -9,11 +9,11 @@ Tone files live in `tones/`. Replace those the same way if you want a different 
 ## How to swap in your own voice
 
 1. Record the line listed for that cue in `manifest.json`.
-2. Export a mono MP3.
+2. Export a 48 kHz stereo MP3 at 192 kbps (ideally mastered around -18 LUFS to match the audiobook).
 3. Save it over the existing file, using the exact filename.
 4. Leave `manifest.json` unchanged unless you also change the spoken script.
 
-Studio Australian cues in this pack were generated with `en-AU-WilliamNeural`, rate `-10%`, pitch `-2Hz`.
+Studio Australian cues in this pack were produced with **Joseph V3** (soothing neutral Australian male) via Artlist ElevenLabs Multilingual v2 (`PRO_STUDIO`, speed `0.9`, stability `0.6`) and broadcast-mastered to **48 kHz stereo, 192 kbps, -18 LUFS** (`TP <= -1.5 dBTP`) to match the audiobook. Acoustic bowls, breath swells, and the warm ambient bed come from Artlist Lyria 3 studio instrumental recordings (zero synthetic sine waves).
 
 ## Voice cues
 
